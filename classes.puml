@@ -1,0 +1,187 @@
+@startuml classes
+
+class Employee {
+  ~name : string { get; set; }
+  ~hourly_rate : double { get; set; }
+  ~working_hours : pair<unsigned, unsigned> { get; set; }
+  ~is_busy : bool { get; set; }
+
+  +make_busy()
+  +make_free()
+}
+
+class Cashier extends Employee {
+  -served_client : unsigned
+  -service_time_left : unsigned
+
+  +serve_client(client: unsigned, service_time: unsigned)
+  +finish_service()
+  +generate_receipt(client: unsigned) : Receipt
+}
+
+class Lifeguard extends Employee {
+  -guarded_attractions : vector<unsigned>
+  -intervention_time_left : unsigned { get; }
+  -is_intervining : bool { get; }
+
+  +add_guarded_attraction(attraction: unsigned)
+  +is_guarding_attraction(attraction: unsigned) : bool
+  +remove_guarded_attraction(attraction: unsigned)
+
+  +start_intervention(client: unsigned, intervention_time: unsigned)
+  +finish_intervention()
+}
+
+class Instructor extends Employee {
+  -instruction_time : unsigned
+  -max_instructed_clients : unsigned
+  -instructed_clients : vector<unsigned>
+
+  +add_client(client: unsigned)
+  +remove_client(client: unsigned)
+
+  +start_instructing_clients(instructing_time: unsigned)
+  +finish_instructing_clients()
+}
+
+enum ESkillLevel {
+  BEGINNER
+  BASIC
+  ADVANCED
+}
+
+enum EState {
+  SWIMMING
+  JACUZZI
+  SLIDE
+  SAUNA
+  WAITING_FOR_RECEIPT
+  WAITING_FOR_TRACK
+  WAITING_FOR_ATTRACTION
+}
+
+class Client {
+  -id : unsigned { get; set; }
+  -first_name : string { get; set; }
+  -last_name : string { get; set; }
+  -discount_eligibility : bool { get; set; }
+  -skill_level : ESkillLevel { get; set; }
+  -attraction_preferences : vector<unsigned> { get; set; }
+  -receipt : Receipt { get; set; }
+  -current_attraction : unsigned { get; set; }
+  -needs_intervention: bool { get; set; }
+  -time_left : int { get; set; }
+  -attraction_entry_time: int { get; set; }
+
+  +select_attraction(attractions : vector<Attraction>&)
+  +select_track(tracks : vector<Track>&)
+  +select_instructor(tracks : vector<Instructor>&)
+}
+
+class Attraction {
+  ~id : unsigned { get; set; }
+  ~name : string { get; set; }
+  ~capacity : unsigned { get; set; }
+  ~current_client: list<unsigned> { get; }
+  ~queued_client: queue<unsigned> { get; }
+  ~working_hours : pair<unsigned, unsigned> { get; set; }
+
+  +get_free_spaces() : unsigned
+  +add_client(client: unsigned)
+  +has_client(client: unsigned) : bool
+  +has_client(client: unsigned) : bool
+  +remove_client(client: unsigned)
+}
+
+class Track extends Attraction {
+  -difficulty : ESkillLevel { get; set; }
+  -is_occupied : bool { get; set; }
+}
+
+class Jacuzzi extends Attraction {
+}
+class Slide extends Attraction {
+}
+class Sauna extends Attraction {
+}
+
+class Receipt {
+  -id : unsigned { get; set; }
+  -type : ETicketType { get; set; }
+  -amount : double { get; set; }
+  -entry_time : unsigned { get; set; }
+  -duration : unsigned { get; set; }
+  -is_discounted: bool { get; set; }
+}
+
+class ConfigFile {
+  -attraction_count: unsigned { get; }
+  -instructor_count: unsigned { get; }
+  -working_hours: pair<unsigned, unsigned> { get; }
+  -client_appearence_probability : double { get; }
+  -instruction_time: pair<int, int> { get; }
+  -intervention_time: pair<int, int> { get; }
+  -checkout_time: pair<int, int> { get; }
+}
+
+class Statistics {
+  -average_time_spent_on_attraction: map<unsigned, double> { get; set; }
+  -average_wait_time: map<unsigned, double> { get; set; }
+  -attraction_usage: double { get; set; }
+  -intervention_count: unsigned { get; set; }
+  -client_appearence_count: unsigned { get; set; }
+  -total_money_made: double { get; set; }
+}
+
+class Simulation {
+  -attractions : map<unsigned, unique_ptr<Attraction>>
+  -employees : map<unsigned, unique_ptr<Employee>>
+  -clients : map<unsigned, unique_ptr<Client>>
+  -current_time : unsigned
+  -current_time_of_day : ETimeOfDay
+  -current_weekday : EWeekDays
+  -statistics : Statistics
+  -config : ConfigFile
+
+  +add_client(client: Client)
+  +remove_client(client: unsigned)
+  +add_employee(employee: Employee)
+  +add_attraction(attraction: Attraction)
+  +generate_new_client() : Client
+
+  +update_time()
+  +update_interventions()
+  +update_instructors()
+  +update_clients()
+  +update_queues()
+  +update_stats()
+
+  +update()
+
+  +show_statistics()
+}
+
+enum EWeekDays {
+  MONDAY
+  TUESDAY
+  WEDNESDAY
+  THURSDAY
+  FRIDAY
+  SATURDAY
+  SUNDAY
+}
+
+enum ETimeOfDay {
+  MORNING
+  NOON
+  EVENING
+}
+
+enum ETicketType {
+  HALFHOUR
+  ONEHOUR
+  TWOHOUR
+  ALLDAY
+}
+
+@enduml
