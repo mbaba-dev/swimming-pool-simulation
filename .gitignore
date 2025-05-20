@@ -1,3 +1,5 @@
 build
 .clangd
+.cache
 notes.md
+compile_commands.json

@@ -1,0 +1,98 @@
+#include <catch2/catch_all.hpp>
+#include <catch2/catch_test_macros.hpp>
+#include "../src/employee.hpp"
+#include <string>
+#include <utility>
+
+TEST_CASE("Employee constructor and getters", "[Employee]")
+{
+    Employee emp("Alice", 1500);
+
+    REQUIRE(emp.get_name() == "Alice");
+    REQUIRE(emp.get_hourly_rate_cents() == 1500);
+    REQUIRE(emp.get_working_hours() == std::pair<unsigned, unsigned>{0, 0});
+    REQUIRE(emp.is_busy() == false);
+}
+
+TEST_CASE("Employee setters and getters", "[Employee]")
+{
+    Employee emp("Bob", 2000);
+
+    emp.set_name("Charlie");
+    REQUIRE(emp.get_name() == "Charlie");
+
+    emp.set_hourly_rate_cents(2500);
+    REQUIRE(emp.get_hourly_rate_cents() == 2500);
+
+    std::pair<unsigned, unsigned> hours{8, 16};
+    emp.set_working_hours(hours);
+    REQUIRE(emp.get_working_hours() == hours);
+}
+
+TEST_CASE("Employee busy state transitions", "[Employee]")
+{
+    Employee emp("David", 1800);
+
+    REQUIRE(emp.is_busy() == false);
+
+    emp.make_busy();
+    REQUIRE(emp.is_busy() == true);
+
+    emp.make_free();
+    REQUIRE(emp.is_busy() == false);
+}
+
+TEST_CASE("to_string function returns expected string", "[Employee]")
+{
+    Employee emp("Eve", 2200);
+    emp.set_working_hours({9, 17});
+    emp.make_busy();
+
+    std::string str = to_string(emp);
+
+    REQUIRE(str.find("Eve") != std::string::npos);
+    REQUIRE(str.find("22.00") != std::string::npos);
+    REQUIRE(str.find("9") != std::string::npos);
+    REQUIRE(str.find("17") != std::string::npos);
+    REQUIRE(str.find("busy") != std::string::npos);
+}
+
+TEST_CASE("Setters with edge values", "[Employee]")
+{
+    Employee emp("TestEmployee", 1000);
+
+    emp.set_name("");
+    REQUIRE(emp.get_name() == "");
+
+    emp.set_hourly_rate_cents(0);
+    REQUIRE(emp.get_hourly_rate_cents() == 0);
+
+    emp.set_working_hours({0, 0});
+    REQUIRE(emp.get_working_hours() == std::pair<unsigned, unsigned>{0, 0});
+
+    emp.set_working_hours({23, 23});
+    REQUIRE(emp.get_working_hours() == std::pair<unsigned, unsigned>{23, 23});
+}
+
+TEST_CASE("Multiple setter calls", "[Employee]")
+{
+    Employee emp("Initial", 1000);
+
+    emp.set_name("First");
+    REQUIRE(emp.get_name() == "First");
+
+    emp.set_name("Second");
+    REQUIRE(emp.get_name() == "Second");
+
+    emp.set_hourly_rate_cents(1500);
+    REQUIRE(emp.get_hourly_rate_cents() == 1500);
+
+    emp.set_hourly_rate_cents(2000);
+    REQUIRE(emp.get_hourly_rate_cents() == 2000);
+
+    emp.set_working_hours({8, 16});
+    REQUIRE(emp.get_working_hours() == std::pair<unsigned, unsigned>{8, 16});
+
+    emp.set_working_hours({12, 20});
+    REQUIRE(emp.get_working_hours() == std::pair<unsigned, unsigned>{12, 20});
+}

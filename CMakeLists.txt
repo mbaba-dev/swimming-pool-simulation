@@ -3,14 +3,18 @@ cmake_minimum_required(VERSION 3.13)
 set(PROJECT pool_simulation)
 project(${PROJECT})
 set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_EXPORT_COMPILE_COMMANDS true)
 
 # Source files
 set(COMMON_SOURCES
-
+    src/attraction.cpp
+    src/employee.cpp
 )
 
 set(TEST_SOURCES
-    tests/sample_test.cpp
+    tests/main.cpp
+    tests/attraction.cpp
+    tests/employee.cpp
 )
 
 set(MAIN_SOURCES
