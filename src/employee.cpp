@@ -49,7 +49,7 @@ void Employee::make_free()
 
 std::string to_string(const Employee &emp)
 {
-    return std::format("Employee {}; hourly rate: {:.2f}, working hours: {}-{}, {}",
+    return std::format("Employee {}; hourly rate: {:.2f}, working hours: {}-{}, status: {}",
         emp.get_name(),
         double(emp.get_hourly_rate_cents()) / 100.0,
         emp.get_working_hours().first,

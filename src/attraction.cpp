@@ -47,9 +47,10 @@ void Attraction::set_working_hours(std::pair<unsigned, unsigned> hours)
 std::string to_string(const Attraction& attr)
 {
     return std::format("Attraction {}; working hours: {}-{}, capacity: {}, clients: {}, queued: {}",
-        attr.get_name(), attr.get_capacity(),
+        attr.get_name(),
         attr.get_working_hours().first,
         attr.get_working_hours().second,
+        attr.get_capacity(),
         attr.get_current_clients().size(),
         attr.get_queued_clients().size()
     );
