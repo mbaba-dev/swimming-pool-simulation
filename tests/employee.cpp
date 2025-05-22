@@ -10,7 +10,10 @@ TEST_CASE("Employee constructor and getters", "[Employee]")
 
     REQUIRE(emp.get_name() == "Alice");
     REQUIRE(emp.get_hourly_rate_cents() == 1500);
-    REQUIRE(emp.get_working_hours() == std::pair<unsigned, unsigned>{0, 0});
+    REQUIRE(emp.get_working_hours().first.get_hours() == 0);
+    REQUIRE(emp.get_working_hours().first.get_minutes() == 0);
+    REQUIRE(emp.get_working_hours().second.get_hours() == 0);
+    REQUIRE(emp.get_working_hours().second.get_minutes() == 0);
     REQUIRE(emp.is_busy() == false);
 }
 
@@ -24,9 +27,11 @@ TEST_CASE("Employee setters and getters", "[Employee]")
     emp.set_hourly_rate_cents(2500);
     REQUIRE(emp.get_hourly_rate_cents() == 2500);
 
-    std::pair<unsigned, unsigned> hours{8, 16};
-    emp.set_working_hours(hours);
-    REQUIRE(emp.get_working_hours() == hours);
+    emp.set_working_hours("08:00", "16:00");
+    REQUIRE(emp.get_working_hours().first.get_hours() == 8);
+    REQUIRE(emp.get_working_hours().first.get_minutes() == 0);
+    REQUIRE(emp.get_working_hours().second.get_hours() == 16);
+    REQUIRE(emp.get_working_hours().second.get_minutes() == 0);
 }
 
 TEST_CASE("Employee busy state transitions", "[Employee]")
@@ -45,7 +50,7 @@ TEST_CASE("Employee busy state transitions", "[Employee]")
 TEST_CASE("to_string function returns expected string", "[Employee]")
 {
     Employee emp("Eve", 2200);
-    emp.set_working_hours({9, 17});
+    emp.set_working_hours("09:00", "17:00");
     emp.make_busy();
 
     std::string str = to_string(emp);
@@ -67,11 +72,17 @@ TEST_CASE("Setters with edge values", "[Employee]")
     emp.set_hourly_rate_cents(0);
     REQUIRE(emp.get_hourly_rate_cents() == 0);
 
-    emp.set_working_hours({0, 0});
-    REQUIRE(emp.get_working_hours() == std::pair<unsigned, unsigned>{0, 0});
+    emp.set_working_hours("00:00", "00:00");
+    REQUIRE(emp.get_working_hours().first.get_hours() == 0);
+    REQUIRE(emp.get_working_hours().first.get_minutes() == 0);
+    REQUIRE(emp.get_working_hours().second.get_hours() == 0);
+    REQUIRE(emp.get_working_hours().second.get_minutes() == 0);
 
-    emp.set_working_hours({23, 23});
-    REQUIRE(emp.get_working_hours() == std::pair<unsigned, unsigned>{23, 23});
+    emp.set_working_hours("23:00", "23:00");
+    REQUIRE(emp.get_working_hours().first.get_hours() == 23);
+    REQUIRE(emp.get_working_hours().first.get_minutes() == 0);
+    REQUIRE(emp.get_working_hours().second.get_hours() == 23);
+    REQUIRE(emp.get_working_hours().second.get_minutes() == 0);
 }
 
 TEST_CASE("Multiple setter calls", "[Employee]")
@@ -90,9 +101,15 @@ TEST_CASE("Multiple setter calls", "[Employee]")
     emp.set_hourly_rate_cents(2000);
     REQUIRE(emp.get_hourly_rate_cents() == 2000);
 
-    emp.set_working_hours({8, 16});
-    REQUIRE(emp.get_working_hours() == std::pair<unsigned, unsigned>{8, 16});
+    emp.set_working_hours("08:00", "16:00");
+    REQUIRE(emp.get_working_hours().first.get_hours() == 8);
+    REQUIRE(emp.get_working_hours().first.get_minutes() == 0);
+    REQUIRE(emp.get_working_hours().second.get_hours() == 16);
+    REQUIRE(emp.get_working_hours().second.get_minutes() == 0);
 
-    emp.set_working_hours({12, 20});
-    REQUIRE(emp.get_working_hours() == std::pair<unsigned, unsigned>{12, 20});
+    emp.set_working_hours("12:00", "20:00");
+    REQUIRE(emp.get_working_hours().first.get_hours() == 12);
+    REQUIRE(emp.get_working_hours().first.get_minutes() == 0);
+    REQUIRE(emp.get_working_hours().second.get_hours() == 20);
+    REQUIRE(emp.get_working_hours().second.get_minutes() == 0);
 }

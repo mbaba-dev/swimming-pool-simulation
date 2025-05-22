@@ -1,8 +1,9 @@
 #include <format>
 #include "attraction.hpp"
+#include "time.hpp"
 
 Attraction::Attraction(const std::string &name, unsigned capacity) :
-    name(name), capacity(capacity) {}
+    name(name), capacity(capacity), working_hours(std::pair<Time, Time>(Time(0), Time(0))) {}
 
 std::string Attraction::get_name() const
 {
@@ -24,7 +25,7 @@ const std::queue<const void *>& Attraction::get_queued_clients() const
     return queued_clients;
 }
 
-std::pair<unsigned, unsigned> Attraction::get_working_hours() const
+std::pair<Time, Time> Attraction::get_working_hours() const
 {
     return working_hours;
 }
@@ -39,17 +40,22 @@ void Attraction::set_capacity(unsigned capacity)
     this->capacity = capacity;
 }
 
-void Attraction::set_working_hours(std::pair<unsigned, unsigned> hours)
+void Attraction::set_working_hours(const std::string& start_time, const std::string& end_time)
 {
-    this->working_hours = hours;
+    this->working_hours = std::pair<Time, Time>(Time(start_time), Time(end_time));
+}
+
+void Attraction::set_working_hours(int start_ticks, int end_ticks)
+{
+    this->working_hours = std::pair<Time, Time>(Time(start_ticks), Time(end_ticks));
 }
 
 std::string to_string(const Attraction& attr)
 {
     return std::format("Attraction {}; working hours: {}-{}, capacity: {}, clients: {}, queued: {}",
         attr.get_name(),
-        attr.get_working_hours().first,
-        attr.get_working_hours().second,
+        attr.get_working_hours().first.to_string(),
+        attr.get_working_hours().second.to_string(),
         attr.get_capacity(),
         attr.get_current_clients().size(),
         attr.get_queued_clients().size()

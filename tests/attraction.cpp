@@ -13,7 +13,8 @@ TEST_CASE("Attraction constructor and getters", "[Attraction]")
     REQUIRE(attr.get_capacity() == 50);
     REQUIRE(attr.get_current_clients().empty());
     REQUIRE(attr.get_queued_clients().empty());
-    REQUIRE(attr.get_working_hours() == std::pair<unsigned, unsigned>{0, 0});
+    REQUIRE(attr.get_working_hours().first.get_hours() == 0);
+    REQUIRE(attr.get_working_hours().second.get_hours() == 0);
 }
 
 TEST_CASE("Attraction setters and getters", "[Attraction]")
@@ -26,9 +27,9 @@ TEST_CASE("Attraction setters and getters", "[Attraction]")
     attr.set_capacity(100);
     REQUIRE(attr.get_capacity() == 100);
 
-    std::pair<unsigned, unsigned> hours{9, 21};
-    attr.set_working_hours(hours);
-    REQUIRE(attr.get_working_hours() == hours);
+    attr.set_working_hours("09:00", "21:00");
+    REQUIRE(attr.get_working_hours().first.get_hours() == 9);
+    REQUIRE(attr.get_working_hours().second.get_hours() == 21);
 }
 
 TEST_CASE("Attraction current_clients and queued_clients remain empty", "[Attraction]")
@@ -45,7 +46,7 @@ TEST_CASE("Attraction current_clients and queued_clients remain empty", "[Attrac
 TEST_CASE("to_string function returns expected string", "[Attraction]")
 {
     Attraction attr("Slide", 40);
-    attr.set_working_hours({10, 22});
+    attr.set_working_hours("10:00", "22:00");
 
     std::string str = to_string(attr);
 
@@ -65,11 +66,13 @@ TEST_CASE("Setters with edge values", "[Attraction]")
     attr.set_capacity(0);
     REQUIRE(attr.get_capacity() == 0);
 
-    attr.set_working_hours({0, 0});
-    REQUIRE(attr.get_working_hours() == std::pair<unsigned, unsigned>{0, 0});
+    attr.set_working_hours("00:00", "00:00");
+    REQUIRE(attr.get_working_hours().first.get_hours() == 0);
+    REQUIRE(attr.get_working_hours().second.get_hours() == 0);
 
-    attr.set_working_hours({23, 23});
-    REQUIRE(attr.get_working_hours() == std::pair<unsigned, unsigned>{23, 23});
+    attr.set_working_hours("23:00", "23:00");
+    REQUIRE(attr.get_working_hours().first.get_hours() == 23);
+    REQUIRE(attr.get_working_hours().second.get_hours() == 23);
 }
 
 TEST_CASE("Multiple setter calls", "[Attraction]")
@@ -88,9 +91,11 @@ TEST_CASE("Multiple setter calls", "[Attraction]")
     attr.set_capacity(10);
     REQUIRE(attr.get_capacity() == 10);
 
-    attr.set_working_hours({8, 16});
-    REQUIRE(attr.get_working_hours() == std::pair<unsigned, unsigned>{8, 16});
+    attr.set_working_hours("08:00", "16:00");
+    REQUIRE(attr.get_working_hours().first.get_hours() == 8);
+    REQUIRE(attr.get_working_hours().second.get_hours() == 16);
 
-    attr.set_working_hours({12, 20});
-    REQUIRE(attr.get_working_hours() == std::pair<unsigned, unsigned>{12, 20});
+    attr.set_working_hours("12:00", "20:00");
+    REQUIRE(attr.get_working_hours().first.get_hours() == 12);
+    REQUIRE(attr.get_working_hours().second.get_hours() == 20);
 }

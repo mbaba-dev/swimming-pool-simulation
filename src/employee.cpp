@@ -1,8 +1,9 @@
 #include "employee.hpp"
+#include <utility>
 #include <format>
 
 Employee::Employee(const std::string &name, unsigned hourly_rate_cents)
-    : name(name), hourly_rate_cents(hourly_rate_cents) {}
+    : name(name), hourly_rate_cents(hourly_rate_cents), working_hours(std::pair<Time, Time>(Time(0), Time(0))) {}
 
 std::string Employee::get_name() const
 {
@@ -14,7 +15,7 @@ unsigned Employee::get_hourly_rate_cents() const
     return hourly_rate_cents;
 }
 
-std::pair<unsigned, unsigned> Employee::get_working_hours() const
+std::pair<Time, Time> Employee::get_working_hours() const
 {
     return working_hours;
 }
@@ -23,13 +24,20 @@ void Employee::set_name(std::string name)
 {
     this->name = name;
 }
+
 void Employee::set_hourly_rate_cents(unsigned rate)
 {
     this->hourly_rate_cents = rate;
 }
-void Employee::set_working_hours(std::pair<unsigned, unsigned> hours)
+
+void Employee::set_working_hours(const std::string& start_time, const std::string& end_time)
 {
-    this->working_hours = hours;
+    this->working_hours = std::pair<Time, Time>(Time(start_time), Time(end_time));
+}
+
+void Employee::set_working_hours(int start_ticks, int end_ticks)
+{
+    this->working_hours = std::pair<Time, Time>(Time(start_ticks), Time(end_ticks));
 }
 
 bool Employee::is_busy() const
@@ -52,8 +60,8 @@ std::string to_string(const Employee &emp)
     return std::format("Employee {}; hourly rate: {:.2f}, working hours: {}-{}, status: {}",
         emp.get_name(),
         double(emp.get_hourly_rate_cents()) / 100.0,
-        emp.get_working_hours().first,
-        emp.get_working_hours().second,
+        emp.get_working_hours().first.to_string(),
+        emp.get_working_hours().second.to_string(),
         std::string(emp.is_busy() ? "busy" : "free")
     );
 }

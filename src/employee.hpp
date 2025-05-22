@@ -2,13 +2,14 @@
 #define EMPLOYEE_HPP
 
 #include <string>
+#include "time.hpp"
 
 class Employee
 {
     private:
         std::string name;
         unsigned hourly_rate_cents;
-        std::pair<unsigned, unsigned> working_hours;
+        std::pair<Time, Time> working_hours;
         bool busy;
 
     public:
@@ -16,11 +17,12 @@ class Employee
 
         std::string get_name() const;
         unsigned get_hourly_rate_cents() const;
-        std::pair<unsigned, unsigned> get_working_hours() const;
+        std::pair<Time, Time> get_working_hours() const;
 
         void set_name(std::string name);
         void set_hourly_rate_cents(unsigned rate);
-        void set_working_hours(std::pair<unsigned, unsigned> hours);
+        void set_working_hours(const std::string& start_time, const std::string& end_time);
+        void set_working_hours(int start_ticks, int end_ticks);
 
         bool is_busy() const;
         void make_busy();

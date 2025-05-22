@@ -9,6 +9,7 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS true)
 set(COMMON_SOURCES
     src/attraction.cpp
     src/employee.cpp
+    src/time.cpp
 )
 
 set(TEST_SOURCES
