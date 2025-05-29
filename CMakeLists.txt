@@ -17,6 +17,8 @@ set(COMMON_SOURCES
     src/sauna.cpp
     src/slide.cpp
     src/track.cpp
+    src/client.cpp
+    src/enums.cpp
 )
 
 set(TEST_SOURCES
@@ -27,6 +29,7 @@ set(TEST_SOURCES
     tests/instructor.cpp
     tests/cashier.cpp
     tests/time.cpp
+    tests/client.cpp
 )
 
 set(MAIN_SOURCES
