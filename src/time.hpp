@@ -11,6 +11,8 @@ public:
     Time(int ticks_from_start_of_day);
     Time(const std::string& time_str);
 
+    Time operator=(int ticks_from_start_of_day);
+
     void set_time(int ticks_from_start_of_day);
     void set_time(const std::string& time_str);
     int get_time_in_ticks() const;

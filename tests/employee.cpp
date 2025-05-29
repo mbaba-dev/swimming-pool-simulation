@@ -4,6 +4,8 @@
 #include <string>
 #include <utility>
 
+// FIXME Employee will be abstract, change the tests to use child classes for tests
+
 TEST_CASE("Employee constructor and getters", "[Employee]")
 {
     Employee emp("Alice", 1500);
@@ -53,7 +55,7 @@ TEST_CASE("to_string function returns expected string", "[Employee]")
     emp.set_working_hours("09:00", "17:00");
     emp.make_busy();
 
-    std::string str = to_string(emp);
+    std::string str = emp.to_string();
 
     REQUIRE(str.find("Eve") != std::string::npos);
     REQUIRE(str.find("22.00") != std::string::npos);

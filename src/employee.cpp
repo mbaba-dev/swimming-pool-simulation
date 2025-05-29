@@ -55,13 +55,13 @@ void Employee::make_free()
     this->busy = false;
 }
 
-std::string to_string(const Employee &emp)
+std::string Employee::to_string() const
 {
     return std::format("Employee {}; hourly rate: {:.2f}, working hours: {}-{}, status: {}",
-        emp.get_name(),
-        double(emp.get_hourly_rate_cents()) / 100.0,
-        emp.get_working_hours().first.to_string(),
-        emp.get_working_hours().second.to_string(),
-        std::string(emp.is_busy() ? "busy" : "free")
+        get_name(),
+        double(get_hourly_rate_cents()) / 100.0,
+        get_working_hours().first.to_string(),
+        get_working_hours().second.to_string(),
+        std::string(is_busy() ? "busy" : "free")
     );
 }

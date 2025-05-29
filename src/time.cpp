@@ -23,6 +23,11 @@ Time::Time(const std::string& time_str) {
     this->ticks_from_start_of_day = ticks;
 }
 
+Time Time::operator=(int ticks_from_start_of_day)
+{
+    return Time(ticks_from_start_of_day);
+}
+
 void Time::set_time(int ticks_from_start_of_day) {
     validate_time(ticks_from_start_of_day);
     this->ticks_from_start_of_day = ticks_from_start_of_day;

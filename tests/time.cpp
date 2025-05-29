@@ -2,6 +2,9 @@
 #include "../src/time.hpp"
 #include <stdexcept>
 
+// FIXME Make the time tests dependand on tick time if we want to change it
+//  Or get rid of this note
+
 TEST_CASE("Time construction from valid ticks", "[Time]") {
     Time t(0);
     REQUIRE(t.get_time_in_ticks() == 0);
@@ -17,6 +20,23 @@ TEST_CASE("Time construction from valid ticks", "[Time]") {
 TEST_CASE("Time construction from invalid ticks throws", "[Time]") {
     REQUIRE_THROWS_AS(Time(-1), std::invalid_argument);
     REQUIRE_THROWS_AS(Time(289), std::invalid_argument);
+}
+
+TEST_CASE("Time construction from int assignment", "[Time]") {
+    Time t(123);
+
+    t = 0;
+    REQUIRE(t.get_time_in_ticks() == 0);
+    REQUIRE(t.get_hours() == 0);
+    REQUIRE(t.get_minutes() == 0);
+
+    t = 288;
+    REQUIRE(t.get_time_in_ticks() == 288);
+    REQUIRE(t.get_hours() == 24);
+    REQUIRE(t.get_minutes() == 0);
+
+    REQUIRE_THROWS_AS(t = -1, std::invalid_argument);
+    REQUIRE_THROWS_AS(t = 289, std::invalid_argument);
 }
 
 TEST_CASE("Time construction from valid string", "[Time]") {
