@@ -4,7 +4,7 @@
 #include "employee.hpp"
 #include "time.hpp"
 
-class Cashier : Employee
+class Cashier : public Employee
 {
     private:
         const void *served_client;  // TODO change to a client pointer
@@ -22,9 +22,7 @@ class Cashier : Employee
         void serve_client(const void *client, Time service_time);
         void finish_service();
 
-        void update() override;
-
-        // TODO Add override tag one Employee becomes abstract
+        void update();
         std::string to_string() const;
 
         // TODO Implement the receipt generation

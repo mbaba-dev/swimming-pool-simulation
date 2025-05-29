@@ -4,8 +4,6 @@
 #include <string>
 #include <utility>
 
-// FIXME Employee will be abstract, change the tests to use child classes for tests
-
 TEST_CASE("Employee constructor and getters", "[Employee]")
 {
     Employee emp("Alice", 1500);

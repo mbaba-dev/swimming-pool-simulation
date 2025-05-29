@@ -10,12 +10,21 @@ set(COMMON_SOURCES
     src/attraction.cpp
     src/employee.cpp
     src/time.cpp
+    src/cashier.cpp
+    src/jaccuzi.cpp
+    src/lifeguard.cpp
+    src/sauna.cpp
+    src/slide.cpp
+    src/track.cpp
 )
 
 set(TEST_SOURCES
     tests/main.cpp
     tests/attraction.cpp
     tests/employee.cpp
+    tests/lifeguard.cpp
+    tests/cashier.cpp
+    tests/time.cpp
 )
 
 set(MAIN_SOURCES

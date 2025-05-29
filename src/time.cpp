@@ -15,17 +15,17 @@ Time::Time(const std::string& time_str) {
     if (time_str.size() != 5 || time_str[2] != ':') {
         throw std::invalid_argument("Time string must be in format hh:mm");
     }
-    int hours = std::stoi(time_str.substr(0, 2));
-    int minutes = std::stoi(time_str.substr(3, 2));
-    int total_minutes = hours * 60 + minutes;
-    int ticks = total_minutes / tick_length;
+    unsigned hours = std::stoi(time_str.substr(0, 2));
+    unsigned minutes = std::stoi(time_str.substr(3, 2));
+    unsigned total_minutes = hours * 60 + minutes;
+    unsigned ticks = total_minutes / tick_length;
+
+    if (hours >= 24 || minutes >= 60) {
+        throw std::invalid_argument("Malformatted time string");
+    }
+
     validate_time(ticks);
     this->ticks_from_start_of_day = ticks;
-}
-
-Time Time::operator=(int ticks_from_start_of_day)
-{
-    return Time(ticks_from_start_of_day);
 }
 
 void Time::set_time(int ticks_from_start_of_day) {
@@ -37,10 +37,15 @@ void Time::set_time(const std::string& time_str) {
     if (time_str.size() != 5 || time_str[2] != ':') {
         throw std::invalid_argument("Time string must be in format hh:mm");
     }
-    int hours = std::stoi(time_str.substr(0, 2));
-    int minutes = std::stoi(time_str.substr(3, 2));
-    int total_minutes = hours * 60 + minutes;
-    int ticks = total_minutes / tick_length;
+    unsigned hours = std::stoi(time_str.substr(0, 2));
+    unsigned minutes = std::stoi(time_str.substr(3, 2));
+    unsigned total_minutes = hours * 60 + minutes;
+    unsigned ticks = total_minutes / tick_length;
+
+    if (hours >= 24 || minutes >= 60) {
+        throw std::invalid_argument("Malformatted time string");
+    }
+
     validate_time(ticks);
     this->ticks_from_start_of_day = ticks;
 }

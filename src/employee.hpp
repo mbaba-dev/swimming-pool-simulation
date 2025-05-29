@@ -1,8 +1,6 @@
 #ifndef EMPLOYEE_HPP
 #define EMPLOYEE_HPP
 
-// TODO Make this class abstract
-
 #include <string>
 #include "time.hpp"
 
@@ -30,9 +28,7 @@ class Employee
         void make_busy();
         void make_free();
 
-        virtual void update();
-
-        // TODO add "virtual" tag when tests are fixed
+        void update();
         std::string to_string() const;
 };
 

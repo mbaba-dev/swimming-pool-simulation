@@ -1,6 +1,6 @@
-#include "employee.hpp"
-#include <utility>
 #include <format>
+#include <utility>
+#include "employee.hpp"
 
 Employee::Employee(const std::string &name, unsigned hourly_rate_cents)
     : name(name), hourly_rate_cents(hourly_rate_cents), working_hours(std::pair<Time, Time>(Time(0), Time(0))) {}
@@ -53,6 +53,11 @@ void Employee::make_busy()
 void Employee::make_free()
 {
     this->busy = false;
+}
+
+void Employee::update()
+{
+    ;;  // Nothing to do in here
 }
 
 std::string Employee::to_string() const
