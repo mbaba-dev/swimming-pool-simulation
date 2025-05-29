@@ -13,6 +13,7 @@ set(COMMON_SOURCES
     src/cashier.cpp
     src/jaccuzi.cpp
     src/lifeguard.cpp
+    src/instructor.cpp
     src/sauna.cpp
     src/slide.cpp
     src/track.cpp
@@ -23,6 +24,7 @@ set(TEST_SOURCES
     tests/attraction.cpp
     tests/employee.cpp
     tests/lifeguard.cpp
+    tests/instructor.cpp
     tests/cashier.cpp
     tests/time.cpp
 )
