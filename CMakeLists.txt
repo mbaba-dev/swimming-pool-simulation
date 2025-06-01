@@ -15,6 +15,7 @@ set(COMMON_SOURCES
     src/lifeguard.cpp
     src/instructor.cpp
     src/sauna.cpp
+    src/random.cpp
     src/slide.cpp
     src/track.cpp
     src/client.cpp

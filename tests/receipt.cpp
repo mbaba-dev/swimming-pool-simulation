@@ -3,13 +3,12 @@
 #include "../src/receipt.hpp"
 #include "../src/time.hpp"
 #include <string>
-#include <utility>
 
 TEST_CASE("Receipt constructor and getters") {
     Time entry_time("08:00");
-    Receipt receipt(TICKET_1H, 150, entry_time, false);
+    Receipt receipt(ETicketType::TICKET_1H, 150, entry_time, false);
 
-    REQUIRE(receipt.get_type() == TICKET_1H);
+    REQUIRE(receipt.get_type() == ETicketType::TICKET_1H);
     REQUIRE(receipt.get_cost() == 150);
     REQUIRE(receipt.get_entry_time().to_string() == "08:00");
     REQUIRE(receipt.get_is_discounted() == false);
@@ -17,7 +16,7 @@ TEST_CASE("Receipt constructor and getters") {
 
 TEST_CASE("Receipt duration calculation and clamping") {
     Time entry_time("23:00"); // Late entry time
-    Receipt receipt(TICKET_2H, 300, entry_time, false);
+    Receipt receipt(ETicketType::TICKET_2H, 300, entry_time, false);
 
     // Duration should be clamped to working_hours_end - entry_time
     unsigned duration_ticks = receipt.get_duration_in_ticks();
@@ -33,7 +32,7 @@ TEST_CASE("Receipt duration calculation and clamping") {
 
 TEST_CASE("Receipt to_string output format") {
     Time entry_time("10:00");
-    Receipt receipt(TICKET_3H, 450, entry_time, true);
+    Receipt receipt(ETicketType::TICKET_3H, 450, entry_time, true);
 
     std::string output = receipt.to_string();
 
@@ -47,7 +46,7 @@ TEST_CASE("Receipt to_string output format") {
 
 TEST_CASE("Receipt all-day ticket duration and output") {
     Time entry_time("07:00");
-    Receipt receipt(TICKET_DAY, 1000, entry_time, false);
+    Receipt receipt(ETicketType::TICKET_DAY, 1000, entry_time, false);
 
     std::string output = receipt.to_string();
 
@@ -58,7 +57,7 @@ TEST_CASE("Receipt all-day ticket duration and output") {
 
 TEST_CASE("Receipt discounted ticket setters") {
     Time entry_time("09:00");
-    Receipt receipt(TICKET_1H, 200, entry_time, false);
+    Receipt receipt(ETicketType::TICKET_1H, 200, entry_time, false);
 
     REQUIRE(receipt.get_is_discounted() == false);
     receipt.set_is_discounted(true);
@@ -67,7 +66,7 @@ TEST_CASE("Receipt discounted ticket setters") {
 
 TEST_CASE("Receipt cost setters and getters") {
     Time entry_time("11:00");
-    Receipt receipt(TICKET_1H, 200, entry_time, false);
+    Receipt receipt(ETicketType::TICKET_1H, 200, entry_time, false);
 
     REQUIRE(receipt.get_cost() == 200);
     receipt.set_cost(300);
@@ -76,7 +75,7 @@ TEST_CASE("Receipt cost setters and getters") {
 
 TEST_CASE("Receipt entry time setters and getters") {
     Time entry_time("12:00");
-    Receipt receipt(TICKET_1H, 200, entry_time, false);
+    Receipt receipt(ETicketType::TICKET_1H, 200, entry_time, false);
 
     REQUIRE(receipt.get_entry_time().to_string() == "12:00");
     Time new_entry_time("13:00");
@@ -86,7 +85,7 @@ TEST_CASE("Receipt entry time setters and getters") {
 
 TEST_CASE("Receipt duration setters and getters") {
     Time entry_time("14:00");
-    Receipt receipt(TICKET_1H, 200, entry_time, false);
+    Receipt receipt(ETicketType::TICKET_1H, 200, entry_time, false);
 
     unsigned original_duration = receipt.get_duration_in_ticks();
     receipt.set_duration_in_ticks(original_duration + 1);
