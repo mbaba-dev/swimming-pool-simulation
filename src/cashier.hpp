@@ -27,7 +27,7 @@ class Cashier : public Employee
         void update();
         std::string to_string() const;
 
-        Receipt generate_receipt(const Client &client) const;
+        Receipt generate_receipt(const Client &client, Time current_time) const;
 };
 
 #endif

@@ -2,9 +2,11 @@
 #include <map>
 #include "cashier.hpp"
 #include "employee.hpp"
+#include "random.hpp"
 #include "client.hpp"
 
 // TODO move to config
+const unsigned discount_percent = 35;
 const std::map<ETicketType, unsigned> price_map = {
     { ETicketType::TICKET_1H, 3000 },
     { ETicketType::TICKET_2H, 5000 },
@@ -60,11 +62,15 @@ std::string Cashier::to_string() const
     );
 }
 
-/*
-Receipt Cashier::generate_receipt(const Client &client) const
+Receipt Cashier::generate_receipt(const Client &client, Time current_time) const
 {
     // Pick random ticket type
+    auto type = ETicketType(Random::random_int(0, 3));
+    auto cost = price_map.at(type);
+    bool discounted = client.get_discount_eligibility();
 
-    // return Receipt();
+    // Apply discount
+    if (discounted) cost = cost * (100 - discount_percent) / 100;
+
+    return Receipt(type, cost, current_time, discounted);
 }
-*/
