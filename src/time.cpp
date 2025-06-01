@@ -1,9 +1,10 @@
 #include "time.hpp"
+#include <stdexcept>
 #include <format>
 
-Time::Time(int ticks_from_start_of_day) {
-    validate_time(ticks_from_start_of_day);
-    this->ticks_from_start_of_day = ticks_from_start_of_day;
+Time::Time(unsigned ticks) {
+    validate_time(ticks);
+    this->ticks = ticks;
 }
 
 Time::Time(const std::string& time_str) {
@@ -20,12 +21,12 @@ Time::Time(const std::string& time_str) {
     }
 
     validate_time(ticks);
-    this->ticks_from_start_of_day = ticks;
+    this->ticks = ticks;
 }
 
-void Time::set_time(int ticks_from_start_of_day) {
-    validate_time(ticks_from_start_of_day);
-    this->ticks_from_start_of_day = ticks_from_start_of_day;
+void Time::set_time(unsigned ticks) {
+    validate_time(ticks);
+    this->ticks = ticks;
 }
 
 void Time::set_time(const std::string& time_str) {
@@ -42,29 +43,27 @@ void Time::set_time(const std::string& time_str) {
     }
 
     validate_time(ticks);
-    this->ticks_from_start_of_day = ticks;
+    this->ticks = ticks;
 }
 
-int Time::get_time_in_ticks() const {
-    return ticks_from_start_of_day;
+unsigned Time::get_time_in_ticks() const {
+    return ticks;
 }
 
-int Time::get_hours() const {
-    return (ticks_from_start_of_day * tick_length) / 60;
+unsigned Time::get_hours() const {
+    return (ticks * tick_length) / 60;
 }
 
-int Time::get_minutes() const {
-    return (ticks_from_start_of_day * tick_length) % 60;
+unsigned Time::get_minutes() const {
+    return (ticks * tick_length) % 60;
 }
 
 std::string Time::to_string() const {
     return std::format("{:02}:{:02}", get_hours(), get_minutes());
 }
 
-void validate_time(int time) {
-    if (time < working_hours_start) {
-        throw std::invalid_argument("Invalid time: before working hours");
-    } else if (time > working_hours_end) {
-        throw std::invalid_argument("Invalid time: after working hours");
+void Time::validate_time(unsigned time) {
+    if (time > ((24 * 60) / tick_length)) {
+        throw std::invalid_argument("Invalid time: cannot be larger than 24:00");
     }
 }

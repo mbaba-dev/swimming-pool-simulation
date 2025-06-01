@@ -25,7 +25,7 @@ TEST_CASE("Receipt duration calculation and clamping") {
 
     // Duration for 2h ticket in ticks
     unsigned expected_duration = 2 * 60 / tick_length;
-    if (static_cast<int>(entry_time.get_time_in_ticks() + expected_duration) > working_hours_end) {
+    if ((entry_time.get_time_in_ticks() + expected_duration) > working_hours_end) {
         expected_duration = static_cast<unsigned>(working_hours_end - entry_time.get_time_in_ticks());
     }
     REQUIRE(duration_ticks == expected_duration);

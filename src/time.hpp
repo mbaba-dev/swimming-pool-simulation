@@ -3,28 +3,27 @@
 
 #include <string>
 
-constexpr int tick_length = 5; // length of one tick in minutes
+constexpr unsigned tick_length = 5; // length of one tick in minutes
 
-constexpr int working_hours_start = (0 * 60) / tick_length; // 00:00 in ticks
-constexpr int working_hours_end = (24 * 60) / tick_length;  // 24:00 in ticks
+constexpr unsigned working_hours_start = (0 * 60) / tick_length; // 00:00 in ticks
+constexpr unsigned working_hours_end = (24 * 60) / tick_length;  // 24:00 in ticks
 
 class Time {
 private:
-    int ticks_from_start_of_day;
+    unsigned ticks;
+    virtual void validate_time(unsigned time);
 
 public:
-    Time(int ticks_from_start_of_day);
+    Time(unsigned ticks);
     Time(const std::string& time_str);
 
-    void set_time(int ticks_from_start_of_day);
+    void set_time(unsigned ticks);
     void set_time(const std::string& time_str);
-    int get_time_in_ticks() const;
-    int get_hours() const;
-    int get_minutes() const;
+    unsigned get_time_in_ticks() const;
+    unsigned get_hours() const;
+    unsigned get_minutes() const;
 
     std::string to_string() const;
 };
-
-void validate_time(int time);
 
 #endif

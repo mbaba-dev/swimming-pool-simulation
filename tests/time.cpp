@@ -18,7 +18,6 @@ TEST_CASE("Time construction from valid ticks", "[Time]") {
 }
 
 TEST_CASE("Time construction from invalid ticks throws", "[Time]") {
-    REQUIRE_THROWS_AS(Time(-1), std::invalid_argument);
     REQUIRE_THROWS_AS(Time(289), std::invalid_argument);
 }
 
@@ -52,7 +51,6 @@ TEST_CASE("Set time with valid ticks", "[Time]") {
 
 TEST_CASE("Set time with invalid ticks throws", "[Time]") {
     Time t(0);
-    REQUIRE_THROWS_AS(t.set_time(-1), std::invalid_argument);
     REQUIRE_THROWS_AS(t.set_time(289), std::invalid_argument);
 }
 
@@ -84,11 +82,4 @@ TEST_CASE("to_string returns correct format", "[Time]") {
 
     Time t4(287);
     REQUIRE(t4.to_string() == "23:55");
-}
-
-TEST_CASE("validate_time throws on invalid ticks", "[validate_time]") {
-    REQUIRE_THROWS_AS(validate_time(-1), std::invalid_argument);
-    REQUIRE_THROWS_AS(validate_time(289), std::invalid_argument);
-    REQUIRE_NOTHROW(validate_time(0));
-    REQUIRE_NOTHROW(validate_time(288));
 }
