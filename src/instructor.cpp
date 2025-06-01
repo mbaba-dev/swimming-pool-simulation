@@ -12,7 +12,7 @@ void Instructor::add_client(const void *client)
     if (has_client(client)) {
         throw std::runtime_error("Client is already instructed");
     }
-    if (instructed_clients.size() < max_instructed_clients) {
+    if (instructed_clients.size() >= max_instructed_clients) {
         throw std::runtime_error("Instructor can't instruct any more clients");
     }
 

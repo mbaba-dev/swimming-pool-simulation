@@ -6,6 +6,7 @@
 
 #include "enums.hpp"
 #include "receipt.hpp"
+#include "time_of_day.hpp"
 
 // #include "attraction.hpp"
 class Attraction;
@@ -20,8 +21,8 @@ private:
     Receipt receipt;
     const Attraction* current_attraction;
     bool needs_intervention;
-    int attraction_entry_time; // FIXME is this even used?
-    int time_left; // FIXME is this even used?
+    TimeOfDay attraction_entry_time; // FIXME is this even used?
+    Time time_left; // FIXME is this even used?
 
 public:
     Client(std::string first_name, std::string last_name, bool discount_eligibility, const std::string& skill_level_str);
@@ -51,11 +52,11 @@ public:
     bool get_needs_intervention() const;
     void set_needs_intervention(bool needs_intervention);
 
-    int get_time_left() const;
-    void set_time_left(int time_left);
+    Time get_time_left() const;
+    void set_time_left(Time time_left);
 
-    int get_attraction_entry_time() const;
-    void set_attraction_entry_time(int attraction_entry_time);
+    TimeOfDay get_attraction_entry_time() const;
+    void set_attraction_entry_time(TimeOfDay attraction_entry_time);
 
     // TODO Implement select methods
     // void select_attraction(const std::vector<const Attraction*> &attractions);

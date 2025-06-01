@@ -2,17 +2,19 @@
 #include "enums.hpp" 
 #include <sstream>
 #include "attraction.hpp"
+#include "time.hpp"
+#include "time_of_day.hpp"
 
 Client::Client(std::string first_name, std::string last_name, bool discount_eligibility, const std::string& skill_level_str)
     : first_name(first_name),
       last_name(last_name),
       discount_eligibility(discount_eligibility),
       skill_level(string_to_skill_level(skill_level_str)),
-      receipt(ETicketType::TICKET_1H, 0, Time(0), false),
+      receipt(ETicketType::TICKET_1H, 0, TimeOfDay(0), false),
       current_attraction(nullptr),
       needs_intervention(false),
-      attraction_entry_time(0),
-      time_left(0) {}
+      attraction_entry_time(TimeOfDay(0)),
+      time_left(Time(0)) {}
 
 const std::string &Client::get_first_name() const {
     return first_name;
@@ -78,19 +80,19 @@ void Client::set_needs_intervention(bool needs_intervention) {
     this->needs_intervention = needs_intervention;
 }
 
-int Client::get_time_left() const {
+Time Client::get_time_left() const {
     return time_left;
 }
 
-void Client::set_time_left(int time_left) {
+void Client::set_time_left(Time time_left) {
     this->time_left = time_left;
 }
 
-int Client::get_attraction_entry_time() const {
+TimeOfDay Client::get_attraction_entry_time() const {
     return attraction_entry_time;
 }
 
-void Client::set_attraction_entry_time(int attraction_entry_time) {
+void Client::set_attraction_entry_time(TimeOfDay attraction_entry_time) {
     this->attraction_entry_time = attraction_entry_time;
 }
 

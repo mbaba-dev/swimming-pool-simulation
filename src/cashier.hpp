@@ -5,6 +5,7 @@
 #include "time.hpp"
 #include "client.hpp"
 #include "receipt.hpp"
+#include "time_of_day.hpp"
 
 class Cashier : public Employee
 {
@@ -27,7 +28,7 @@ class Cashier : public Employee
         void update();
         std::string to_string() const;
 
-        Receipt generate_receipt(const Client &client, Time current_time) const;
+        Receipt generate_receipt(const Client &client, TimeOfDay current_time) const;
 };
 
 #endif

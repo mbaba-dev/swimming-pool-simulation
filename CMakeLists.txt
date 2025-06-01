@@ -10,6 +10,7 @@ set(COMMON_SOURCES
     src/attraction.cpp
     src/employee.cpp
     src/time.cpp
+    src/time_of_day.cpp
     src/cashier.cpp
     src/jaccuzi.cpp
     src/lifeguard.cpp
@@ -34,6 +35,8 @@ set(TEST_SOURCES
     tests/time.cpp
     tests/client.cpp
     tests/receipt.cpp
+    tests/time_of_day.cpp
+
 )
 
 set(MAIN_SOURCES
