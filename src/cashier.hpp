@@ -4,6 +4,7 @@
 #include "employee.hpp"
 #include "time.hpp"
 #include "client.hpp"
+#include "receipt.hpp"
 
 class Cashier : public Employee
 {
@@ -26,8 +27,7 @@ class Cashier : public Employee
         void update();
         std::string to_string() const;
 
-        // TODO Implement the receipt generation
-        // Receipt generate_receipt();
+        Receipt generate_receipt(const Client &client) const;
 };
 
 #endif

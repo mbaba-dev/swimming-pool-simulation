@@ -6,7 +6,7 @@ Receipt::Receipt(ETicketType type, unsigned cost, Time entry_time, bool is_disco
     unsigned duration = get_duration_for_ticket_type_in_ticks(type);
     unsigned entry_ticks = entry_time.get_time_in_ticks();
     unsigned max_duration = working_hours_end - entry_ticks;
-    if (type == TICKET_DAY) {
+    if (type == ETicketType::TICKET_DAY) {
       duration = max_duration;
     } else if (duration > max_duration) {
       duration = max_duration;
@@ -56,7 +56,7 @@ void Receipt::set_is_discounted(bool is_discounted) {
 
 std::string Receipt::to_string() const {
   std::string duration_str;
-  if (type == TICKET_DAY) {
+  if (type == ETicketType::TICKET_DAY) {
     duration_str = "all-day ticket";
   } else {
     unsigned total_minutes = get_duration_in_ticks() * tick_length;
@@ -84,13 +84,13 @@ std::string Receipt::to_string() const {
 
 unsigned Receipt::get_duration_for_ticket_type_in_ticks(ETicketType type) {
   switch (type) {
-    case TICKET_1H:
+    case ETicketType::TICKET_1H:
       return 1 * 60 / tick_length;
-    case TICKET_2H:
+    case ETicketType::TICKET_2H:
       return 2 * 60 / tick_length;
-    case TICKET_3H:
+    case ETicketType::TICKET_3H:
       return 3 * 60 / tick_length;
-    case TICKET_DAY:
+    case ETicketType::TICKET_DAY:
       return working_hours_end - working_hours_start;
     default:
       return 0;

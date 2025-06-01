@@ -1,7 +1,16 @@
 #include <format>
+#include <map>
 #include "cashier.hpp"
 #include "employee.hpp"
 #include "client.hpp"
+
+// TODO move to config
+const std::map<ETicketType, unsigned> price_map = {
+    { ETicketType::TICKET_1H, 3000 },
+    { ETicketType::TICKET_2H, 5000 },
+    { ETicketType::TICKET_3H, 7000 },
+    { ETicketType::TICKET_DAY, 10000 }
+};
 
 Cashier::Cashier(const std::string &name, unsigned hourly_rate_cents) :
     Employee(name, hourly_rate_cents), served_client(nullptr), service_time_left(0) {}
@@ -50,3 +59,12 @@ std::string Cashier::to_string() const
         get_service_time_left().to_string()
     );
 }
+
+/*
+Receipt Cashier::generate_receipt(const Client &client) const
+{
+    // Pick random ticket type
+
+    // return Receipt();
+}
+*/

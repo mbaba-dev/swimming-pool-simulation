@@ -51,7 +51,6 @@ float Random::random_float()
     return dis(gen);
 }
 
-
 int Random::random_int(int min_int, int max_int)
 {
     static std::random_device rd;
