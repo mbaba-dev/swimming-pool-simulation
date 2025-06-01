@@ -1,9 +1,10 @@
 #include <format>
 #include <utility>
 #include "employee.hpp"
+#include "time_of_day.hpp"
 
 Employee::Employee(const std::string &name, unsigned hourly_rate_cents)
-    : name(name), hourly_rate_cents(hourly_rate_cents), working_hours(std::pair<Time, Time>(Time(0), Time(0))) {}
+    : name(name), hourly_rate_cents(hourly_rate_cents), working_hours(std::pair<TimeOfDay, TimeOfDay>(TimeOfDay(0), TimeOfDay(0))) {}
 
 std::string Employee::get_name() const
 {
@@ -15,7 +16,7 @@ unsigned Employee::get_hourly_rate_cents() const
     return hourly_rate_cents;
 }
 
-std::pair<Time, Time> Employee::get_working_hours() const
+std::pair<TimeOfDay, TimeOfDay> Employee::get_working_hours() const
 {
     return working_hours;
 }
@@ -32,12 +33,12 @@ void Employee::set_hourly_rate_cents(unsigned rate)
 
 void Employee::set_working_hours(const std::string& start_time, const std::string& end_time)
 {
-    this->working_hours = std::pair<Time, Time>(Time(start_time), Time(end_time));
+    this->working_hours = std::pair<TimeOfDay, TimeOfDay>(TimeOfDay(start_time), TimeOfDay(end_time));
 }
 
 void Employee::set_working_hours(int start_ticks, int end_ticks)
 {
-    this->working_hours = std::pair<Time, Time>(Time(start_ticks), Time(end_ticks));
+    this->working_hours = std::pair<TimeOfDay, TimeOfDay>(TimeOfDay(start_ticks), TimeOfDay(end_ticks));
 }
 
 bool Employee::is_busy() const

@@ -4,8 +4,8 @@
 #include <string>
 #include <vector>
 #include <queue>
-#include "time.hpp"
 #include "client.hpp"
+#include "time_of_day.hpp"
 
 class Attraction
 {
@@ -14,16 +14,16 @@ class Attraction
         unsigned capacity;
         std::vector<const Client*> current_clients;
         std::queue<const Client*> queued_clients;
-        std::pair<Time, Time> working_hours;
+        std::pair<TimeOfDay, TimeOfDay> working_hours;
 
     public:
         Attraction(const std::string &name, unsigned capacity);
 
         std::string get_name() const;
         unsigned get_capacity() const;
-        const std::vector<const Client*>& get_current_clients() const; // Changed return type
-        const std::queue<const Client*>& get_queued_clients() const; // Changed return type
-        std::pair<Time, Time> get_working_hours() const;
+        const std::vector<const Client*>& get_current_clients() const;
+        const std::queue<const Client*>& get_queued_clients() const;
+        std::pair<TimeOfDay, TimeOfDay> get_working_hours() const;
 
         void set_name(std::string name);
         void set_capacity(unsigned capacity);

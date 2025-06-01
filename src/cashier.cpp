@@ -4,6 +4,7 @@
 #include "employee.hpp"
 #include "random.hpp"
 #include "client.hpp"
+#include "time_of_day.hpp"
 
 // TODO move to config
 const unsigned discount_percent = 35;
@@ -15,7 +16,7 @@ const std::map<ETicketType, unsigned> price_map = {
 };
 
 Cashier::Cashier(const std::string &name, unsigned hourly_rate_cents) :
-    Employee(name, hourly_rate_cents), served_client(nullptr), service_time_left(0) {}
+    Employee(name, hourly_rate_cents), served_client(nullptr), service_time_left(Time(0)) {}
 
 void Cashier::set_served_client(const Client* client)
 {
@@ -62,7 +63,7 @@ std::string Cashier::to_string() const
     );
 }
 
-Receipt Cashier::generate_receipt(const Client &client, Time current_time) const
+Receipt Cashier::generate_receipt(const Client &client, TimeOfDay current_time) const
 {
     // Pick random ticket type
     auto type = ETicketType(Random::random_int(0, 3));
