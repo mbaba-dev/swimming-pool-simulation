@@ -3,12 +3,12 @@
 
 #include <string> 
 
-enum SkillLevel
+enum class SkillLevel
 {
     BEGINNER, BASIC, ADVANCED, EXPERT
 };
 
-enum ETicketType
+enum class ETicketType
 {
     TICKET_1H,
     TICKET_2H,
