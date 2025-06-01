@@ -34,6 +34,7 @@ set(TEST_SOURCES
     tests/cashier.cpp
     tests/time.cpp
     tests/client.cpp
+    tests/config.cpp
     tests/receipt.cpp
     tests/time_of_day.cpp
 

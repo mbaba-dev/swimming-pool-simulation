@@ -15,6 +15,7 @@ class Cashier : public Employee
 
     public:
         Cashier(const std::string &name, unsigned hourly_rate_cents);
+        Cashier(const Employee &emp);
 
         const Client* get_served_client() const;
         Time get_service_time_left() const;

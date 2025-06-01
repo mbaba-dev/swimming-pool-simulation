@@ -15,6 +15,7 @@ class Lifeguard : public Employee
 
     public:
         Lifeguard(const std::string &name, unsigned hourly_rate_cents);
+        Lifeguard(const Employee &emp);
 
         const void* get_intervention_client() const;
         Time get_intervention_time_left() const;

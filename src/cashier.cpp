@@ -18,6 +18,9 @@ const std::map<ETicketType, unsigned> price_map = {
 Cashier::Cashier(const std::string &name, unsigned hourly_rate_cents) :
     Employee(name, hourly_rate_cents), served_client(nullptr), service_time_left(Time(0)) {}
 
+Cashier::Cashier(const Employee &emp) :
+    Employee(emp), served_client(nullptr), service_time_left(Time(0)) {}
+
 void Cashier::set_served_client(const Client* client)
 {
     served_client = client;

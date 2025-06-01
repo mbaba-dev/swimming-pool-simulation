@@ -5,6 +5,9 @@
 Lifeguard::Lifeguard(const std::string &name, unsigned hourly_rate_cents) :
     Employee(name, hourly_rate_cents), intervention_client(nullptr), intervention_time_left(0) {}
 
+Lifeguard::Lifeguard(const Employee &emp) :
+    Employee(emp), intervention_client(nullptr), intervention_time_left(0) {}
+
 void Lifeguard::set_intervention_client(const void* client)
 {
     intervention_client = client;

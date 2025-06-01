@@ -13,6 +13,7 @@ class Instructor : public Employee
 
     public:
         Instructor(const std::string &name, unsigned hourly_rate_cents, unsigned max_clients);
+        Instructor(const Employee &emp, unsigned max_clients);
 
         void add_client(const void *client);  // TODO Change to Client*
         bool has_client(const void *client) const;  // TODO Change to Client*

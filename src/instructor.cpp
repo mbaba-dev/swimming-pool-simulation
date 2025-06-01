@@ -7,6 +7,11 @@ Instructor::Instructor(const std::string &name, unsigned hourly_rate_cents, unsi
     max_instructed_clients(max_clients), instructed_clients()
 {}
 
+Instructor::Instructor(const Employee &emp, unsigned max_clients) :
+    Employee(emp), instruction_time_left(0),
+    max_instructed_clients(max_clients), instructed_clients()
+{}
+
 void Instructor::add_client(const void *client)
 {
     if (has_client(client)) {
