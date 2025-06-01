@@ -21,6 +21,7 @@ set(COMMON_SOURCES
     src/client.cpp
     src/enums.cpp
     src/receipt.cpp
+    src/config.cpp
 )
 
 set(TEST_SOURCES
@@ -43,7 +44,13 @@ set(MAIN_SOURCES
 add_executable(${PROJECT}_tests ${COMMON_SOURCES} ${TEST_SOURCES})
 target_compile_options(${PROJECT}_tests PRIVATE -Wall -Wextra -Wpedantic -Werror -g -O0)
 target_link_libraries(${PROJECT}_tests Catch2)
+target_link_options(${PROJECT}_tests PRIVATE -fsanitize=address)
+target_compile_options(${PROJECT}_tests PRIVATE -fsanitize=address)
+target_include_directories(${PROJECT}_tests PRIVATE lib)
 
 # Main executable
 add_executable(${PROJECT} ${COMMON_SOURCES} ${MAIN_SOURCES})
 target_compile_options(${PROJECT} PRIVATE -Wall -Wextra -Wpedantic -Werror -g -O0)
+target_link_options(${PROJECT} PRIVATE -fsanitize=address)
+target_compile_options(${PROJECT} PRIVATE -fsanitize=address)
+target_include_directories(${PROJECT} PRIVATE lib)

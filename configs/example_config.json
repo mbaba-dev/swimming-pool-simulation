@@ -1,0 +1,96 @@
+{
+    "employees": {
+        "instructors": [
+            { 
+                "name": "Instructor 1 name",
+                "hourly_rate_cents": 2000,
+                "working_hours": [ "08:00", "16:00" ],
+                "max_instructed_clients": 3
+            },
+            {
+                "name": "Instructor 2 name",
+                "hourly_rate_cents": 2300,
+                "working_hours": [ "12:00", "20:00" ],
+                "max_instructed_clients": 2
+            }
+        ],
+        "lifeguards": [
+            { 
+                "name": "Lifeguard 1 name",
+                "hourly_rate_cents": 2000,
+                "working_hours": [ "08:00", "16:00" ]
+            },
+            {
+                "name": "Lifeguard 2 name",
+                "hourly_rate_cents": 2300,
+                "working_hours": [ "12:00", "20:00" ]
+            }
+        ],
+        "cashiers": [
+            { 
+                "name": "Cashier 1 name",
+                "hourly_rate_cents": 2000,
+                "working_hours": [ "08:00", "16:00" ]
+            },
+            {
+                "name": "Cashier 2 name",
+                "hourly_rate_cents": 2300,
+                "working_hours": [ "12:00", "20:00" ]
+            }
+        ]
+    },
+
+    "attractions": {
+        "tracks": [
+            {
+                "name": "Track 1 name",
+                "capacity": 1,
+                "working_hours": [ "08:00", "20:00" ],
+                "required_skill_level": "basic"
+            },
+            {
+                "name": "Track 2 name",
+                "capacity": 1,
+                "working_hours": [ "08:00", "20:00" ],
+                "required_skill_level": "advanced"
+            }
+        ],
+        "slides": [
+            {
+                "name": "Slide 1 name",
+                "capacity": 1,
+                "working_hours": [ "08:00", "16:00" ]
+            },
+            {
+                "name": "Slide 2 name",
+                "capacity": 1,
+                "working_hours": [ "08:00", "18:00" ]
+            }
+        ],
+        "jaccuzis": [
+            {
+                "name": "Jaccuzi 1 name",
+                "capacity": 3,
+                "working_hours": [ "08:00", "16:00" ]
+            },
+            {
+                "name": "Jaccuzi 2 name",
+                "capacity": 5,
+                "working_hours": [ "08:00", "18:00" ]
+            }
+        ],
+        "padding_pools": [
+            {
+                "name": "Padding pool 1 name",
+                "capacity": 3,
+                "working_hours": [ "08:00", "16:00" ]
+            },
+            {
+                "name": "Padding pool 2 name",
+                "capacity": 5,
+                "working_hours": [ "08:00", "18:00" ]
+            }
+        ]
+    }
+
+}

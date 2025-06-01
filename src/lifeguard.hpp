@@ -1,5 +1,5 @@
-#ifndef CASHIER_HPP
-#define CASHIER_HPP
+#ifndef LIFEGUARD_HPP
+#define LIFEGUARD_HPP
 
 #include <vector>
 #include "attraction.hpp"

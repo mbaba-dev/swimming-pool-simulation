@@ -21,8 +21,8 @@ class Attraction
 
         std::string get_name() const;
         unsigned get_capacity() const;
-        const std::vector<const Client*>& get_current_clients() const; // Changed return type
-        const std::queue<const Client*>& get_queued_clients() const; // Changed return type
+        const std::vector<const Client*>& get_current_clients() const;
+        const std::queue<const Client*>& get_queued_clients() const;
         std::pair<Time, Time> get_working_hours() const;
 
         void set_name(std::string name);
