@@ -1,11 +1,6 @@
 #include "time.hpp"
 #include <format>
 
-int tick_length = 5; // length of one tick in minutes
-
-const int working_hours_start = (0 * 60) / tick_length; // 00:00 in ticks
-const int working_hours_end = (24 * 60) / tick_length;  // 24:00 in ticks
-
 Time::Time(int ticks_from_start_of_day) {
     validate_time(ticks_from_start_of_day);
     this->ticks_from_start_of_day = ticks_from_start_of_day;

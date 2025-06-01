@@ -19,6 +19,7 @@ set(COMMON_SOURCES
     src/track.cpp
     src/client.cpp
     src/enums.cpp
+    src/receipt.cpp
 )
 
 set(TEST_SOURCES
@@ -30,6 +31,7 @@ set(TEST_SOURCES
     tests/cashier.cpp
     tests/time.cpp
     tests/client.cpp
+    tests/receipt.cpp
 )
 
 set(MAIN_SOURCES
