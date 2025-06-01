@@ -5,6 +5,7 @@
 #include <vector>
 
 #include "enums.hpp"
+#include "receipt.hpp"
 
 // #include "attraction.hpp"
 class Attraction;
@@ -16,8 +17,7 @@ private:
     bool discount_eligibility;
     SkillLevel skill_level;
     std::vector<const Attraction*> attraction_preferences;
-    // TODO Receipt class not implemented yet
-    // Receipt receipt_;
+    Receipt receipt;
     const Attraction* current_attraction;
     bool needs_intervention;
     int attraction_entry_time; // FIXME is this even used?
@@ -41,9 +41,8 @@ public:
     const std::vector<const Attraction*> &get_attraction_preferences() const;
     void set_attraction_preferences(const std::vector<const Attraction*> &attraction_preferences);
 
-    // TODO Receipt class not implemented yet
-    // const Receipt &get_receipt() const;
-    // void set_receipt(const Receipt &receipt);
+    const Receipt &get_receipt() const;
+    void set_receipt(const Receipt &receipt);
 
     const Attraction* get_current_attraction() const;
     void set_current_attraction(const Attraction* current_attraction);

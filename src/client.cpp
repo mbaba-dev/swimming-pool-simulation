@@ -8,11 +8,11 @@ Client::Client(std::string first_name, std::string last_name, bool discount_elig
       last_name(last_name),
       discount_eligibility(discount_eligibility),
       skill_level(string_to_skill_level(skill_level_str)),
+      receipt(ETicketType::TICKET_1H, 0, Time(0), false),
       current_attraction(nullptr),
       needs_intervention(false),
       attraction_entry_time(0),
       time_left(0) {}
-
 
 const std::string &Client::get_first_name() const {
     return first_name;
@@ -52,6 +52,14 @@ const std::vector<const Attraction*> &Client::get_attraction_preferences() const
 
 void Client::set_attraction_preferences(const std::vector<const Attraction*> &attraction_preferences) {
     this->attraction_preferences = attraction_preferences;
+}
+
+const Receipt &Client::get_receipt() const {
+    return receipt;
+}
+
+void Client::set_receipt(const Receipt &receipt) {
+    this->receipt = receipt;
 }
 
 const Attraction* Client::get_current_attraction() const {
