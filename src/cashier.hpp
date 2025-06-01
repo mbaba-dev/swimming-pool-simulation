@@ -3,23 +3,24 @@
 
 #include "employee.hpp"
 #include "time.hpp"
+#include "client.hpp"
 
 class Cashier : public Employee
 {
     private:
-        const void *served_client;  // TODO change to a client pointer
+        const Client *served_client;
         Time service_time_left;
 
     public:
         Cashier(const std::string &name, unsigned hourly_rate_cents);
 
-        const void* get_served_client() const;
+        const Client* get_served_client() const;
         Time get_service_time_left() const;
 
-        void set_served_client(const void *client);
+        void set_served_client(const Client *client);
         void set_service_time_left(const Time &time);
 
-        void serve_client(const void *client, Time service_time);
+        void serve_client(const Client *client, Time service_time);
         void finish_service();
 
         void update();

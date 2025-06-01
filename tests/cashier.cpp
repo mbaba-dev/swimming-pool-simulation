@@ -3,6 +3,7 @@
 #include "../src/cashier.hpp"
 #include <string>
 #include <utility>
+#include "../src/client.hpp"
 
 TEST_CASE("Cashier constructor and getters", "[Cashier]")
 {
@@ -15,6 +16,23 @@ TEST_CASE("Cashier constructor and getters", "[Cashier]")
     REQUIRE(cs.get_working_hours().second.get_hours() == 0);
     REQUIRE(cs.get_working_hours().second.get_minutes() == 0);
     REQUIRE(cs.is_busy() == false);
+}
+
+TEST_CASE("Serve client and get served client", "[Cashier]")
+{
+    Client client("John", "Doe", false, "beginner");
+    Cashier cashier("Alice", 1500);
+
+    cashier.serve_client(&client, Time("00:30"));
+
+    const Client* served_client = cashier.get_served_client();
+    REQUIRE(served_client != nullptr);
+    REQUIRE(served_client->get_first_name() == "John");
+    REQUIRE(served_client->get_last_name() == "Doe");
+
+    std::string cashier_str = cashier.to_string();
+    REQUIRE(cashier_str.find("John") != std::string::npos);
+    REQUIRE(cashier_str.find("Doe") != std::string::npos);
 }
 
 TEST_CASE("Cashier setters and getters", "[Cashier]")
