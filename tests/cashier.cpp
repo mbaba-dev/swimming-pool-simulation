@@ -4,6 +4,7 @@
 #include <string>
 #include <utility>
 #include "../src/client.hpp"
+#include "../src/time_of_day.hpp"
 
 TEST_CASE("Cashier constructor and getters", "[Cashier]")
 {
@@ -21,7 +22,7 @@ TEST_CASE("Cashier constructor and getters", "[Cashier]")
 TEST_CASE("generate_receipt produces valid receipts", "[Cashier][generate_receipt]")
 {
     Cashier cashier("TestCashier", 1000);
-    Time current_time("12:00");
+    TimeOfDay current_time("12:00");
 
     Client client_no_discount("No", "Discount", false, "beginner");
     Client client_with_discount("With", "Discount", true, "advanced");
@@ -29,19 +30,14 @@ TEST_CASE("generate_receipt produces valid receipts", "[Cashier][generate_receip
     auto receipt1 = cashier.generate_receipt(client_no_discount, current_time);
     auto receipt2 = cashier.generate_receipt(client_with_discount, current_time);
 
-    // Check ticket type is within valid range
     REQUIRE(static_cast<int>(receipt1.get_type()) >= 0);
     REQUIRE(static_cast<int>(receipt1.get_type()) <= 3);
     REQUIRE(static_cast<int>(receipt2.get_type()) >= 0);
     REQUIRE(static_cast<int>(receipt2.get_type()) <= 3);
 
-    // Check for no discount
     REQUIRE(receipt1.get_is_discounted() == false);
-
-    // Check for discount
     REQUIRE(receipt2.get_is_discounted() == true);
 
-    // Check entry time matches
     REQUIRE(receipt1.get_entry_time().to_string() == current_time.to_string());
     REQUIRE(receipt2.get_entry_time().to_string() == current_time.to_string());
 }
@@ -51,7 +47,7 @@ TEST_CASE("Serve client and get served client", "[Cashier]")
     Client client("John", "Doe", false, "beginner");
     Cashier cashier("Alice", 1500);
 
-    cashier.serve_client(&client, Time("00:30"));
+    cashier.serve_client(&client, TimeOfDay("00:30"));
 
     const Client* served_client = cashier.get_served_client();
     REQUIRE(served_client != nullptr);

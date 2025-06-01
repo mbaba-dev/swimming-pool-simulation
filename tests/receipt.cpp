@@ -19,15 +19,17 @@ TEST_CASE("Receipt duration calculation and clamping") {
     Receipt receipt(ETicketType::TICKET_2H, 300, entry_time, false);
 
     // Duration should be clamped to working_hours_end - entry_time
-    unsigned duration_ticks = receipt.get_duration_in_ticks();
-    REQUIRE(duration_ticks <= static_cast<unsigned>(working_hours_end - entry_time.get_time_in_ticks()));
+    auto duration = receipt.get_duration();
+    unsigned working_hours_end_ticks = static_cast<unsigned>(working_hours_end);
+    unsigned entry_time_ticks = entry_time.get_time_in_ticks();
+    REQUIRE(duration.get_time_in_ticks() <= working_hours_end_ticks - entry_time_ticks);
 
     // Duration for 2h ticket in ticks
     unsigned expected_duration = 2 * 60 / tick_length;
-    if ((entry_time.get_time_in_ticks() + expected_duration) > working_hours_end) {
-        expected_duration = static_cast<unsigned>(working_hours_end - entry_time.get_time_in_ticks());
+    if ((entry_time_ticks + expected_duration) > working_hours_end_ticks) {
+        expected_duration = working_hours_end_ticks - entry_time_ticks;
     }
-    REQUIRE(duration_ticks == expected_duration);
+    REQUIRE(duration.get_time_in_ticks() == expected_duration);
 }
 
 TEST_CASE("Receipt to_string output format") {
@@ -52,7 +54,8 @@ TEST_CASE("Receipt all-day ticket duration and output") {
 
     REQUIRE(output.find("all-day ticket") != std::string::npos);
     REQUIRE(output.find("normal ticket") != std::string::npos);
-    REQUIRE(std::to_string((receipt.get_duration_in_ticks())) == std::to_string((working_hours_end - entry_time.get_time_in_ticks())));
+    unsigned expected_duration = working_hours_end - entry_time.get_time_in_ticks();
+    REQUIRE(std::to_string(receipt.get_duration().get_time_in_ticks()) == std::to_string(expected_duration));
 }
 
 TEST_CASE("Receipt discounted ticket setters") {
@@ -87,7 +90,7 @@ TEST_CASE("Receipt duration setters and getters") {
     TimeOfDay entry_time("14:00");
     Receipt receipt(ETicketType::TICKET_1H, 200, entry_time, false);
 
-    unsigned original_duration = receipt.get_duration_in_ticks();
-    receipt.set_duration_in_ticks(original_duration + 1);
-    REQUIRE(receipt.get_duration_in_ticks() == original_duration + 1);
+    auto original_duration = receipt.get_duration();
+    receipt.set_duration(TimeOfDay(original_duration.get_time_in_ticks() + 1));
+    REQUIRE(receipt.get_duration().get_time_in_ticks() == original_duration.get_time_in_ticks() + 1);
 }

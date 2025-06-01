@@ -3,6 +3,7 @@
 #include "../src/attraction.hpp"
 #include "../src/enums.hpp"
 #include "../src/receipt.hpp"
+#include "../src/time_of_day.hpp"
 
 TEST_CASE("Client constructor and basic getters/setters", "[Client]") {
     SECTION("Default constructor values") {
@@ -13,8 +14,8 @@ TEST_CASE("Client constructor and basic getters/setters", "[Client]") {
         REQUIRE(client.get_skill_level() == SkillLevel::EXPERT);
         REQUIRE(client.get_current_attraction() == nullptr);
         REQUIRE(client.get_needs_intervention() == false);
-        REQUIRE(client.get_attraction_entry_time() == 0);
-        REQUIRE(client.get_time_left() == 0);
+        REQUIRE(client.get_attraction_entry_time().get_time_in_ticks() == 0);
+        REQUIRE(client.get_time_left().get_time_in_ticks() == 0);
         const Receipt &receipt = client.get_receipt();
         REQUIRE(receipt.get_type() == ETicketType::TICKET_1H);
         REQUIRE(receipt.get_cost() == 0);
@@ -29,7 +30,7 @@ TEST_CASE("Client constructor and basic getters/setters", "[Client]") {
 
     SECTION("Setting and getting receipt") {
         Client client("Walter", "White", true, "expert");
-        Receipt receipt(ETicketType::TICKET_2H, 100, Time(10), true);
+        Receipt receipt(ETicketType::TICKET_2H, 100, TimeOfDay(10), true);
         client.set_receipt(receipt);
         const Receipt &client_receipt = client.get_receipt();
         REQUIRE(client_receipt.get_type() == ETicketType::TICKET_2H);
@@ -97,17 +98,17 @@ TEST_CASE("Client constructor and basic getters/setters", "[Client]") {
     SECTION("Setting and getting time left") {
         Client client("Walter", "White", true, "expert");
         client.set_time_left(120);
-        REQUIRE(client.get_time_left() == 120);
+        REQUIRE(client.get_time_left().get_time_in_ticks() == 120);
         client.set_time_left(0);
-        REQUIRE(client.get_time_left() == 0);
+        REQUIRE(client.get_time_left().get_time_in_ticks() == 0);
     }
 
     SECTION("Setting and getting attraction entry time") {
         Client client("Walter", "White", true, "expert");
         client.set_attraction_entry_time(10);
-        REQUIRE(client.get_attraction_entry_time() == 10);
+        REQUIRE(client.get_attraction_entry_time().get_time_in_ticks() == 10);
         client.set_attraction_entry_time(0);
-        REQUIRE(client.get_attraction_entry_time() == 0);
+        REQUIRE(client.get_attraction_entry_time().get_time_in_ticks() == 0);
     }
 }
 

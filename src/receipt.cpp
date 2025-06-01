@@ -75,7 +75,7 @@ std::string price_str = std::to_string(zloty) + "," + (groszy < 10 ? "0" : "") +
 std::string receipt_str = "\n===START OF RECEIPT===\n";
 receipt_str += "entry time: " + entry_time.to_string() + "\n";
 receipt_str += "time of leaving: " + end_time.to_string() + "\n";
-receipt_str += "duration_ticks: " + duration_str + "\n";
+receipt_str += "duration: " + duration_str + "\n";
 receipt_str += discount_str + " ticket\n";
 receipt_str += "price: " + price_str + "\n";
 receipt_str += "====END OF RECEIPT====\n";
