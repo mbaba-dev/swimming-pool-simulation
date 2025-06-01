@@ -4,14 +4,16 @@
 #include "enums.hpp"
 #include "attraction.hpp"
 
-class Track : Attraction
+class Track : public Attraction
 {
     private:
         SkillLevel skill_level;
 
     public:
+        Track(const Attraction &attr, SkillLevel skill_level);
+
         SkillLevel get_skill_level() const;
-        void get_skill_level(SkillLevel level);
+        void set_skill_level(SkillLevel level);
 };
 
 #endif

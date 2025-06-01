@@ -79,14 +79,14 @@
                 "working_hours": [ "08:00", "18:00" ]
             }
         ],
-        "padding_pools": [
+        "saunas": [
             {
-                "name": "Padding pool 1 name",
+                "name": "Sauna 1 name",
                 "capacity": 3,
                 "working_hours": [ "08:00", "16:00" ]
             },
             {
-                "name": "Padding pool 2 name",
+                "name": "Sauna 2 name",
                 "capacity": 5,
                 "working_hours": [ "08:00", "18:00" ]
             }

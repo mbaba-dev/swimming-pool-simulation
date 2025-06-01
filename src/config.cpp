@@ -74,3 +74,82 @@ Cashier Config::get_cashier(unsigned index) const
 {
     return Cashier(get_employee("cashiers", index));
 }
+
+Attraction Config::get_attraction(const std::string &type, unsigned index) const
+{
+    auto attr_json = (*json_root)["attractions"][type][index];
+    if (!attr_json.is_object())
+        throw std::runtime_error("Failed to load an attraction from the config file");
+
+    if (!attr_json["name"].is_string())
+        throw std::runtime_error("Failed to load attraction name");
+    if (!attr_json["capacity"].is_number_unsigned())
+        throw std::runtime_error("Failed to load attraction capacity");
+    if (!attr_json["working_hours"][0].is_string() || !attr_json["working_hours"][1].is_string())
+        throw std::runtime_error("Failed to load attraction working hours");
+
+    Attraction attraction(attr_json["name"].get<std::string>(), attr_json["capacity"].get<unsigned>());
+    attraction.set_working_hours(
+        attr_json["working_hours"][0].get<std::string>(),
+        attr_json["working_hours"][1].get<std::string>()
+    );
+
+    return attraction;
+}
+
+unsigned Config::get_track_count() const
+{
+    if (!(*json_root)["attractions"]["tracks"].is_array())
+        throw std::runtime_error("Failed to load tracks from the config file");
+    return (*json_root)["attractions"]["tracks"].size();
+}
+
+Track Config::get_track(unsigned index) const
+{
+    Attraction base = get_attraction("tracks", index);
+
+    auto skill_level_json = (*json_root)["attractions"]["tracks"][index]["required_skill_level"];
+    if (!skill_level_json.is_string())
+        throw std::runtime_error("Failed to load track required skill level");
+
+    std::string skill_level_str = skill_level_json.get<std::string>();
+    auto skill_level = string_to_skill_level(skill_level_str);
+
+    return Track(base, skill_level);
+}
+
+unsigned Config::get_slide_count() const
+{
+    if (!(*json_root)["attractions"]["slides"].is_array())
+        throw std::runtime_error("Failed to load slides from the config file");
+    return (*json_root)["attractions"]["slides"].size();
+}
+
+Slide Config::get_slide(unsigned index) const
+{
+    return Slide(get_attraction("slides", index));
+}
+
+unsigned Config::get_sauna_count() const
+{
+    if (!(*json_root)["attractions"]["saunas"].is_array())
+        throw std::runtime_error("Failed to load saunas from the config file");
+    return (*json_root)["attractions"]["saunas"].size();
+}
+
+Sauna Config::get_sauna(unsigned index) const
+{
+    return Sauna(get_attraction("saunas", index));
+}
+
+unsigned Config::get_jaccuzi_count() const
+{
+    if (!(*json_root)["attractions"]["jaccuzis"].is_array())
+        throw std::runtime_error("Failed to load jaccuzis from the config file");
+    return (*json_root)["attractions"]["jaccuzis"].size();
+}
+
+Jaccuzi Config::get_jaccuzi(unsigned index) const
+{
+    return Jaccuzi(get_attraction("jaccuzis", index));
+}

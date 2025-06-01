@@ -3,6 +3,10 @@
 
 #include "attraction.hpp"
 
-class Sauna : Attraction {};
+class Sauna : public Attraction 
+{
+    public:
+        Sauna(const Attraction &attr);
+};
 
 #endif

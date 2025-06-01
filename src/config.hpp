@@ -7,6 +7,10 @@
 #include "instructor.hpp"
 #include "lifeguard.hpp"
 #include "cashier.hpp"
+#include "track.hpp"
+#include "sauna.hpp"
+#include "slide.hpp"
+#include "jaccuzi.hpp"
 
 class Config
 {
@@ -14,6 +18,7 @@ class Config
         std::unique_ptr<nlohmann::json> json_root;
 
         Employee get_employee(const std::string &type, unsigned index) const;
+        Attraction get_attraction(const std::string &type, unsigned index) const;
 
     public:
         explicit Config(const std::filesystem::path &config_path);
@@ -26,6 +31,18 @@ class Config
 
         unsigned get_cashier_count() const;
         Cashier get_cashier(unsigned index) const;
+
+        unsigned get_track_count() const;
+        Track get_track(unsigned index) const;
+
+        unsigned get_slide_count() const;
+        Slide get_slide(unsigned index) const;
+
+        unsigned get_sauna_count() const;
+        Sauna get_sauna(unsigned index) const;
+
+        unsigned get_jaccuzi_count() const;
+        Jaccuzi get_jaccuzi(unsigned index) const;
 };
 
 #endif

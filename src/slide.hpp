@@ -3,6 +3,10 @@
 
 #include "attraction.hpp"
 
-class Slide : Attraction {};
+class Slide : public Attraction 
+{
+    public:
+        Slide(const Attraction &attr);
+};
 
 #endif

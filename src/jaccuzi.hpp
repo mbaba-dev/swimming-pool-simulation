@@ -3,6 +3,10 @@
 
 #include "attraction.hpp"
 
-class Jaccuzi : Attraction {};
+class Jaccuzi : public Attraction 
+{
+    public:
+        Jaccuzi(const Attraction &attr);
+};
 
 #endif
