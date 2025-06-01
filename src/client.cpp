@@ -1,6 +1,7 @@
 #include "client.hpp"
 #include "enums.hpp" 
 #include <sstream>
+#include "attraction.hpp"
 
 Client::Client(std::string first_name, std::string last_name, bool discount_eligibility, const std::string& skill_level_str)
     : first_name(first_name),
@@ -45,19 +46,19 @@ void Client::set_skill_level(const std::string& skill_level_str) {
     skill_level = string_to_skill_level(skill_level_str);
 }
 
-const std::vector<Attraction*> &Client::get_attraction_preferences() const {
+const std::vector<const Attraction*> &Client::get_attraction_preferences() const {
     return attraction_preferences;
 }
 
-void Client::set_attraction_preferences(const std::vector<Attraction*> &attraction_preferences) {
+void Client::set_attraction_preferences(const std::vector<const Attraction*> &attraction_preferences) {
     this->attraction_preferences = attraction_preferences;
 }
 
-Attraction* Client::get_current_attraction() const {
+const Attraction* Client::get_current_attraction() const {
     return current_attraction;
 }
 
-void Client::set_current_attraction(Attraction* current_attraction) {
+void Client::set_current_attraction(const Attraction* current_attraction) {
     this->current_attraction = current_attraction;
 }
 

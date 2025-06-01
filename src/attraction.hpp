@@ -5,14 +5,15 @@
 #include <vector>
 #include <queue>
 #include "time.hpp"
+#include "client.hpp"
 
 class Attraction
 {
     private:
         std::string name;
         unsigned capacity;
-        std::vector<const void *> current_clients;  // TODO Replace with client ptrs
-        std::queue<const void *> queued_clients;  // TODO Replace with client ptrs
+        std::vector<const Client*> current_clients;
+        std::queue<const Client*> queued_clients;
         std::pair<Time, Time> working_hours;
 
     public:
@@ -20,8 +21,8 @@ class Attraction
 
         std::string get_name() const;
         unsigned get_capacity() const;
-        const std::vector<const void *>& get_current_clients() const;
-        const std::queue<const void *>& get_queued_clients() const;
+        const std::vector<const Client*>& get_current_clients() const; // Changed return type
+        const std::queue<const Client*>& get_queued_clients() const; // Changed return type
         std::pair<Time, Time> get_working_hours() const;
 
         void set_name(std::string name);

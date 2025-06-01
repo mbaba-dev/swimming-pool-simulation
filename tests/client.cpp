@@ -58,14 +58,14 @@ TEST_CASE("Client constructor and basic getters/setters", "[Client]") {
         Client client("Walter", "White", true, "expert");
         Attraction attraction1("att1", 10);
         Attraction attraction2("att2", 15);
-        std::vector<Attraction*> attractions = {&attraction1, &attraction2};
+        std::vector<const Attraction*> attractions = {&attraction1, &attraction2};
         client.set_attraction_preferences(attractions);
-        const std::vector<Attraction*> &prefs = client.get_attraction_preferences();
+        const std::vector<const Attraction*> &prefs = client.get_attraction_preferences();
         REQUIRE(prefs.size() == 2);
         REQUIRE(prefs[0]->get_name() == "att1");
         REQUIRE(prefs[1]->get_name() == "att2");
 
-        std::vector<Attraction*> empty_attractions;
+        std::vector<const Attraction*> empty_attractions;
         client.set_attraction_preferences(empty_attractions);
         REQUIRE(client.get_attraction_preferences().empty());
     }

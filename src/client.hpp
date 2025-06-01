@@ -5,9 +5,9 @@
 #include <vector>
 
 #include "enums.hpp"
-#include "attraction.hpp"
-#include "track.hpp"
-#include "instructor.hpp"
+
+// #include "attraction.hpp"
+class Attraction;
 
 class Client {
 private:
@@ -15,10 +15,10 @@ private:
     std::string last_name;
     bool discount_eligibility;
     SkillLevel skill_level;
-    std::vector<Attraction*> attraction_preferences;
+    std::vector<const Attraction*> attraction_preferences;
     // TODO Receipt class not implemented yet
     // Receipt receipt_;
-    Attraction* current_attraction;
+    const Attraction* current_attraction;
     bool needs_intervention;
     int attraction_entry_time; // FIXME is this even used?
     int time_left; // FIXME is this even used?
@@ -38,15 +38,15 @@ public:
     SkillLevel get_skill_level() const;
     void set_skill_level(const std::string& skill_level_str);
 
-    const std::vector<Attraction*> &get_attraction_preferences() const;
-    void set_attraction_preferences(const std::vector<Attraction*> &attraction_preferences);
+    const std::vector<const Attraction*> &get_attraction_preferences() const;
+    void set_attraction_preferences(const std::vector<const Attraction*> &attraction_preferences);
 
     // TODO Receipt class not implemented yet
     // const Receipt &get_receipt() const;
     // void set_receipt(const Receipt &receipt);
 
-    Attraction* get_current_attraction() const;
-    void set_current_attraction(Attraction* current_attraction);
+    const Attraction* get_current_attraction() const;
+    void set_current_attraction(const Attraction* current_attraction);
     void remove_current_attraction(); 
 
     bool get_needs_intervention() const;
@@ -59,9 +59,9 @@ public:
     void set_attraction_entry_time(int attraction_entry_time);
 
     // TODO Implement select methods
-    void select_attraction(std::vector<Attraction*> &attractions);
-    void select_track(std::vector<Track*> &tracks);
-    void select_instructor(std::vector<Instructor*> &instructors);
+    // void select_attraction(const std::vector<const Attraction*> &attractions);
+    // void select_track(const std::vector<const Track*> &tracks);
+    // void select_instructor(const std::vector<const Instructor*> &instructors);
     
     std::string to_string() const;
 };

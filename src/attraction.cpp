@@ -1,6 +1,7 @@
 #include <format>
 #include "attraction.hpp"
 #include "time.hpp"
+#include "client.hpp"
 
 Attraction::Attraction(const std::string &name, unsigned capacity) :
     name(name), capacity(capacity), working_hours(std::pair<Time, Time>(Time(0), Time(0))) {}
@@ -15,12 +16,12 @@ unsigned Attraction::get_capacity() const
     return capacity;
 }
 
-const std::vector<const void *>& Attraction::get_current_clients() const
+const std::vector<const Client*>& Attraction::get_current_clients() const
 {
     return current_clients;
 }
 
-const std::queue<const void *>& Attraction::get_queued_clients() const
+const std::queue<const Client*>& Attraction::get_queued_clients() const
 {
     return queued_clients;
 }

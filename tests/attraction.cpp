@@ -36,8 +36,8 @@ TEST_CASE("Attraction current_clients and queued_clients remain empty", "[Attrac
 {
     Attraction attr("Slide", 20);
 
-    const std::vector<const void*>& current = attr.get_current_clients();
-    const std::queue<const void*>& queued = attr.get_queued_clients();
+    const std::vector<const Client*>& current = attr.get_current_clients();
+    const std::queue<const Client*>& queued = attr.get_queued_clients();
 
     REQUIRE(current.empty());
     REQUIRE(queued.empty());
