@@ -18,6 +18,7 @@ public:
     Time(const std::string& time_str);
 
     Time operator++(int);
+    Time operator--(int);
 
     void set_time(unsigned ticks);
     void set_time(const std::string& time_str);

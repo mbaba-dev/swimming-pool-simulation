@@ -11,6 +11,7 @@ class Simulation
         Pool pool;
         TimeOfDay current_time;
 
+        void update_employees();
         void spawn_new_clients();
         void make_clients_buy_tickets();
         void find_clients_something_to_do();
@@ -19,6 +20,11 @@ class Simulation
 
     public:
         Simulation(const Config &config);
+
+        TimeOfDay get_time() const;
+        const Pool& get_pool() const;
+
+        void set_time(TimeOfDay time);
 
         void step();
 };

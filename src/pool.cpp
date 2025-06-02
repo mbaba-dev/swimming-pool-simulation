@@ -54,9 +54,9 @@ void Pool::remove_attraction(const Attraction *attraction)
     attractions.erase(it);
 }
 
-std::vector<const Attraction*> Pool::get_attraction_pointers() const
+std::vector<Attraction*> Pool::get_attraction_pointers() const
 {
-    std::vector<const Attraction*> pointers(attractions.size());
+    std::vector<Attraction*> pointers(attractions.size());
     pointers.resize(attractions.size());
     for (unsigned i = 0; i < attractions.size(); i++)
         pointers[i] = attractions[i].get();
@@ -86,9 +86,9 @@ void Pool::remove_employee(const Employee *employee)
     employees.erase(it);
 }
 
-std::vector<const Employee*> Pool::get_employee_pointers() const
+std::vector<Employee*> Pool::get_employee_pointers() const
 {
-    std::vector<const Employee*> pointers(employees.size());
+    std::vector<Employee*> pointers(employees.size());
     pointers.resize(employees.size());
     for (unsigned i = 0; i < employees.size(); i++)
         pointers[i] = employees[i].get();
@@ -118,9 +118,9 @@ void Pool::remove_client(const Client *client)
     clients.erase(it);
 }
 
-std::vector<const Client*> Pool::get_client_pointers() const
+std::vector<Client*> Pool::get_client_pointers() const
 {
-    std::vector<const Client*> pointers(clients.size());
+    std::vector<Client*> pointers(clients.size());
     pointers.resize(clients.size());
     for (unsigned i = 0; i < clients.size(); i++)
         pointers[i] = clients[i].get();
@@ -148,12 +148,12 @@ std::string Pool::to_string() const
     return str;
 }
 
-std::vector<const Track*> Pool::get_open_tracks(TimeOfDay current_time) const
+std::vector<Track*> Pool::get_open_tracks(TimeOfDay current_time) const
 {
-    std::vector<const Track*> open_tracks;
+    std::vector<Track*> open_tracks;
     for (const auto& attraction : attractions)
     {
-        const Track* track = dynamic_cast<const Track*>(attraction.get());
+        Track* track = dynamic_cast<Track*>(attraction.get());
         if (!track) continue;
         if (current_time < track->get_working_hours().first) continue;
         if (current_time > track->get_working_hours().second) continue;
@@ -162,9 +162,9 @@ std::vector<const Track*> Pool::get_open_tracks(TimeOfDay current_time) const
     return open_tracks;
 }
 
-std::vector<const Attraction*> Pool::get_open_attractions(TimeOfDay current_time) const
+std::vector<Attraction*> Pool::get_open_attractions(TimeOfDay current_time) const
 {
-    std::vector<const Attraction*> open_attractions;
+    std::vector<Attraction*> open_attractions;
     for (const auto& attraction : attractions)
     {
         if (dynamic_cast<const Track*>(attraction.get())) continue;  // Skip the tracks
@@ -175,12 +175,12 @@ std::vector<const Attraction*> Pool::get_open_attractions(TimeOfDay current_time
     return open_attractions;
 }
 
-std::vector<const Instructor*> Pool::get_available_instructors(TimeOfDay current_time) const
+std::vector<Instructor*> Pool::get_available_instructors(TimeOfDay current_time) const
 {
-    std::vector<const Instructor*> available_instructors;
+    std::vector<Instructor*> available_instructors;
     for (const auto& employee : employees)
     {
-        const Instructor* instructor = dynamic_cast<const Instructor*>(employee.get());
+        Instructor* instructor = dynamic_cast<Instructor*>(employee.get());
         if (!instructor) continue;
         if (current_time < instructor->get_working_hours().first) continue;
         if (current_time > instructor->get_working_hours().second) continue;
@@ -189,14 +189,41 @@ std::vector<const Instructor*> Pool::get_available_instructors(TimeOfDay current
     return available_instructors;
 }
 
-std::vector<const Client*> Pool::get_clients_without_tickets() const
+std::vector<Cashier*> Pool::get_available_cashiers(TimeOfDay current_time) const
 {
-    std::vector<const Client*> noticket_clients;
+    std::vector<Cashier*> available_cashiers;
+    for (const auto& employee : employees)
+    {
+        Cashier* cashier = dynamic_cast<Cashier*>(employee.get());
+        if (!cashier) continue;
+        if (current_time < cashier->get_working_hours().first) continue;
+        if (current_time > cashier->get_working_hours().second) continue;
+        if (cashier->is_busy()) continue;
+        available_cashiers.push_back(cashier);
+    }
+    return available_cashiers;
+}
+
+std::vector<Client*> Pool::get_clients_without_tickets() const
+{
+    std::vector<Client*> noticket_clients;
     for (const auto& client : clients)
     {
-        const Client* client_ptr = dynamic_cast<const Client*>(client.get());
-        if (client_ptr->get_receipt() == std::nullopt) continue;
-        noticket_clients.push_back(client_ptr);
+        Client* client_ptr = client.get();
+        if (client_ptr->get_receipt() == std::nullopt)
+            noticket_clients.push_back(client_ptr);
+    }
+    return noticket_clients;
+}
+
+std::vector<Client*> Pool::get_clients_with_expired_tickets(TimeOfDay current_time) const
+{
+    std::vector<Client*> noticket_clients;
+    for (const auto& client : clients)
+    {
+        Client* client_ptr = client.get();
+        if (client_ptr->is_ticket_expired(current_time))
+            noticket_clients.push_back(client_ptr);
     }
     return noticket_clients;
 }

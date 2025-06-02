@@ -56,9 +56,10 @@ void Employee::make_free()
     this->busy = false;
 }
 
-void Employee::update()
+// TODO make pure virtual
+void Employee::update(TimeOfDay current_time)
 {
-    ;;  // Nothing to do in here
+    (void)current_time;
 }
 
 std::string Employee::to_string() const

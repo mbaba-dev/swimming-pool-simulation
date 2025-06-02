@@ -75,6 +75,13 @@ Time Time::operator++(int) {
     return temp;
 }
 
+Time Time::operator--(int) {
+    Time temp = *this;
+    --ticks;
+    validate_time(ticks);
+    return temp;
+}
+
 bool Time::operator==(const Time& other) const {
     return ticks == other.ticks;
 }

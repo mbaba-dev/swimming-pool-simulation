@@ -160,6 +160,14 @@ const Instructor* select_instructor(const std::vector<const Instructor*> &instru
     }
 }
 
+bool Client::is_ticket_expired(TimeOfDay current_time) const
+{
+    if (!get_receipt()) return false;
+    auto time_limit = get_receipt()->get_entry_time().get_time_in_ticks() +
+        get_receipt()->get_duration().get_time_in_ticks();
+    return current_time.get_time_in_ticks() > time_limit;
+}
+
 std::string Client::to_string() const {
     std::stringstream ss;
     ss << "CLIENT: " << first_name << " " << last_name

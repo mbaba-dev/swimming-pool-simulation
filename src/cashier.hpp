@@ -10,23 +10,23 @@
 class Cashier : public Employee
 {
     private:
-        const Client *served_client;
+        Client *served_client;
         Time service_time_left;
 
     public:
         Cashier(const std::string &name, unsigned hourly_rate_cents);
         Cashier(const Employee &emp);
 
-        const Client* get_served_client() const;
+        Client* get_served_client() const;
         Time get_service_time_left() const;
 
-        void set_served_client(const Client *client);
+        void set_served_client(Client *client);
         void set_service_time_left(const Time &time);
 
-        void serve_client(const Client *client, Time service_time);
+        void serve_client(Client *client, Time service_time);
         void finish_service();
 
-        void update();
+        void update(TimeOfDay current_time) override;
         std::string to_string() const override;
 
         Receipt generate_receipt(const Client &client, TimeOfDay current_time) const;

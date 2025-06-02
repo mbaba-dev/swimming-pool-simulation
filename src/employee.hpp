@@ -29,7 +29,7 @@ class Employee
         void make_busy();
         void make_free();
 
-        void update();
+        virtual void update(TimeOfDay current_time);
         virtual std::string to_string() const;
 };
 

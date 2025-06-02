@@ -25,6 +25,7 @@ set(COMMON_SOURCES
     src/config.cpp
     src/pool.cpp
     src/pool_statistics.cpp
+    src/simulation.cpp
 )
 
 set(TEST_SOURCES

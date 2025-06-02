@@ -1,4 +1,5 @@
 #include <format>
+#include <iostream>
 #include <map>
 #include "cashier.hpp"
 #include "employee.hpp"
@@ -21,12 +22,12 @@ Cashier::Cashier(const std::string &name, unsigned hourly_rate_cents) :
 Cashier::Cashier(const Employee &emp) :
     Employee(emp), served_client(nullptr), service_time_left(Time(0)) {}
 
-void Cashier::set_served_client(const Client* client)
+void Cashier::set_served_client(Client* client)
 {
     served_client = client;
 }
 
-const Client* Cashier::get_served_client() const
+Client* Cashier::get_served_client() const
 {
     return served_client;
 }
@@ -41,16 +42,34 @@ Time Cashier::get_service_time_left() const
     return service_time_left;
 }
 
-void Cashier::serve_client(const Client *client, Time service_time)
+void Cashier::serve_client(Client *client, Time service_time)
 {
     served_client = client;
     service_time_left = service_time;
+    make_busy();
 }
 
 void Cashier::finish_service()
 {
     served_client = nullptr;
     service_time_left = 0;
+    make_free();
+}
+
+void Cashier::update(TimeOfDay current_time)
+{
+    if (!served_client) return;
+
+    service_time_left --;
+    if (service_time_left.get_time_in_ticks() == 0)
+    {
+        auto receipt = generate_receipt(*served_client, current_time);
+        // TODO Log me!
+        std::cout << std::format("{} bought a {} ticket!\n",
+            served_client->get_last_name(), receipt.get_duration().to_string());
+        served_client->set_receipt(receipt);
+        finish_service();
+    }
 }
 
 std::string Cashier::to_string() const

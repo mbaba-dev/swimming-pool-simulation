@@ -2,6 +2,7 @@
 #include <memory>
 #include "pool.hpp"
 #include "cxxopts.hpp"
+#include "simulation.hpp"
 
 int main(int argc, char* argv[])
 {
@@ -31,8 +32,13 @@ int main(int argc, char* argv[])
     }
 
     Config config(config_path);
-    Pool pool(config);
-    std::cout << pool.to_string();
+    Simulation sim(config);
+    sim.set_time(TimeOfDay("08:00"));
+    std::cout << sim.get_pool().to_string();
+
+    // Run some ticks (100)
+    for (unsigned i = 0; i < 100; i++)
+        sim.step();
 
     return 0;
 }

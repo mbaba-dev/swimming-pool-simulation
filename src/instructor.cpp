@@ -66,8 +66,9 @@ const std::vector<const Client*>& Instructor::get_instructed_clients() const
     return instructed_clients;
 }
 
-void Instructor::update()
+void Instructor::update(TimeOfDay current_time)
 {
+    (void)current_time;
     ;; // TODO
 }
 

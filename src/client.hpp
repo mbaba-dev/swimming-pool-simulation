@@ -64,6 +64,8 @@ public:
     const Track* select_track(const std::vector<const Track*> &tracks);
     const Instructor* select_instructor(const std::vector<const Instructor*> &instructors);
 
+    bool is_ticket_expired(TimeOfDay current_time) const;
+
     std::string to_string() const;
 };
 
