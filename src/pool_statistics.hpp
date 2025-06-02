@@ -23,6 +23,7 @@ private:
   std::map<const Employee*, std::vector<unsigned>> employee_costs_map;
   std::map<const Attraction*, AttractionStats> attraction_stats_map;
   unsigned money_earned = 0;
+  unsigned number_of_days = 1;
 
 public:
   PoolStatistics(const std::vector<const Employee*> &employees, const std::vector<const Attraction*> &attractions);
@@ -45,6 +46,12 @@ public:
 
   unsigned calculate_money_earned() const;
   unsigned calculate_total_money_spent() const;
+
+  void output_stats_to_file(const std::string &file_name) const;
+
+  void set_number_of_days(unsigned days);
+  double calculate_average_occupancy(const Attraction* attraction) const;
+  double calculate_average_entries_per_day(const Attraction* attraction) const;
 
 };
 

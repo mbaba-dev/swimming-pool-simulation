@@ -1,4 +1,6 @@
 #include "pool_statistics.hpp"
+#include <fstream>
+#include <iostream>
 
 PoolStatistics::PoolStatistics(const std::vector<const Employee*> &employees, const std::vector<const Attraction*> &attractions) {
   for (const Employee* employee : employees) {
@@ -70,4 +72,76 @@ unsigned PoolStatistics::calculate_total_money_spent() const {
     }
   }
   return total_spent;
+}
+
+void PoolStatistics::set_number_of_days(unsigned days) {
+  if (days > 0) {
+    number_of_days = days;
+  }
+}
+
+double PoolStatistics::calculate_average_occupancy(const Attraction* attraction) const {
+  auto it = attraction_stats_map.find(attraction);
+  if (it == attraction_stats_map.end()) {
+    return 0.0;
+  }
+  const AttractionStats& stats = it->second;
+  unsigned open_time_ticks = stats.open_time.get_time_in_ticks();
+  if (open_time_ticks == 0) {
+    return 0.0;
+  }
+  return double(stats.occupancy) / open_time_ticks;
+}
+
+double PoolStatistics::calculate_average_entries_per_day(const Attraction* attraction) const {
+  auto it = attraction_stats_map.find(attraction);
+  if (it == attraction_stats_map.end() || number_of_days == 0) {
+    return 0.0;
+  }
+  const AttractionStats& stats = it->second;
+  return double(stats.number_of_entries) / number_of_days;
+}
+
+void PoolStatistics::output_stats_to_file(const std::string &file_name) const {
+  std::ifstream infile(file_name);
+  if (infile.good()) {
+    std::cerr << "File already exists: " << file_name << ". Will not overwrite." << std::endl;
+    return;
+  }
+  infile.close();
+
+  std::ofstream file(file_name);
+  if (!file.is_open()) {
+    std::cerr << "Failed to open file for writing: " << file_name << std::endl;
+    return;
+  }
+
+  unsigned total_spent = calculate_total_money_spent();
+  unsigned total_earned = calculate_money_earned();
+  int total_profit = int(total_earned) - int(total_spent);
+
+  file << "total money spent\n" << total_spent << "\n";
+  file << "total money earned\n" << total_earned << "\n";
+  file << "total profit\n" << total_profit << "\n\n";
+
+  file << "employees:\n";
+  for (const auto& pair : employee_stats_map) {
+    const Employee* employee = pair.first;
+    const EmployeeStats& stats = pair.second;
+    unsigned total_cost = calculate_employee_total_cost(employee);
+    file << "employee: " << employee->get_name() << "\n";
+    file << "total cost: " << total_cost << "\n";
+    file << "total work time: " << stats.work_time.to_string() << "\n\n";
+  }
+
+  file << "attractions:\n";
+  for (const auto& pair : attraction_stats_map) {
+    const Attraction* attraction = pair.first;
+    file << "attraction: " << attraction->get_name() << "\n";
+    file << "average occupancy: " << calculate_average_occupancy(attraction) << "\n";
+    file << "average number of entries per day: " << calculate_average_entries_per_day(attraction) << "\n";
+    file << "total open time: " << pair.second.open_time.to_string() << "\n\n";
+  }
+
+  file.close();
 }
