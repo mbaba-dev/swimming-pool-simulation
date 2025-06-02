@@ -56,7 +56,7 @@ void Cashier::finish_service()
     make_free();
 }
 
-void Cashier::update(TimeOfDay current_time)
+void Cashier::update(TimeOfDay current_time, std::ostream& output)
 {
     if (!served_client) return;
 
@@ -64,8 +64,7 @@ void Cashier::update(TimeOfDay current_time)
     if (service_time_left.get_time_in_ticks() == 0)
     {
         auto receipt = generate_receipt(*served_client, current_time);
-        // TODO Log me!
-        std::cout << std::format("{} bought a {} ticket!\n",
+        output << std::format("{} bought a {} ticket!\n",
             served_client->get_last_name(), receipt.get_duration().to_string());
         served_client->set_receipt(receipt);
         finish_service();
