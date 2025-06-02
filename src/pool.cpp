@@ -6,6 +6,7 @@
 #include "time_of_day.hpp"
 #include "track.hpp"
 #include <memory>
+#include <optional>
 #include <stdexcept>
 #include <vector>
 
@@ -60,48 +61,6 @@ std::vector<const Attraction*> Pool::get_attraction_pointers() const
     for (unsigned i = 0; i < attractions.size(); i++)
         pointers[i] = attractions[i].get();
     return pointers;
-}
-
-std::vector<const Track*> Pool::get_open_tracks(TimeOfDay current_time) const
-{
-    std::vector<const Track*> open_tracks;
-    for (const auto& attraction : attractions)
-    {
-        const Track* track = dynamic_cast<const Track*>(attraction.get());
-        if (!track) continue;
-        if (current_time < track->get_working_hours().first) continue;
-        if (current_time > track->get_working_hours().second) continue;
-        open_tracks.push_back(track);
-    }
-    return open_tracks;
-}
-
-std::vector<const Attraction*> Pool::get_open_attractions(TimeOfDay current_time) const
-{
-    std::vector<const Attraction*> open_attractions;
-    for (const auto& attraction : attractions)
-    {
-        if (dynamic_cast<const Track*>(attraction.get())) continue;  // Skip the tracks
-        if (current_time < attraction.get()->get_working_hours().first) continue;
-        if (current_time > attraction.get()->get_working_hours().second) continue;
-        open_attractions.push_back(attraction.get());
-    }
-    return open_attractions;
-}
-
-std::vector<const Instructor*> Pool::get_available_instructors(TimeOfDay current_time) const
-{
-    std::vector<const Instructor*> available_instructors;
-    for (const auto& employee : employees)
-    {
-        const Instructor* instructor = dynamic_cast<const Instructor*>(employee.get());
-        if (!instructor) continue;
-        if (current_time < instructor->get_working_hours().first) continue;
-        if (current_time > instructor->get_working_hours().second) continue;
-        available_instructors.push_back(instructor);
-    }
-    return available_instructors;
-
 }
 
 void Pool::add_employee(std::unique_ptr<Employee> employee)
@@ -187,4 +146,57 @@ std::string Pool::to_string() const
     }
 
     return str;
+}
+
+std::vector<const Track*> Pool::get_open_tracks(TimeOfDay current_time) const
+{
+    std::vector<const Track*> open_tracks;
+    for (const auto& attraction : attractions)
+    {
+        const Track* track = dynamic_cast<const Track*>(attraction.get());
+        if (!track) continue;
+        if (current_time < track->get_working_hours().first) continue;
+        if (current_time > track->get_working_hours().second) continue;
+        open_tracks.push_back(track);
+    }
+    return open_tracks;
+}
+
+std::vector<const Attraction*> Pool::get_open_attractions(TimeOfDay current_time) const
+{
+    std::vector<const Attraction*> open_attractions;
+    for (const auto& attraction : attractions)
+    {
+        if (dynamic_cast<const Track*>(attraction.get())) continue;  // Skip the tracks
+        if (current_time < attraction.get()->get_working_hours().first) continue;
+        if (current_time > attraction.get()->get_working_hours().second) continue;
+        open_attractions.push_back(attraction.get());
+    }
+    return open_attractions;
+}
+
+std::vector<const Instructor*> Pool::get_available_instructors(TimeOfDay current_time) const
+{
+    std::vector<const Instructor*> available_instructors;
+    for (const auto& employee : employees)
+    {
+        const Instructor* instructor = dynamic_cast<const Instructor*>(employee.get());
+        if (!instructor) continue;
+        if (current_time < instructor->get_working_hours().first) continue;
+        if (current_time > instructor->get_working_hours().second) continue;
+        available_instructors.push_back(instructor);
+    }
+    return available_instructors;
+}
+
+std::vector<const Client*> Pool::get_clients_without_tickets() const
+{
+    std::vector<const Client*> noticket_clients;
+    for (const auto& client : clients)
+    {
+        const Client* client_ptr = dynamic_cast<const Client*>(client.get());
+        if (client_ptr->get_receipt() == std::nullopt) continue;
+        noticket_clients.push_back(client_ptr);
+    }
+    return noticket_clients;
 }

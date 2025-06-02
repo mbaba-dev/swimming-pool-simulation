@@ -59,7 +59,6 @@ public:
     TimeOfDay get_attraction_entry_time() const;
     void set_attraction_entry_time(TimeOfDay attraction_entry_time);
 
-
     const Attraction* select_attraction(const std::vector<const Attraction*> &attractions);
     const Track* select_track(const std::vector<const Track*> &tracks);
     const Instructor* select_instructor(const std::vector<const Instructor*> &instructors);
