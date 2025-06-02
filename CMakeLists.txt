@@ -23,6 +23,7 @@ set(COMMON_SOURCES
     src/enums.cpp
     src/receipt.cpp
     src/config.cpp
+    src/pool.cpp
 )
 
 set(TEST_SOURCES
@@ -37,7 +38,7 @@ set(TEST_SOURCES
     tests/config.cpp
     tests/receipt.cpp
     tests/time_of_day.cpp
-
+    tests/pool.cpp
 )
 
 set(MAIN_SOURCES

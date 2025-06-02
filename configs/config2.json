@@ -1,0 +1,95 @@
+{
+    "employees": {
+        "instructors": [
+            {
+                "name": "Julia Szymanska",
+                "hourly_rate_cents": 2200,
+                "working_hours": [ "10:00", "18:00" ],
+                "max_instructed_clients": 3
+            },
+            {
+                "name": "Krzysztof Baran",
+                "hourly_rate_cents": 2400,
+                "working_hours": [ "13:00", "21:00" ],
+                "max_instructed_clients": 2
+            }
+        ],
+        "lifeguards": [
+            {
+                "name": "Magdalena Wójcik",
+                "hourly_rate_cents": 2100,
+                "working_hours": [ "08:00", "16:00" ]
+            },
+            {
+                "name": "Adam Kaczmarek",
+                "hourly_rate_cents": 2500,
+                "working_hours": [ "16:00", "00:00" ]
+            }
+        ],
+        "cashiers": [
+            {
+                "name": "Barbara Pawlak",
+                "hourly_rate_cents": 2150,
+                "working_hours": [ "07:00", "15:00" ]
+            },
+            {
+                "name": "Michał Duda",
+                "hourly_rate_cents": 2250,
+                "working_hours": [ "15:00", "23:00" ]
+            }
+        ]
+    },
+
+    "attractions": {
+        "tracks": [
+            {
+                "name": "Kids Track",
+                "capacity": 3,
+                "working_hours": [ "08:00", "18:00" ],
+                "required_skill_level": "basic"
+            },
+            {
+                "name": "Pro Track",
+                "capacity": 2,
+                "working_hours": [ "12:00", "20:00" ],
+                "required_skill_level": "advanced"
+            }
+        ],
+        "slides": [
+            {
+                "name": "Wave Slide",
+                "capacity": 2,
+                "working_hours": [ "10:00", "18:00" ]
+            },
+            {
+                "name": "Twister Slide",
+                "capacity": 1,
+                "working_hours": [ "12:00", "20:00" ]
+            }
+        ],
+        "jaccuzis": [
+            {
+                "name": "Family Jaccuzi",
+                "capacity": 5,
+                "working_hours": [ "09:00", "21:00" ]
+            },
+            {
+                "name": "Outdoor Jaccuzi",
+                "capacity": 4,
+                "working_hours": [ "11:00", "23:00" ]
+            }
+        ],
+        "saunas": [
+            {
+                "name": "Steam Sauna",
+                "capacity": 4,
+                "working_hours": [ "10:00", "18:00" ]
+            },
+            {
+                "name": "Salt Sauna",
+                "capacity": 2,
+                "working_hours": [ "14:00", "22:00" ]
+            }
+        ]
+    }
+}
