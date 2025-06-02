@@ -3,6 +3,7 @@
 
 #include <filesystem>
 #include <memory>
+#include "attraction.hpp"
 #include "json.hpp"
 #include "instructor.hpp"
 #include "lifeguard.hpp"

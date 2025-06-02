@@ -1,8 +1,28 @@
 #include "pool.hpp"
+#include <memory>
 #include <stdexcept>
 #include <vector>
 
 Pool::Pool() {}
+
+Pool::Pool(const Config &config)
+{
+    for (unsigned i = 0; i < config.get_cashier_count(); i++)
+        add_employee(std::make_unique<Employee>(config.get_cashier(i)));
+    for (unsigned i = 0; i < config.get_lifeguard_count(); i++)
+        add_employee(std::make_unique<Employee>(config.get_lifeguard(i)));
+    for (unsigned i = 0; i < config.get_instructor_count(); i++)
+        add_employee(std::make_unique<Employee>(config.get_instructor(i)));
+
+    for (unsigned i = 0; i < config.get_track_count(); i++)
+        add_attraction(std::make_unique<Attraction>(config.get_track(i)));
+    for (unsigned i = 0; i < config.get_jaccuzi_count(); i++)
+        add_attraction(std::make_unique<Attraction>(config.get_jaccuzi(i)));
+    for (unsigned i = 0; i < config.get_slide_count(); i++)
+        add_attraction(std::make_unique<Attraction>(config.get_slide(i)));
+    for (unsigned i = 0; i < config.get_sauna_count(); i++)
+        add_attraction(std::make_unique<Attraction>(config.get_sauna(i)));
+}
 
 void Pool::add_attraction(std::unique_ptr<Attraction> attraction)
 {
@@ -98,4 +118,25 @@ std::vector<const Client*> Pool::get_client_pointers() const
     for (unsigned i = 0; i < clients.size(); i++)
         pointers[i] = clients[i].get();
     return pointers;
+}
+
+std::string Pool::to_string() const
+{
+    std::string str = "--- Attractions ---\n";
+    for (auto &attraction : get_attraction_pointers())
+        str += attraction->to_string() + '\n';
+
+    str += "\n--- Employees ---\n";
+    for (auto &employee : get_employee_pointers())
+        str += employee->to_string() + '\n';
+
+    str += "\n--- Clients ---\n";
+    if (get_client_pointers().size() > 0) {
+        for (auto &client : get_client_pointers())
+            str += client->to_string() + '\n';
+    } else {
+        str += " No clients yet...\n";
+    }
+
+    return str;
 }

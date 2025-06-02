@@ -2,6 +2,7 @@
 #define POOL_HPP
 
 #include "attraction.hpp"
+#include "config.hpp"
 #include "employee.hpp"
 #include "client.hpp"
 #include <memory>
@@ -16,6 +17,7 @@ class Pool
 
     public:
         Pool();
+        Pool(const Config &config);
 
         void add_attraction(std::unique_ptr<Attraction> attraction);
         bool has_attraction(const Attraction *attraction) const;
@@ -31,6 +33,8 @@ class Pool
         bool has_client(const Client *client) const;
         void remove_client(const Client *client);
         std::vector<const Client*> get_client_pointers() const;
+
+        std::string to_string() const;
 };
 
 #endif

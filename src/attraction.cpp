@@ -51,14 +51,14 @@ void Attraction::set_working_hours(int start_ticks, int end_ticks)
     this->working_hours = std::pair<TimeOfDay, TimeOfDay>(TimeOfDay(start_ticks), TimeOfDay(end_ticks));
 }
 
-std::string to_string(const Attraction& attr)
+std::string Attraction::to_string() const
 {
     return std::format("Attraction {}; working hours: {}-{}, capacity: {}, clients: {}, queued: {}",
-        attr.get_name(),
-        attr.get_working_hours().first.to_string(),
-        attr.get_working_hours().second.to_string(),
-        attr.get_capacity(),
-        attr.get_current_clients().size(),
-        attr.get_queued_clients().size()
+        get_name(),
+        get_working_hours().first.to_string(),
+        get_working_hours().second.to_string(),
+        get_capacity(),
+        get_current_clients().size(),
+        get_queued_clients().size()
     );
 }

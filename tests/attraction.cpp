@@ -48,7 +48,7 @@ TEST_CASE("to_string function returns expected string", "[Attraction]")
     Attraction attr("Slide", 40);
     attr.set_working_hours("10:00", "22:00");
 
-    std::string str = to_string(attr);
+    std::string str = attr.to_string();
 
     REQUIRE(str.find("Slide") != std::string::npos);
     REQUIRE(str.find("40") != std::string::npos);
