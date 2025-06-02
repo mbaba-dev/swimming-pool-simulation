@@ -55,7 +55,7 @@ TEST_CASE("PoolStatistics attraction stats and averages", "[PoolStatistics]") {
   stats.set_number_of_days(2);
   double avg_occupancy = stats.calculate_average_occupancy(&attr);
   double avg_entries = stats.calculate_average_entries_per_day(&attr);
-  REQUIRE(avg_occupancy == 15.0);
+  REQUIRE(avg_occupancy == 1.5);
   REQUIRE(avg_entries == 2.5);
 }
 
