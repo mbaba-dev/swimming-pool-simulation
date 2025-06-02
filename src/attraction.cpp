@@ -53,7 +53,7 @@ void Attraction::set_working_hours(int start_ticks, int end_ticks)
 
 std::string Attraction::to_string() const
 {
-    return std::format("Attraction {}; working hours: {}-{}, capacity: {}, clients: {}, queued: {}",
+    return std::format("{}; working hours: {}-{}, capacity: {}, clients: {}, queued: {}",
         get_name(),
         get_working_hours().first.to_string(),
         get_working_hours().second.to_string(),

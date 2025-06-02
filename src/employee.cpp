@@ -63,7 +63,7 @@ void Employee::update()
 
 std::string Employee::to_string() const
 {
-    return std::format("Employee {}; hourly rate: {:.2f}, working hours: {}-{}, status: {}",
+    return std::format("{}; hourly rate: {:.2f}, working hours: {}-{}, status: {}",
         get_name(),
         double(get_hourly_rate_cents()) / 100.0,
         get_working_hours().first.to_string(),

@@ -29,7 +29,7 @@ class Employee
         void make_free();
 
         void update();
-        std::string to_string() const;
+        virtual std::string to_string() const;
 };
 
 

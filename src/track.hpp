@@ -14,6 +14,8 @@ class Track : public Attraction
 
         SkillLevel get_skill_level() const;
         void set_skill_level(SkillLevel level);
+
+        std::string to_string() const override;
 };
 
 #endif

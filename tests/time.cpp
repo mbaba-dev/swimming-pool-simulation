@@ -2,9 +2,6 @@
 #include "../src/time.hpp"
 #include <stdexcept>
 
-// FIXME Make the time tests dependand on tick time if we want to change it
-//  Or get rid of this note
-
 TEST_CASE("Time construction from valid ticks", "[Time]") {
     Time t(0);
     REQUIRE(t.get_time_in_ticks() == 0);

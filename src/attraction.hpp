@@ -30,7 +30,7 @@ class Attraction
         void set_working_hours(const std::string& start_time, const std::string& end_time);
         void set_working_hours(int start_ticks, int end_ticks);
 
-        std::string to_string() const;
+        virtual std::string to_string() const;
 };
 
 

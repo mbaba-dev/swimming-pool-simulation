@@ -72,13 +72,9 @@ void Instructor::update()
 
 std::string Instructor::to_string() const
 {
-    return std::format("Instructor {}; hourly rate: {:.2f}, working hours: {}-{}, max clients: {}, status: {}, instruction time left: {}, instructed clients count: {}",
-        get_name(),
-        double(get_hourly_rate_cents()) / 100.0,
+    return std::format("Instructor {}, max_instructed_clients: {}, instruction time left: {}, instructed clients count: {}",
+        Employee::to_string(),
         get_max_instructed_clients(),
-        get_working_hours().first.to_string(),
-        get_working_hours().second.to_string(),
-        std::string(is_busy() ? "busy" : "free"),
         instruction_time_left.to_string(),
         instructed_clients.size()
     );

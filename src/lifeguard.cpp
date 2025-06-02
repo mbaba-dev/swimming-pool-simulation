@@ -1,6 +1,7 @@
 #include <algorithm>
 #include <format>
 #include "lifeguard.hpp"
+#include "employee.hpp"
 
 Lifeguard::Lifeguard(const std::string &name, unsigned hourly_rate_cents) :
     Employee(name, hourly_rate_cents), intervention_client(nullptr), intervention_time_left(0) {}
@@ -69,12 +70,8 @@ std::string Lifeguard::to_string() const
     // TODO Change the served client logic once the client is implemted
     // get_served_client()->get_name(),
 
-    return std::format("Employee {}; hourly rate: {:.2f}, working hours: {}-{}, status: {}, served client: {}, service time left: {}",
-        get_name(),
-        double(get_hourly_rate_cents()) / 100.0,
-        get_working_hours().first.to_string(),
-        get_working_hours().second.to_string(),
-        std::string(is_busy() ? "busy" : "free"),
+    return std::format("Lifeguard {}, served client: {}, service time left: {}",
+        Employee::to_string(),
         (get_intervention_client() == nullptr) ? "<none>" : "",
         get_intervention_time_left().to_string()
     );

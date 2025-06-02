@@ -32,10 +32,7 @@ class Lifeguard : public Employee
 
         void update();
 
-        std::string to_string() const;
-
-        // TODO Implement the receipt generation
-        // Receipt generate_receipt();
+        std::string to_string() const override;
 };
 
 #endif

@@ -55,13 +55,13 @@ void Cashier::finish_service()
 
 std::string Cashier::to_string() const
 {
-    return std::format("Employee {}; hourly rate: {:.2f}, working hours: {}-{}, status: {}, served client: {}, service time left: {}",
-        get_name(),
-        double(get_hourly_rate_cents()) / 100.0,
-        get_working_hours().first.to_string(),
-        get_working_hours().second.to_string(),
-        std::string(is_busy() ? "busy" : "free"),
-        (get_served_client() == nullptr) ? "<none>" : std::format("{} {}", get_served_client()->get_first_name(), get_served_client()->get_last_name()),
+    return std::format("Cashier {}, served client: {}, service time left: {}",
+        Employee::to_string(),
+        (get_served_client() == nullptr) ? "<none>" :
+        std::format("{} {}",
+            get_served_client()->get_first_name(),
+            get_served_client()->get_last_name()
+        ),
         get_service_time_left().to_string()
     );
 }
