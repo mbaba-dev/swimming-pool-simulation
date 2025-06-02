@@ -7,7 +7,7 @@
 
 TEST_CASE("Client constructor and basic getters/setters", "[Client]") {
     SECTION("Default constructor values") {
-        Client client("Walter", "White", true, "expert");
+        Client client("Walter", "White", true, "expert", std::nullopt);
         REQUIRE(client.get_first_name() == "Walter");
         REQUIRE(client.get_last_name() == "White");
         REQUIRE(client.get_discount_eligibility() == true);
@@ -16,10 +16,7 @@ TEST_CASE("Client constructor and basic getters/setters", "[Client]") {
         REQUIRE(client.get_needs_intervention() == false);
         REQUIRE(client.get_attraction_entry_time().get_time_in_ticks() == 0);
         REQUIRE(client.get_time_left().get_time_in_ticks() == 0);
-        const Receipt &receipt = client.get_receipt();
-        REQUIRE(receipt.get_type() == ETicketType::TICKET_1H);
-        REQUIRE(receipt.get_cost() == 0);
-        REQUIRE(receipt.get_is_discounted() == false);
+        REQUIRE(!client.get_receipt().has_value());
     }
 
     SECTION("Setting and getting first name") {
@@ -32,7 +29,9 @@ TEST_CASE("Client constructor and basic getters/setters", "[Client]") {
         Client client("Walter", "White", true, "expert");
         Receipt receipt(ETicketType::TICKET_2H, 100, TimeOfDay(10), true);
         client.set_receipt(receipt);
-        const Receipt &client_receipt = client.get_receipt();
+        const std::optional<Receipt> &client_receipt_opt = client.get_receipt();
+        REQUIRE(client_receipt_opt.has_value());
+        const Receipt &client_receipt = client_receipt_opt.value();
         REQUIRE(client_receipt.get_type() == ETicketType::TICKET_2H);
         REQUIRE(client_receipt.get_cost() == 100);
         REQUIRE(client_receipt.get_entry_time().get_time_in_ticks() == 10);

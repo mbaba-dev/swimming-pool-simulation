@@ -3,6 +3,7 @@
 
 #include <string>
 #include <vector>
+#include <optional>
 
 #include "enums.hpp"
 #include "receipt.hpp"
@@ -19,14 +20,17 @@ private:
     bool discount_eligibility;
     SkillLevel skill_level;
     std::vector<const Attraction*> attraction_preferences;
-    Receipt receipt;
+    std::optional<Receipt> receipt;
     const Attraction* current_attraction;
     bool needs_intervention;
     TimeOfDay attraction_entry_time; // FIXME is this even used?
     Time time_left; // FIXME is this even used?
 
 public:
-    Client(std::string first_name, std::string last_name, bool discount_eligibility, const std::string& skill_level_str);
+    Client(std::string first_name, std::string last_name, bool discount_eligibility, const std::string& skill_level_str, std::optional<Receipt> receipt = std::nullopt);
+
+    const std::optional<Receipt> &get_receipt() const;
+    void set_receipt(const std::optional<Receipt> &receipt);
 
     const std::string &get_first_name() const;
     void set_first_name(const std::string &first_name);
@@ -43,9 +47,6 @@ public:
     const std::vector<const Attraction*> &get_attraction_preferences() const;
     void set_attraction_preferences(const std::vector<const Attraction*> &attraction_preferences);
 
-    const Receipt &get_receipt() const;
-    void set_receipt(const Receipt &receipt);
-
     const Attraction* get_current_attraction() const;
     void set_current_attraction(const Attraction* current_attraction);
     void remove_current_attraction();
@@ -58,7 +59,6 @@ public:
 
     TimeOfDay get_attraction_entry_time() const;
     void set_attraction_entry_time(TimeOfDay attraction_entry_time);
-
 
     const Attraction* select_attraction(const std::vector<const Attraction*> &attractions);
     const Track* select_track(const std::vector<const Track*> &tracks);
