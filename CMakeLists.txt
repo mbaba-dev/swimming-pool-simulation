@@ -24,6 +24,7 @@ set(COMMON_SOURCES
     src/receipt.cpp
     src/config.cpp
     src/pool.cpp
+    src/pool_statistics.cpp
 )
 
 set(TEST_SOURCES
@@ -39,6 +40,7 @@ set(TEST_SOURCES
     tests/receipt.cpp
     tests/time_of_day.cpp
     tests/pool.cpp
+    tests/pool_statistics.cpp
 )
 
 set(MAIN_SOURCES
