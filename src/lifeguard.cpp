@@ -9,12 +9,12 @@ Lifeguard::Lifeguard(const std::string &name, unsigned hourly_rate_cents) :
 Lifeguard::Lifeguard(const Employee &emp) :
     Employee(emp), intervention_client(nullptr), intervention_time_left(0) {}
 
-void Lifeguard::set_intervention_client(const void* client)
+void Lifeguard::set_intervention_client(const Client* client)
 {
     intervention_client = client;
 }
 
-const void* Lifeguard::get_intervention_client() const
+const Client* Lifeguard::get_intervention_client() const
 {
     return intervention_client;
 }
@@ -53,7 +53,7 @@ void Lifeguard::remove_guarded_attraction(const Attraction *attraction)
     guarded_attractions.erase(it);
 }
 
-void Lifeguard::start_intervention(const void *client, Time service_time)
+void Lifeguard::start_intervention(const Client *client, Time service_time)
 {
     intervention_client = client;
     intervention_time_left = service_time;
@@ -67,12 +67,10 @@ void Lifeguard::finish_intervention()
 
 std::string Lifeguard::to_string() const
 {
-    // TODO Change the served client logic once the client is implemted
-    // get_served_client()->get_name(),
-
+    const Client* client = static_cast<const Client*>(get_intervention_client());
     return std::format("Lifeguard {}, served client: {}, service time left: {}",
         Employee::to_string(),
-        (get_intervention_client() == nullptr) ? "<none>" : "",
+        (client == nullptr) ? "<none>" : client->to_string(),
         get_intervention_time_left().to_string()
     );
 }

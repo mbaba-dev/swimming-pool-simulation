@@ -5,7 +5,25 @@
 #include <string>
 #include <utility>
 
-// TODO Client intervention tests
+TEST_CASE("Lifeguard client intervention", "[Lifeguard]")
+{
+    Client client("John", "Doe", false, "beginner");
+    Lifeguard lg("Alice", 1500);
+
+    REQUIRE(lg.get_intervention_client() == nullptr);
+
+    lg.set_intervention_client(&client);
+    REQUIRE(lg.get_intervention_client() == &client);
+
+    Time service_time(6); // 30 minutes (6 * 5 minutes (tick))
+    lg.start_intervention(&client, service_time);
+    REQUIRE(lg.get_intervention_client() == &client);
+    REQUIRE(lg.get_intervention_time_left().get_time_in_ticks() == service_time.get_time_in_ticks());
+
+    lg.finish_intervention();
+    REQUIRE(lg.get_intervention_client() == nullptr);
+    REQUIRE(lg.get_intervention_time_left().get_time_in_ticks() == Time(0).get_time_in_ticks());
+}
 
 TEST_CASE("Lifeguard constructor and getters", "[Lifeguard]")
 {
