@@ -9,12 +9,12 @@
 #include <algorithm>
 #include <sstream>
 
-Client::Client(std::string first_name, std::string last_name, bool discount_eligibility, const std::string& skill_level_str)
+Client::Client(std::string first_name, std::string last_name, bool discount_eligibility, const std::string& skill_level_str, std::optional<Receipt> receipt)
     : first_name(first_name),
       last_name(last_name),
       discount_eligibility(discount_eligibility),
       skill_level(string_to_skill_level(skill_level_str)),
-      receipt(ETicketType::TICKET_1H, 0, TimeOfDay(0), false),
+      receipt(receipt),
       current_attraction(nullptr),
       needs_intervention(false),
       attraction_entry_time(TimeOfDay(0)),
@@ -60,11 +60,11 @@ void Client::set_attraction_preferences(const std::vector<const Attraction*> &at
     this->attraction_preferences = attraction_preferences;
 }
 
-const Receipt &Client::get_receipt() const {
+const std::optional<Receipt> &Client::get_receipt() const {
     return receipt;
 }
 
-void Client::set_receipt(const Receipt &receipt) {
+void Client::set_receipt(const std::optional<Receipt> &receipt) {
     this->receipt = receipt;
 }
 
