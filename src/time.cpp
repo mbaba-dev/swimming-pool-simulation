@@ -67,3 +67,18 @@ void Time::validate_time(unsigned time) {
         throw std::invalid_argument("Invalid time: cannot be larger than 24:00");
     }
 }
+
+Time Time::operator++(int) {
+    Time temp = *this;
+    ++ticks;
+    validate_time(ticks);
+    return temp;
+}
+
+bool Time::operator==(const Time& other) const {
+    return ticks == other.ticks;
+}
+
+int Time::operator<=>(const Time& other) const {
+    return (ticks == other.ticks) ? 0 : (ticks > other.ticks) ? 1 : -1;
+}

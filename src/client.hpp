@@ -8,8 +8,9 @@
 #include "receipt.hpp"
 #include "time_of_day.hpp"
 
-// #include "attraction.hpp"
 class Attraction;
+class Track;
+class Instructor;
 
 class Client {
 private:
@@ -47,7 +48,7 @@ public:
 
     const Attraction* get_current_attraction() const;
     void set_current_attraction(const Attraction* current_attraction);
-    void remove_current_attraction(); 
+    void remove_current_attraction();
 
     bool get_needs_intervention() const;
     void set_needs_intervention(bool needs_intervention);
@@ -58,11 +59,11 @@ public:
     TimeOfDay get_attraction_entry_time() const;
     void set_attraction_entry_time(TimeOfDay attraction_entry_time);
 
-    // TODO Implement select methods
-    // void select_attraction(const std::vector<const Attraction*> &attractions);
-    // void select_track(const std::vector<const Track*> &tracks);
-    // void select_instructor(const std::vector<const Instructor*> &instructors);
-    
+
+    const Attraction* select_attraction(const std::vector<const Attraction*> &attractions);
+    const Track* select_track(const std::vector<const Track*> &tracks);
+    const Instructor* select_instructor(const std::vector<const Instructor*> &instructors);
+
     std::string to_string() const;
 };
 

@@ -28,7 +28,7 @@ class Instructor : public Employee
         const std::vector<const Client*>& get_instructed_clients() const;
 
         void update();
-        std::string to_string() const;
+        std::string to_string() const override;
 };
 
 #endif

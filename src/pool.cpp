@@ -1,4 +1,10 @@
 #include "pool.hpp"
+#include "attraction.hpp"
+#include "jaccuzi.hpp"
+#include "sauna.hpp"
+#include "slide.hpp"
+#include "time_of_day.hpp"
+#include "track.hpp"
 #include <memory>
 #include <stdexcept>
 #include <vector>
@@ -8,20 +14,20 @@ Pool::Pool() {}
 Pool::Pool(const Config &config)
 {
     for (unsigned i = 0; i < config.get_cashier_count(); i++)
-        add_employee(std::make_unique<Employee>(config.get_cashier(i)));
+        add_employee(std::make_unique<Cashier>(config.get_cashier(i)));
     for (unsigned i = 0; i < config.get_lifeguard_count(); i++)
-        add_employee(std::make_unique<Employee>(config.get_lifeguard(i)));
+        add_employee(std::make_unique<Lifeguard>(config.get_lifeguard(i)));
     for (unsigned i = 0; i < config.get_instructor_count(); i++)
-        add_employee(std::make_unique<Employee>(config.get_instructor(i)));
+        add_employee(std::make_unique<Instructor>(config.get_instructor(i)));
 
     for (unsigned i = 0; i < config.get_track_count(); i++)
-        add_attraction(std::make_unique<Attraction>(config.get_track(i)));
+        add_attraction(std::make_unique<Track>(config.get_track(i)));
     for (unsigned i = 0; i < config.get_jaccuzi_count(); i++)
-        add_attraction(std::make_unique<Attraction>(config.get_jaccuzi(i)));
+        add_attraction(std::make_unique<Jaccuzi>(config.get_jaccuzi(i)));
     for (unsigned i = 0; i < config.get_slide_count(); i++)
-        add_attraction(std::make_unique<Attraction>(config.get_slide(i)));
+        add_attraction(std::make_unique<Slide>(config.get_slide(i)));
     for (unsigned i = 0; i < config.get_sauna_count(); i++)
-        add_attraction(std::make_unique<Attraction>(config.get_sauna(i)));
+        add_attraction(std::make_unique<Sauna>(config.get_sauna(i)));
 }
 
 void Pool::add_attraction(std::unique_ptr<Attraction> attraction)
@@ -54,6 +60,48 @@ std::vector<const Attraction*> Pool::get_attraction_pointers() const
     for (unsigned i = 0; i < attractions.size(); i++)
         pointers[i] = attractions[i].get();
     return pointers;
+}
+
+std::vector<const Track*> Pool::get_open_tracks(TimeOfDay current_time) const
+{
+    std::vector<const Track*> open_tracks;
+    for (const auto& attraction : attractions)
+    {
+        const Track* track = dynamic_cast<const Track*>(attraction.get());
+        if (!track) continue;
+        if (current_time < track->get_working_hours().first) continue;
+        if (current_time > track->get_working_hours().second) continue;
+        open_tracks.push_back(track);
+    }
+    return open_tracks;
+}
+
+std::vector<const Attraction*> Pool::get_open_attractions(TimeOfDay current_time) const
+{
+    std::vector<const Attraction*> open_attractions;
+    for (const auto& attraction : attractions)
+    {
+        if (dynamic_cast<const Track*>(attraction.get())) continue;  // Skip the tracks
+        if (current_time < attraction.get()->get_working_hours().first) continue;
+        if (current_time > attraction.get()->get_working_hours().second) continue;
+        open_attractions.push_back(attraction.get());
+    }
+    return open_attractions;
+}
+
+std::vector<const Instructor*> Pool::get_available_instructors(TimeOfDay current_time) const
+{
+    std::vector<const Instructor*> available_instructors;
+    for (const auto& employee : employees)
+    {
+        const Instructor* instructor = dynamic_cast<const Instructor*>(employee.get());
+        if (!instructor) continue;
+        if (current_time < instructor->get_working_hours().first) continue;
+        if (current_time > instructor->get_working_hours().second) continue;
+        available_instructors.push_back(instructor);
+    }
+    return available_instructors;
+
 }
 
 void Pool::add_employee(std::unique_ptr<Employee> employee)

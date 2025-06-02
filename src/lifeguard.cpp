@@ -70,7 +70,7 @@ std::string Lifeguard::to_string() const
     const Client* client = static_cast<const Client*>(get_intervention_client());
     return std::format("Lifeguard {}, served client: {}, service time left: {}",
         Employee::to_string(),
-        (client == nullptr) ? "<none>" : client->to_string(),
+        (client == nullptr) ? "<none>" : std::format("{} {}", client->get_first_name(), client->get_last_name()),
         get_intervention_time_left().to_string()
     );
 }

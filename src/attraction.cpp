@@ -21,11 +21,6 @@ const std::vector<const Client*>& Attraction::get_current_clients() const
     return current_clients;
 }
 
-const std::queue<const Client*>& Attraction::get_queued_clients() const
-{
-    return queued_clients;
-}
-
 std::pair<TimeOfDay, TimeOfDay> Attraction::get_working_hours() const
 {
     return working_hours;
@@ -53,12 +48,11 @@ void Attraction::set_working_hours(int start_ticks, int end_ticks)
 
 std::string Attraction::to_string() const
 {
-    return std::format("{}; working hours: {}-{}, capacity: {}, clients: {}, queued: {}",
+    return std::format("{}; working hours: {}-{}, capacity: {}, clients: {}",
         get_name(),
         get_working_hours().first.to_string(),
         get_working_hours().second.to_string(),
         get_capacity(),
-        get_current_clients().size(),
-        get_queued_clients().size()
+        get_current_clients().size()
     );
 }

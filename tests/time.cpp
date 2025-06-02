@@ -80,3 +80,29 @@ TEST_CASE("to_string returns correct format", "[Time]") {
     Time t4(287);
     REQUIRE(t4.to_string() == "23:55");
 }
+
+TEST_CASE("Time post-increment operator increases time by one tick", "[Time][operator++]") {
+    Time t("12:00");
+    Time t_old = t++;
+    REQUIRE(t_old.get_time_in_ticks() == 144); // 12:00 in ticks
+    REQUIRE(t.get_time_in_ticks() == 145);     // 12:05 in ticks
+}
+
+TEST_CASE("Time equality operator works correctly", "[Time][operator==]") {
+    Time t1("08:30");
+    Time t2("08:30");
+    Time t3("09:00");
+    REQUIRE(t1 == t2);
+    REQUIRE_FALSE(t1 == t3);
+}
+
+TEST_CASE("Time three-way comparison operator works correctly", "[Time][operator<=>]") {
+    Time t1("10:00");
+    Time t2("10:00");
+    Time t3("11:00");
+    Time t4("09:00");
+
+    REQUIRE((t1 <=> t2) == 0);
+    REQUIRE((t1 <=> t3) < 0);
+    REQUIRE((t1 <=> t4) > 0);
+}

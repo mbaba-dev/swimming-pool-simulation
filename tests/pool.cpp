@@ -5,12 +5,95 @@
 #include "../src/attraction.hpp"
 #include "../src/employee.hpp"
 #include "../src/client.hpp"
+#include "../src/track.hpp"
+#include "../src/instructor.hpp"
+#include "../src/time_of_day.hpp"
 
 TEST_CASE("Pool construction", "[Pool]") {
     Pool pool;
     REQUIRE(pool.get_attraction_pointers().empty());
     REQUIRE(pool.get_employee_pointers().empty());
     REQUIRE(pool.get_client_pointers().empty());
+}
+
+TEST_CASE("Pool open tracks, attractions, and available instructors", "[Pool][Open]") {
+    Pool pool;
+
+    // --- Tracks ---
+    Attraction base_track1("Track1", 10);
+    base_track1.set_working_hours("08:00", "12:00");
+    Track track1(base_track1, SkillLevel::BEGINNER);
+
+    Attraction base_track2("Track2", 10);
+    base_track2.set_working_hours("10:00", "18:00");
+    Track track2(base_track2, SkillLevel::ADVANCED);
+
+    pool.add_attraction(std::make_unique<Track>(track1));
+    pool.add_attraction(std::make_unique<Track>(track2));
+
+    // --- Non-track Attraction ---
+    Attraction sauna("Sauna", 5);
+    sauna.set_working_hours("09:00", "17:00");
+    pool.add_attraction(std::make_unique<Attraction>(sauna));
+
+    // --- Instructors ---
+    Instructor instructor1("Alice", 2000, 3);
+    instructor1.set_working_hours("07:00", "11:00");
+    Instructor instructor2("Bob", 2500, 2);
+    instructor2.set_working_hours("15:00", "20:00");
+    pool.add_employee(std::make_unique<Instructor>(instructor1));
+    pool.add_employee(std::make_unique<Instructor>(instructor2));
+
+    SECTION("get_open_tracks returns only tracks open at given time") {
+        TimeOfDay t1("09:00");
+        auto open_tracks = pool.get_open_tracks(t1);
+        REQUIRE(open_tracks.size() == 1);
+        REQUIRE(open_tracks[0]->get_name() == "Track1");
+
+        TimeOfDay t2("11:00");
+        open_tracks = pool.get_open_tracks(t2);
+        REQUIRE(open_tracks.size() == 2);
+
+        TimeOfDay t3("13:00");
+        open_tracks = pool.get_open_tracks(t3);
+        REQUIRE(open_tracks.size() == 1);
+        REQUIRE(open_tracks[0]->get_name() == "Track2");
+
+        TimeOfDay t4("19:00");
+        open_tracks = pool.get_open_tracks(t4);
+        REQUIRE(open_tracks.empty());
+    }
+
+    SECTION("get_open_attractions returns only non-track attractions open at given time") {
+        TimeOfDay t1("08:30");
+        auto open_attractions = pool.get_open_attractions(t1);
+        REQUIRE(open_attractions.empty());
+
+        TimeOfDay t2("09:30");
+        open_attractions = pool.get_open_attractions(t2);
+        REQUIRE(open_attractions.size() == 1);
+        REQUIRE(open_attractions[0]->get_name() == "Sauna");
+
+        TimeOfDay t3("18:00");
+        open_attractions = pool.get_open_attractions(t3);
+        REQUIRE(open_attractions.empty());
+    }
+
+    SECTION("get_available_instructors returns only instructors available at given time") {
+        TimeOfDay t1("08:00");
+        auto available = pool.get_available_instructors(t1);
+        REQUIRE(available.size() == 1);
+        REQUIRE(available[0]->get_name() == "Alice");
+
+        TimeOfDay t2("16:00");
+        available = pool.get_available_instructors(t2);
+        REQUIRE(available.size() == 1);
+        REQUIRE(available[0]->get_name() == "Bob");
+
+        TimeOfDay t3("12:00");
+        available = pool.get_available_instructors(t3);
+        REQUIRE(available.empty());
+    }
 }
 
 std::unique_ptr<Attraction> make_attraction(const std::string& name, unsigned cap = 10)

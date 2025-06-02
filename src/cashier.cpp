@@ -75,6 +75,5 @@ Receipt Cashier::generate_receipt(const Client &client, TimeOfDay current_time) 
 
     // Apply discount
     if (discounted) cost = cost * (100 - discount_percent) / 100;
-
     return Receipt(type, cost, current_time, discounted);
 }

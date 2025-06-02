@@ -17,6 +17,8 @@ public:
     Time(unsigned ticks);
     Time(const std::string& time_str);
 
+    Time operator++(int);
+
     void set_time(unsigned ticks);
     void set_time(const std::string& time_str);
     unsigned get_time_in_ticks() const;
@@ -24,6 +26,9 @@ public:
     unsigned get_minutes() const;
 
     std::string to_string() const;
+
+    bool operator==(const Time& other) const;
+    int operator<=>(const Time& other) const;
 };
 
 #endif
