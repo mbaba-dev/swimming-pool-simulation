@@ -1,6 +1,7 @@
 #include <format>
 #include <algorithm>
 #include "instructor.hpp"
+#include "client.hpp"
 
 Instructor::Instructor(const std::string &name, unsigned hourly_rate_cents, unsigned max_clients) :
     Employee(name, hourly_rate_cents), instruction_time_left(0),
@@ -12,7 +13,7 @@ Instructor::Instructor(const Employee &emp, unsigned max_clients) :
     max_instructed_clients(max_clients), instructed_clients()
 {}
 
-void Instructor::add_client(const void *client)
+void Instructor::add_client(const Client* client)
 {
     if (has_client(client)) {
         throw std::runtime_error("Client is already instructed");
@@ -24,12 +25,12 @@ void Instructor::add_client(const void *client)
     instructed_clients.push_back(client);
 }
 
-bool Instructor::has_client(const void *client) const
+bool Instructor::has_client(const Client* client) const
 {
     return std::ranges::find(instructed_clients, client) != instructed_clients.end();
 }
 
-void Instructor::remove_client(const void *client)
+void Instructor::remove_client(const Client* client)
 {
     auto it = std::ranges::find(instructed_clients, client);
     if (it == instructed_clients.end()) {
@@ -60,7 +61,7 @@ unsigned Instructor::get_max_instructed_clients() const
     return max_instructed_clients;
 }
 
-const std::vector<const void*>& Instructor::get_instructed_clients() const
+const std::vector<const Client*>& Instructor::get_instructed_clients() const
 {
     return instructed_clients;
 }

@@ -1,6 +1,7 @@
 #include <catch2/catch_all.hpp>
 #include <catch2/catch_test_macros.hpp>
 #include "../src/instructor.hpp"
+#include "../src/client.hpp"
 #include <string>
 #include <utility>
 
@@ -16,6 +17,32 @@ TEST_CASE("Instructor constructor and getters", "[Instructor]")
     REQUIRE(inst.get_working_hours().second.get_hours() == 0);
     REQUIRE(inst.get_working_hours().second.get_minutes() == 0);
     REQUIRE(inst.is_busy() == false);
+}
+
+TEST_CASE("Instructor client management", "[Instructor]")
+{
+    Instructor inst("Test Instructor", 1000, 2);
+    Client client1("Client1", "Last1", false, "beginner");
+    Client client2("Client2", "Last2", false, "beginner");
+    Client client3("Client3", "Last3", false, "beginner");
+
+    REQUIRE(inst.get_instructed_clients().empty());
+
+    inst.add_client(&client1);
+    REQUIRE(inst.has_client(&client1) == true);
+    REQUIRE(inst.get_instructed_clients().size() == 1);
+
+    inst.add_client(&client2);
+    REQUIRE(inst.has_client(&client2) == true);
+    REQUIRE(inst.get_instructed_clients().size() == 2);
+
+    REQUIRE_THROWS_AS(inst.add_client(&client3), std::runtime_error);
+
+    inst.remove_client(&client1);
+    REQUIRE(inst.has_client(&client1) == false);
+    REQUIRE(inst.get_instructed_clients().size() == 1);
+
+    REQUIRE_THROWS_AS(inst.remove_client(&client1), std::runtime_error);
 }
 
 TEST_CASE("Instructor setters and getters", "[Instructor]")
