@@ -22,6 +22,7 @@ private:
   std::map<const Employee*, EmployeeStats> employee_stats_map;
   std::map<const Employee*, std::vector<unsigned>> employee_costs_map;
   std::map<const Attraction*, AttractionStats> attraction_stats_map;
+  unsigned money_earned = 0;
 
 public:
   PoolStatistics(const std::vector<const Employee*> &employees, const std::vector<const Attraction*> &attractions);
@@ -40,10 +41,10 @@ public:
   EmployeeStats get_employee_stats(const Employee* employee) const;
   AttractionStats get_attraction_stats(const Attraction* attraction) const;
 
-  unsigned get_employee_total_cost(const Employee* employee) const;
+  unsigned calculate_employee_total_cost(const Employee* employee) const;
 
-  unsigned get_money_earned() const;
-  unsigned get_total_money_spent() const;
+  unsigned calculate_money_earned() const;
+  unsigned calculate_total_money_spent() const;
 
 };
 
