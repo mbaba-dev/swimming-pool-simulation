@@ -3,7 +3,6 @@
 #include <string>
 #include <utility>
 #include <vector>
-#include <queue>
 
 TEST_CASE("Attraction constructor and getters", "[Attraction]")
 {
@@ -12,7 +11,6 @@ TEST_CASE("Attraction constructor and getters", "[Attraction]")
     REQUIRE(attr.get_name() == "Jaccuzi");
     REQUIRE(attr.get_capacity() == 50);
     REQUIRE(attr.get_current_clients().empty());
-    REQUIRE(attr.get_queued_clients().empty());
     REQUIRE(attr.get_working_hours().first.get_hours() == 0);
     REQUIRE(attr.get_working_hours().second.get_hours() == 0);
 }
@@ -37,10 +35,8 @@ TEST_CASE("Attraction current_clients and queued_clients remain empty", "[Attrac
     Attraction attr("Slide", 20);
 
     const std::vector<const Client*>& current = attr.get_current_clients();
-    const std::queue<const Client*>& queued = attr.get_queued_clients();
 
     REQUIRE(current.empty());
-    REQUIRE(queued.empty());
 }
 
 TEST_CASE("to_string function returns expected string", "[Attraction]")

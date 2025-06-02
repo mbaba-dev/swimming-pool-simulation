@@ -18,11 +18,11 @@ class Attraction
 
     public:
         Attraction(const std::string &name, unsigned capacity);
+        virtual ~Attraction() = default;
 
         std::string get_name() const;
         unsigned get_capacity() const;
         const std::vector<const Client*>& get_current_clients() const;
-        const std::queue<const Client*>& get_queued_clients() const;
         std::pair<TimeOfDay, TimeOfDay> get_working_hours() const;
 
         void set_name(std::string name);

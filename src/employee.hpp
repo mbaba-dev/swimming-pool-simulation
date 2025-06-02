@@ -14,6 +14,7 @@ class Employee
 
     public:
         Employee(const std::string &name, unsigned hourly_rate_cents);
+        virtual ~Employee() = default;
 
         std::string get_name() const;
         unsigned get_hourly_rate_cents() const;

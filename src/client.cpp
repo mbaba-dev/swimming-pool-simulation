@@ -1,9 +1,13 @@
 #include "client.hpp"
-#include "enums.hpp" 
-#include <sstream>
+#include "enums.hpp"
 #include "attraction.hpp"
+#include "instructor.hpp"
+#include "random.hpp"
 #include "time.hpp"
 #include "time_of_day.hpp"
+#include "track.hpp"
+#include <algorithm>
+#include <sstream>
 
 Client::Client(std::string first_name, std::string last_name, bool discount_eligibility, const std::string& skill_level_str)
     : first_name(first_name),
@@ -98,6 +102,62 @@ void Client::set_attraction_entry_time(TimeOfDay attraction_entry_time) {
 
 void Client::remove_current_attraction() {
     current_attraction = nullptr;
+}
+
+const Attraction* Client::select_attraction(const std::vector<const Attraction*> &attractions)
+{
+    // Create a vector of attractions that can be chosen
+    std::vector <const Attraction*> viable_attractions;
+    std::copy_if(attractions.begin(), attractions.end(), std::back_inserter(viable_attractions),
+        [](const Attraction *a) {
+            return (a->get_capacity() > a->get_current_clients().size());
+        }
+    );
+
+    // If there are viable attractions pick a random one
+    if (viable_attractions.empty()) {
+        return nullptr;
+    } else {
+        return viable_attractions[Random::random_int(0, viable_attractions.size() - 1)];
+    }
+}
+
+const Track* Client::select_track(const std::vector<const Track*> &tracks)
+{
+    // Create a vector of track that can be chosen
+    auto skill_level = this->skill_level;
+    std::vector <const Track*> viable_tracks;
+    std::copy_if(tracks.begin(), tracks.end(), std::back_inserter(viable_tracks),
+        [skill_level](const Track *t) {
+            return (t->get_skill_level() <= skill_level) &&
+                (t->get_capacity() > t->get_current_clients().size());
+        }
+    );
+
+    // If there are viable tracks pick a random one
+    if (viable_tracks.empty()) {
+        return nullptr;
+    } else {
+        return viable_tracks[Random::random_int(0, viable_tracks.size() - 1)];
+    }
+}
+
+const Instructor* select_instructor(const std::vector<const Instructor*> &instructors)
+{
+    // Create a vector of instructors that can be chosen
+    std::vector <const Instructor*> viable_instructors;
+    std::copy_if(instructors.begin(), instructors.end(), std::back_inserter(viable_instructors),
+        [](const Instructor *i) {
+            return (i->get_max_instructed_clients() > i->get_instructed_clients().size());
+        }
+    );
+
+    // If there are viable instructors pick a random one
+    if (viable_instructors.empty()) {
+        return nullptr;
+    } else {
+        return viable_instructors[Random::random_int(0, viable_instructors.size() - 1)];
+    }
 }
 
 std::string Client::to_string() const {

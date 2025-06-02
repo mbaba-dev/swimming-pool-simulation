@@ -29,6 +29,10 @@ class Pool
         void remove_employee(const Employee *employee);
         std::vector<const Employee*> get_employee_pointers() const;
 
+        std::vector<const Track*> get_open_tracks(TimeOfDay current_time) const;
+        std::vector<const Attraction*> get_open_attractions(TimeOfDay current_time) const;
+        std::vector<const Instructor*> get_available_instructors(TimeOfDay current_time) const;
+
         void add_client(std::unique_ptr<Client> client);
         bool has_client(const Client *client) const;
         void remove_client(const Client *client);
