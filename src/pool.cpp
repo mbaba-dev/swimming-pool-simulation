@@ -1,5 +1,8 @@
 #include "pool.hpp"
 #include "attraction.hpp"
+#include "jaccuzi.hpp"
+#include "sauna.hpp"
+#include "slide.hpp"
 #include "time_of_day.hpp"
 #include "track.hpp"
 #include <memory>
@@ -11,20 +14,20 @@ Pool::Pool() {}
 Pool::Pool(const Config &config)
 {
     for (unsigned i = 0; i < config.get_cashier_count(); i++)
-        add_employee(std::make_unique<Employee>(config.get_cashier(i)));
+        add_employee(std::make_unique<Cashier>(config.get_cashier(i)));
     for (unsigned i = 0; i < config.get_lifeguard_count(); i++)
-        add_employee(std::make_unique<Employee>(config.get_lifeguard(i)));
+        add_employee(std::make_unique<Lifeguard>(config.get_lifeguard(i)));
     for (unsigned i = 0; i < config.get_instructor_count(); i++)
-        add_employee(std::make_unique<Employee>(config.get_instructor(i)));
+        add_employee(std::make_unique<Instructor>(config.get_instructor(i)));
 
     for (unsigned i = 0; i < config.get_track_count(); i++)
-        add_attraction(std::make_unique<Attraction>(config.get_track(i)));
+        add_attraction(std::make_unique<Track>(config.get_track(i)));
     for (unsigned i = 0; i < config.get_jaccuzi_count(); i++)
-        add_attraction(std::make_unique<Attraction>(config.get_jaccuzi(i)));
+        add_attraction(std::make_unique<Jaccuzi>(config.get_jaccuzi(i)));
     for (unsigned i = 0; i < config.get_slide_count(); i++)
-        add_attraction(std::make_unique<Attraction>(config.get_slide(i)));
+        add_attraction(std::make_unique<Slide>(config.get_slide(i)));
     for (unsigned i = 0; i < config.get_sauna_count(); i++)
-        add_attraction(std::make_unique<Attraction>(config.get_sauna(i)));
+        add_attraction(std::make_unique<Sauna>(config.get_sauna(i)));
 }
 
 void Pool::add_attraction(std::unique_ptr<Attraction> attraction)
