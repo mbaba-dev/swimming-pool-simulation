@@ -32,7 +32,7 @@ class Simulation
         void kick_clients_off_the_pool();
 
         void step();
-        void simulate_day();
+        void simulate_day(unsigned day);
 
     public:
         Simulation();

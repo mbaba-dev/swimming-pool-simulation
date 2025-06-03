@@ -261,9 +261,10 @@ void Simulation::step()
     current_time ++;
 }
 
-void Simulation::simulate_day()
+void Simulation::simulate_day(unsigned day)
 {
     // Start the day
+    output << std::format("### Day {}", day);
     current_time = TimeOfDay(time_map["opening"].to_string());
     output << "* The pool is opening\n";
 
@@ -281,7 +282,7 @@ void Simulation::simulate_day()
     }
 
     // Simulate
-    while (current_time <= time_map["closing"])
+    while (current_time < time_map["closing"])
     {
         if (current_time == time_map["closing"])
             output << "* The pool is closing\n";
@@ -319,7 +320,7 @@ void Simulation::simulate_days(unsigned days)
 {
     stats.set_number_of_days(days);
     for (unsigned i = 0; i < days; i++)
-        simulate_day();
+        simulate_day(i + 1);
 }
 
 void Simulation::print_stats()

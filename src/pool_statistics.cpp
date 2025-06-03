@@ -51,7 +51,7 @@ AttractionStats PoolStatistics::get_attraction_stats(const Attraction* attractio
   return AttractionStats{};
 }
 
-unsigned PoolStatistics::calculate_employee_total_cost(const Employee* employee) const {
+unsigned long long PoolStatistics::calculate_employee_total_cost(const Employee* employee) const {
   auto it = employee_stats_map.find(employee);
   if (it != employee_stats_map.end()) {
     return it->first->get_hourly_rate_cents() * it->second.work_time.get_time_in_ticks() * 5 / 60;
@@ -59,12 +59,12 @@ unsigned PoolStatistics::calculate_employee_total_cost(const Employee* employee)
   return 0;
 }
 
-unsigned PoolStatistics::calculate_money_earned() const {
+unsigned long long PoolStatistics::calculate_money_earned() const {
   return money_earned;
 }
 
-unsigned PoolStatistics::calculate_total_money_spent() const {
-  unsigned total_spent = 0;
+unsigned long long PoolStatistics::calculate_total_money_spent() const {
+  unsigned long long total_spent = 0;
   for (const auto& pair : employee_stats_map) {
     total_spent += calculate_employee_total_cost(pair.first);
   }
@@ -102,9 +102,9 @@ double PoolStatistics::calculate_average_entries_per_day(const Attraction* attra
 std::string PoolStatistics::get_stats() const {
   std::stringstream ss;
 
-  unsigned total_spent = calculate_total_money_spent();
-  unsigned total_earned = calculate_money_earned();
-  int total_profit = int(total_earned) - int(total_spent);
+  unsigned long long total_spent = calculate_total_money_spent();
+  unsigned long long total_earned = calculate_money_earned();
+  int long long total_profit = (long long)(total_earned) - (long long)(total_spent);
 
   ss << "## Simulation Statistics\n";
 
