@@ -6,7 +6,6 @@
 #include "client.hpp"
 #include "time_of_day.hpp"
 
-// TODO move to config
 const unsigned discount_percent = 35;
 const std::map<ETicketType, unsigned> price_map = {
     { ETicketType::TICKET_1H, 3000 },

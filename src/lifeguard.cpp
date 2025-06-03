@@ -65,12 +65,6 @@ void Lifeguard::finish_intervention()
     intervention_time_left = 0;
 }
 
-void Lifeguard::update(TimeOfDay current_time)
-{
-    (void)current_time;
-    ;; // TODO
-}
-
 std::string Lifeguard::to_string() const
 {
     const Client* client = static_cast<const Client*>(get_intervention_client());

@@ -137,14 +137,6 @@ std::string Pool::to_string() const
     for (auto &employee : get_employee_pointers())
         str += "* " + employee->to_string() + '\n';
 
-    str += "\n### Clients\n";
-    if (get_client_pointers().size() > 0) {
-        for (auto &client : get_client_pointers())
-            str += "* " + client->to_string() + '\n';
-    } else {
-        str += " No clients yet...\n";
-    }
-
     return str + "\n";
 }
 

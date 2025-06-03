@@ -9,17 +9,12 @@
 #include <random>
 #include <fstream>
 
-const float client_spawn_prob = 0.5f;
-const float track_prob = 0.5f;
-const float attraction_prob = 0.5f;
-const Time cashier_client_time(1);
-const Time attraction_time(3);
-const Time track_time(3);
-const Time instructor_time(3);
-
 Simulation::Simulation(const Config &config, const std::filesystem::path &log_path) :
     pool(Pool(config)), current_time(0), log_file_stream(log_path)
 {
+    prob_map = config.get_prob_map();
+    time_map = config.get_time_map();
+
     output << "# Pool Simulation Log\n";
     output << "## Simulation config\n";
     output << pool.to_string();
@@ -67,9 +62,9 @@ void Simulation::update_employees()
 
 void Simulation::spawn_new_clients()
 {
-    while (Random::random_float() < client_spawn_prob)
+    while (Random::random_float() < prob_map["new_client"])
     {
-        auto client = Random::generate_random_client();
+        auto client = Random::generate_random_client(prob_map["client_discount"]);
         output << std::format("* New client **{} {}** has arrived\n",
             client.get_first_name(), client.get_last_name());
         pool.add_client(std::make_unique<Client>(client));
@@ -94,7 +89,8 @@ void Simulation::make_clients_buy_tickets()
     {
         output << std::format("* Cashier **{}** is serving **{} {}**\n",
             cashiers[i]->get_name(), clients[i]->get_first_name(), clients[i]->get_last_name());
-        cashiers[i]->serve_client(clients[i], cashier_client_time);
+        cashiers[i]->serve_client(clients[i],
+            Random::random_time(time_map["cashier_min"], time_map["cashier_max"]));
     }
 }
 
@@ -105,7 +101,7 @@ void Simulation::find_clients_something_to_do()
     // TODO Improve picking algo
     for (auto &client : clients)
     {
-        if (Random::random_float() < attraction_prob)
+        if (Random::random_float() < prob_map["attraction_first_selection"])
         {
             auto attr = client->select_attraction(pool.get_open_attractions(current_time));
             if (attr) {
@@ -113,11 +109,11 @@ void Simulation::find_clients_something_to_do()
                     client->get_first_name(), client->get_last_name(), attr->get_name());
                 attr->add_client(client);
                 client->set_current_attraction(attr);
-                client->set_time_left(attraction_time);
-                continue;
+                client->set_time_left(Random::random_time(
+                    time_map["attraction_min"], time_map["attraction_max"]));
             }
         }
-        else if (Random::random_float() < track_prob)
+        else if (Random::random_float() < prob_map["track_first_selection"])
         {
             auto track = client->select_track(pool.get_open_tracks(current_time));
             if (track) {
@@ -125,7 +121,8 @@ void Simulation::find_clients_something_to_do()
                     client->get_first_name(), client->get_last_name(), track->get_name());
                 track->add_client(client);
                 client->set_current_attraction(track);
-                client->set_time_left(track_time);
+                client->set_time_left(Random::random_time(
+                    time_map["attraction_min"], time_map["attraction_max"]));
             }
         }
         else
@@ -136,7 +133,8 @@ void Simulation::find_clients_something_to_do()
                     client->get_first_name(), client->get_last_name(), instr->get_name());
                 instr->add_client(client);
                 client->set_current_instructor(instr);
-                client->set_time_left(track_time);
+                client->set_time_left(Random::random_time(
+                    time_map["attraction_min"], time_map["attraction_max"]));
             }
         }
     }
@@ -152,23 +150,21 @@ void Simulation::kick_clients_off_the_attractions()
 
     for (auto &client : clients)
     {
-        if (client->get_current_attraction())
+        if (client->get_current_attraction() != nullptr)
         {
-            output << std::format("Client {} is leaving attraction\n", client->get_last_name());
             auto attr = client->get_current_attraction();
+            output << std::format("* Client **{}** is leaving attraction\n",
+                client->get_first_name(), client->get_last_name());
             client->remove_current_attraction();
             attr->remove_client(client);
         }
-        else if (client->get_current_instructor())
+        else if (client->get_current_instructor() != nullptr)
         {
-            output << std::format("Client {} is leaving instructor\n", client->get_last_name());
             auto instr = client->get_current_instructor();
+            output << std::format("* Client **{}** is leaving instructor\n",
+                client->get_first_name(), client->get_last_name());
             client->remove_current_instructor();
             instr->remove_client(client);
-        }
-        else
-        {
-            ;; // FIXME ig something should happen here
         }
     }
 }

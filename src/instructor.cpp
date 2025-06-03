@@ -50,12 +50,6 @@ const std::vector<const Client*>& Instructor::get_instructed_clients() const
     return instructed_clients;
 }
 
-void Instructor::update(TimeOfDay current_time)
-{
-    (void)current_time;
-    ;; // TODO
-}
-
 std::string Instructor::to_string() const
 {
     return std::format("Instructor {}, max_instructed_clients: {}, instruction time left: {}, instructed clients count: {}",

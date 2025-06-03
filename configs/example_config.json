@@ -1,7 +1,7 @@
 {
     "employees": {
         "instructors": [
-            { 
+            {
                 "name": "Instructor 1 name",
                 "hourly_rate_cents": 2000,
                 "working_hours": [ "08:00", "16:00" ],
@@ -15,7 +15,7 @@
             }
         ],
         "lifeguards": [
-            { 
+            {
                 "name": "Lifeguard 1 name",
                 "hourly_rate_cents": 2000,
                 "working_hours": [ "08:00", "16:00" ]
@@ -27,7 +27,7 @@
             }
         ],
         "cashiers": [
-            { 
+            {
                 "name": "Cashier 1 name",
                 "hourly_rate_cents": 2000,
                 "working_hours": [ "08:00", "16:00" ]
@@ -91,6 +91,18 @@
                 "working_hours": [ "08:00", "18:00" ]
             }
         ]
-    }
+    },
 
+    "settings": {
+        "probabilities": {
+            "new_client": 0.5,
+            "client_discount": 0.3,
+            "track_first_selection": 0.5,
+            "attraction_first_selection": 0.5
+        },
+        "times": {
+            "attraction": [3, 3],
+            "cashier": [1, 1]
+        }
+    }
 }

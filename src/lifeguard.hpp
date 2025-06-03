@@ -30,8 +30,6 @@ class Lifeguard : public Employee
         void start_intervention(const Client *client, Time service_time);
         void finish_intervention();
 
-        void update(TimeOfDay current_time) override;
-
         std::string to_string() const override;
 };
 

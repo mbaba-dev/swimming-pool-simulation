@@ -16,6 +16,7 @@ Client::Client(std::string first_name, std::string last_name, bool discount_elig
       skill_level(string_to_skill_level(skill_level_str)),
       receipt(receipt),
       current_attraction(nullptr),
+      current_instructor(nullptr),
       needs_intervention(false),
       time_left(Time(0)) {}
 
@@ -98,7 +99,7 @@ void Client::remove_current_attraction() {
 }
 
 void Client::remove_current_instructor() {
-    current_attraction = nullptr;
+    current_instructor = nullptr;
 }
 
 Attraction* Client::select_attraction(const std::vector<Attraction*> &attractions)

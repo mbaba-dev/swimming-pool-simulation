@@ -12,6 +12,10 @@ class Simulation
     private:
         Pool pool;
         TimeOfDay current_time;
+
+        std::map<std::string, float> prob_map;
+        std::map<std::string, unsigned> time_map;
+
         std::ofstream log_file_stream;
         std::stringstream output;
 

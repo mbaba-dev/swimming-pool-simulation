@@ -23,7 +23,6 @@ class Instructor : public Employee
         unsigned get_max_instructed_clients() const;
         const std::vector<const Client*>& get_instructed_clients() const;
 
-        void update(TimeOfDay current_time) override;
         std::string to_string() const override;
 };
 

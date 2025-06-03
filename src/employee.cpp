@@ -56,7 +56,6 @@ void Employee::make_free()
     this->busy = false;
 }
 
-// TODO make pure virtual
 void Employee::update(TimeOfDay current_time)
 {
     (void)current_time;

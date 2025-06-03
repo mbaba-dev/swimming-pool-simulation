@@ -3,9 +3,6 @@
 #include "random.hpp"
 #include "enums.hpp"
 
-// TODO configurable probabilities
-const float discount_probability = 0.3f;
-
 const std::vector<std::string> first_names = {
     "James", "John", "Robert", "Michael", "William", "David", "Richard", "Joseph", "Thomas", "Charles",
     "Christopher", "Daniel", "Matthew", "Anthony", "Mark", "Donald", "Steven", "Paul", "Andrew", "Joshua",
@@ -59,19 +56,26 @@ int Random::random_int(int min_int, int max_int)
     return dis(gen);
 }
 
+Time Random::random_time(int min_int, int max_int)
+{
+    static std::random_device rd;
+    static std::mt19937 gen(rd());
+    std::uniform_int_distribution<> dis(min_int, max_int);
+    return Time(dis(gen));
+}
+
 template<typename T>
 T Random::random_choice(const std::vector<T> &vec)
 {
     return vec.at(random_int(0, vec.size() - 1));
 }
 
-Client Random::generate_random_client()
+Client Random::generate_random_client(float discount_prob)
 {
     auto first_name = random_choice(first_names);
     auto last_name = random_choice(last_names);
-    auto discount = random_float() <= discount_probability;
+    auto discount = random_float() <= discount_prob;
     auto skill_lavel = SkillLevel(random_int(0, 3));
 
-    // FIXME Why do we set the skill level with `enum -> string -> enum`? T-T
     return Client(first_name, last_name, discount, skill_level_to_string(skill_lavel));
 }

@@ -153,3 +153,47 @@ Jaccuzi Config::get_jaccuzi(unsigned index) const
 {
     return Jaccuzi(get_attraction("jaccuzis", index));
 }
+
+std::map<std::string, float> Config::get_prob_map() const
+{
+    const std::string elements[] = {
+        "new_client",
+        "client_discount",
+        "track_first_selection",
+        "attraction_first_selection"
+    };
+
+    std::map<std::string, float> prob_map;
+
+    for (auto &str : elements)
+    {
+        auto json = (*json_root)["settings"]["probabilities"][str];
+        if (!json.is_number_float())
+            throw std::runtime_error("Failed to load settings from config");
+        prob_map[str] = json.get<float>();
+    }
+
+    return prob_map;
+}
+
+std::map<std::string, unsigned> Config::get_time_map() const
+{
+    const std::string elements[] = {
+        "attraction_min",
+        "attraction_max",
+        "cashier_min",
+        "cashier_max"
+    };
+
+    std::map<std::string, unsigned> time_map;
+
+    for (auto &str : elements)
+    {
+        auto json = (*json_root)["settings"]["times"][str];
+        if (!json.is_number_unsigned())
+            throw std::runtime_error("Failed to load settings from config");
+        time_map[str] = json.get<unsigned>();
+    }
+
+    return time_map;
+}
