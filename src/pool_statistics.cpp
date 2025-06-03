@@ -119,7 +119,7 @@ std::string PoolStatistics::get_stats() const {
     unsigned total_cost = calculate_employee_total_cost(employee);
     ss << std::format("#### Employee: {}\n", employee->get_name());
     ss << std::format("* Total cost: {:.2f} PLN\n", float(total_cost) / 100.0f);
-    ss << std::format("* Total work time: {}\n", stats.work_time.to_string());
+    ss << std::format("* Total work time: {}h\n", stats.work_time.get_hours());
   }
 
   ss << "\n### Attractions:\n";
@@ -128,8 +128,8 @@ std::string PoolStatistics::get_stats() const {
     ss << std::format("#### Attraction: {}\n", attraction->get_name());
     ss << std::format("* Average occupancy: {:.2f}/{}\n",
       calculate_average_occupancy(attraction), attraction->get_capacity());
-    ss << std::format("* Average number of entries per day: {}\n", calculate_average_entries_per_day(attraction));
-    ss << std::format("* Total open time: {}\n", pair.second.open_time.to_string());
+    ss << std::format("* Average number of entries per day: {:.1f}\n", calculate_average_entries_per_day(attraction));
+    ss << std::format("* Total open time: {}h\n", pair.second.open_time.get_hours());
   }
 
   return ss.str();
