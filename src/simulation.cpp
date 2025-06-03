@@ -1,4 +1,5 @@
 #include "simulation.hpp"
+#include "attraction.hpp"
 #include "cashier.hpp"
 #include "random.hpp"
 #include "time_of_day.hpp"
@@ -8,8 +9,15 @@
 #include <random>
 #include <fstream>
 
+// TODO fix this abomination of logging implementation
+
 const float client_spawn_prob = 0.5f;
+const float track_prob = 0.5f;
+const float attraction_prob = 0.5f;
 const Time cashier_client_time(1);
+const Time attraction_time(3);
+const Time track_time(3);
+const Time instructor_time(3);
 
 Simulation::Simulation(const Config &config) :
     pool(Pool(config)), current_time(0)
@@ -77,14 +85,78 @@ void Simulation::make_clients_buy_tickets(std::ostream& output)
     }
 }
 
-void Simulation::find_clients_something_to_do(std::ostream& /*output*/)
+void Simulation::find_clients_something_to_do(std::ostream& output)
 {
+    auto clients = pool.get_clients_with_nothing_to_do();
 
+    for (auto &client : clients)
+    {
+        if (Random::random_float() < attraction_prob)
+        {
+            auto attr = client->select_attraction(pool.get_open_attractions(current_time));
+            if (attr) {
+                output << std::format("Client {} picked attraction {}\n",
+                    client->get_last_name(), attr->get_name());
+                attr->add_client(client);
+                client->set_current_attraction(attr);
+                client->set_time_left(attraction_time);
+                continue;
+            }
+        }
+        else if (Random::random_float() < track_prob)
+        {
+            auto track = client->select_track(pool.get_open_tracks(current_time));
+            if (track) {
+                output << std::format("Client {} picked track {}\n",
+                    client->get_last_name(), track->get_name());
+                track->add_client(client);
+                client->set_current_attraction(track);
+                client->set_time_left(track_time);
+            }
+        }
+        else
+        {
+            auto instr = client->select_instructor(pool.get_available_instructors(current_time));
+            if (instr) {
+                output << std::format("Client {} picked instructor {}\n",
+                    client->get_last_name(), instr->get_name());
+                instr->add_client(client);
+                client->set_current_instructor(instr);
+                client->set_time_left(track_time);
+            }
+        }
+    }
+
+    clients = pool.get_clients_with_nothing_to_do();
+    if (clients.size())
+        output << std::format("{} clients have nothing to do\n", clients.size());
 }
 
-void Simulation::kick_clients_off_the_attractions(std::ostream& /*output*/)
+void Simulation::kick_clients_off_the_attractions(std::ostream& output)
 {
+    auto clients = pool.get_clients_with_expired_tickets(current_time);
 
+    for (auto &client : clients)
+    {
+        if (client->get_current_attraction())
+        {
+            output << std::format("Client {} is leaving attraction\n", client->get_last_name());
+            auto attr = client->get_current_attraction();
+            client->remove_current_attraction();
+            attr->remove_client(client);
+        }
+        else if (client->get_current_instructor())
+        {
+            output << std::format("Client {} is leaving instructor\n", client->get_last_name());
+            auto instr = client->get_current_instructor();
+            client->remove_current_instructor();
+            instr->remove_client(client);
+        }
+        else
+        {
+            ;; // FIXME ig something should happen here
+        }
+    }
 }
 
 void Simulation::kick_clients_off_the_pool(std::ostream& output)
@@ -120,8 +192,8 @@ void Simulation::step()
     update_employees(*output);
     spawn_new_clients(*output);
     make_clients_buy_tickets(*output);
-    find_clients_something_to_do(*output);
     kick_clients_off_the_attractions(*output);
+    find_clients_something_to_do(*output);
     kick_clients_off_the_pool(*output);
 
     current_time ++;

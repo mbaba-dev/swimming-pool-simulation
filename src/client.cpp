@@ -17,7 +17,6 @@ Client::Client(std::string first_name, std::string last_name, bool discount_elig
       receipt(receipt),
       current_attraction(nullptr),
       needs_intervention(false),
-      attraction_entry_time(TimeOfDay(0)),
       time_left(Time(0)) {}
 
 const std::string &Client::get_first_name() const {
@@ -52,14 +51,6 @@ void Client::set_skill_level(const std::string& skill_level_str) {
     skill_level = string_to_skill_level(skill_level_str);
 }
 
-const std::vector<const Attraction*> &Client::get_attraction_preferences() const {
-    return attraction_preferences;
-}
-
-void Client::set_attraction_preferences(const std::vector<const Attraction*> &attraction_preferences) {
-    this->attraction_preferences = attraction_preferences;
-}
-
 const std::optional<Receipt> &Client::get_receipt() const {
     return receipt;
 }
@@ -68,12 +59,22 @@ void Client::set_receipt(const std::optional<Receipt> &receipt) {
     this->receipt = receipt;
 }
 
-const Attraction* Client::get_current_attraction() const {
+Attraction* Client::get_current_attraction() const {
     return current_attraction;
 }
 
-void Client::set_current_attraction(const Attraction* current_attraction) {
+void Client::set_current_attraction(Attraction* current_attraction) {
     this->current_attraction = current_attraction;
+}
+
+Instructor* Client::get_current_instructor() const
+{
+    return current_instructor;
+}
+
+void Client::set_current_instructor(Instructor* current_instructor)
+{
+    this->current_instructor = current_instructor;
 }
 
 bool Client::get_needs_intervention() const {
@@ -92,22 +93,18 @@ void Client::set_time_left(Time time_left) {
     this->time_left = time_left;
 }
 
-TimeOfDay Client::get_attraction_entry_time() const {
-    return attraction_entry_time;
-}
-
-void Client::set_attraction_entry_time(TimeOfDay attraction_entry_time) {
-    this->attraction_entry_time = attraction_entry_time;
-}
-
 void Client::remove_current_attraction() {
     current_attraction = nullptr;
 }
 
-const Attraction* Client::select_attraction(const std::vector<const Attraction*> &attractions)
+void Client::remove_current_instructor() {
+    current_attraction = nullptr;
+}
+
+Attraction* Client::select_attraction(const std::vector<Attraction*> &attractions)
 {
     // Create a vector of attractions that can be chosen
-    std::vector <const Attraction*> viable_attractions;
+    std::vector <Attraction*> viable_attractions;
     std::copy_if(attractions.begin(), attractions.end(), std::back_inserter(viable_attractions),
         [](const Attraction *a) {
             return (a->get_capacity() > a->get_current_clients().size());
@@ -122,11 +119,11 @@ const Attraction* Client::select_attraction(const std::vector<const Attraction*>
     }
 }
 
-const Track* Client::select_track(const std::vector<const Track*> &tracks)
+Track* Client::select_track(const std::vector<Track*> &tracks)
 {
     // Create a vector of track that can be chosen
     auto skill_level = this->skill_level;
-    std::vector <const Track*> viable_tracks;
+    std::vector <Track*> viable_tracks;
     std::copy_if(tracks.begin(), tracks.end(), std::back_inserter(viable_tracks),
         [skill_level](const Track *t) {
             return (t->get_skill_level() <= skill_level) &&
@@ -142,10 +139,10 @@ const Track* Client::select_track(const std::vector<const Track*> &tracks)
     }
 }
 
-const Instructor* select_instructor(const std::vector<const Instructor*> &instructors)
+Instructor* Client::select_instructor(const std::vector<Instructor*> &instructors)
 {
     // Create a vector of instructors that can be chosen
-    std::vector <const Instructor*> viable_instructors;
+    std::vector <Instructor*> viable_instructors;
     std::copy_if(instructors.begin(), instructors.end(), std::back_inserter(viable_instructors),
         [](const Instructor *i) {
             return (i->get_max_instructed_clients() > i->get_instructed_clients().size());
@@ -166,6 +163,11 @@ bool Client::is_ticket_expired(TimeOfDay current_time) const
     auto time_limit = get_receipt()->get_entry_time().get_time_in_ticks() +
         get_receipt()->get_duration().get_time_in_ticks();
     return current_time.get_time_in_ticks() > time_limit;
+}
+
+void Client::update()
+{
+    if (time_left.get_time_in_ticks()) time_left --;
 }
 
 std::string Client::to_string() const {

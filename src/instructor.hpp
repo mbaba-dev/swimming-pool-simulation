@@ -20,10 +20,6 @@ class Instructor : public Employee
         bool has_client(const Client* client) const;
         void remove_client(const Client* client);
 
-        void start_instructing_clients(Time instructing_time);
-        void finish_instructing_clients();
-
-        Time get_instruction_time() const;
         unsigned get_max_instructed_clients() const;
         const std::vector<const Client*>& get_instructed_clients() const;
 

@@ -16,7 +16,7 @@ unsigned Attraction::get_capacity() const
     return capacity;
 }
 
-const std::vector<const Client*>& Attraction::get_current_clients() const
+const std::vector<Client*>& Attraction::get_current_clients() const
 {
     return current_clients;
 }
@@ -44,6 +44,33 @@ void Attraction::set_working_hours(const std::string& start_time, const std::str
 void Attraction::set_working_hours(int start_ticks, int end_ticks)
 {
     this->working_hours = std::pair<TimeOfDay, TimeOfDay>(TimeOfDay(start_ticks), TimeOfDay(end_ticks));
+}
+
+void Attraction::add_client(Client *client)
+{
+    if (has_client(client)) {
+        throw std::runtime_error("Client is already on the attraction");
+    }
+    if (current_clients.size() >= capacity) {
+        throw std::runtime_error("Attraction can't fit any more clients");
+    }
+
+    current_clients.push_back(client);
+}
+
+bool Attraction::has_client(Client *client) const
+{
+    return std::ranges::find(current_clients, client) != current_clients.end();
+}
+
+void Attraction::remove_client(Client *client)
+{
+    auto it = std::ranges::find(current_clients, client);
+    if (it == current_clients.end()) {
+        throw std::runtime_error("Client not instructed by this instructor");
+    }
+
+    current_clients.erase(it);
 }
 
 std::string Attraction::to_string() const

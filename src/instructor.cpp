@@ -40,22 +40,6 @@ void Instructor::remove_client(const Client* client)
     instructed_clients.erase(it);
 }
 
-void Instructor::start_instructing_clients(Time instructing_time)
-{
-    instruction_time_left = instructing_time;
-}
-
-void Instructor::finish_instructing_clients()
-{
-    instruction_time_left = 0;
-    instructed_clients.clear();
-}
-
-Time Instructor::get_instruction_time() const
-{
-    return instruction_time_left;
-}
-
 unsigned Instructor::get_max_instructed_clients() const
 {
     return max_instructed_clients;

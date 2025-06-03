@@ -14,7 +14,6 @@ TEST_CASE("Client constructor and basic getters/setters", "[Client]") {
         REQUIRE(client.get_skill_level() == SkillLevel::EXPERT);
         REQUIRE(client.get_current_attraction() == nullptr);
         REQUIRE(client.get_needs_intervention() == false);
-        REQUIRE(client.get_attraction_entry_time().get_time_in_ticks() == 0);
         REQUIRE(client.get_time_left().get_time_in_ticks() == 0);
         REQUIRE(!client.get_receipt().has_value());
     }
@@ -70,22 +69,6 @@ TEST_CASE("Client constructor and basic getters/setters", "[Client]") {
         REQUIRE_THROWS_AS(client.set_skill_level("dxhsthxvss"), std::invalid_argument);
     }
 
-    SECTION("Setting and getting attraction preferences") {
-        Client client("Walter", "White", true, "expert");
-        Attraction attraction1("att1", 10);
-        Attraction attraction2("att2", 15);
-        std::vector<const Attraction*> attractions = {&attraction1, &attraction2};
-        client.set_attraction_preferences(attractions);
-        const std::vector<const Attraction*> &prefs = client.get_attraction_preferences();
-        REQUIRE(prefs.size() == 2);
-        REQUIRE(prefs[0]->get_name() == "att1");
-        REQUIRE(prefs[1]->get_name() == "att2");
-
-        std::vector<const Attraction*> empty_attractions;
-        client.set_attraction_preferences(empty_attractions);
-        REQUIRE(client.get_attraction_preferences().empty());
-    }
-
     SECTION("Setting and getting needs intervention") {
         Client client("Walter", "White", true, "expert");
         client.set_needs_intervention(true);
@@ -100,14 +83,6 @@ TEST_CASE("Client constructor and basic getters/setters", "[Client]") {
         REQUIRE(client.get_time_left().get_time_in_ticks() == 120);
         client.set_time_left(0);
         REQUIRE(client.get_time_left().get_time_in_ticks() == 0);
-    }
-
-    SECTION("Setting and getting attraction entry time") {
-        Client client("Walter", "White", true, "expert");
-        client.set_attraction_entry_time(10);
-        REQUIRE(client.get_attraction_entry_time().get_time_in_ticks() == 10);
-        client.set_attraction_entry_time(0);
-        REQUIRE(client.get_attraction_entry_time().get_time_in_ticks() == 0);
     }
 }
 

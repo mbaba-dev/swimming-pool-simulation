@@ -30,15 +30,6 @@ TEST_CASE("Attraction setters and getters", "[Attraction]")
     REQUIRE(attr.get_working_hours().second.get_hours() == 21);
 }
 
-TEST_CASE("Attraction current_clients and queued_clients remain empty", "[Attraction]")
-{
-    Attraction attr("Slide", 20);
-
-    const std::vector<const Client*>& current = attr.get_current_clients();
-
-    REQUIRE(current.empty());
-}
-
 TEST_CASE("to_string function returns expected string", "[Attraction]")
 {
     Attraction attr("Slide", 40);

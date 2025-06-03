@@ -227,3 +227,29 @@ std::vector<Client*> Pool::get_clients_with_expired_tickets(TimeOfDay current_ti
     }
     return noticket_clients;
 }
+
+std::vector<Client*> Pool::get_clients_leaving_attractions() const
+{
+    std::vector<Client*> leaving_clients;
+    for (const auto& client : clients)
+    {
+        if (!client->get_receipt()) continue;
+        if (client->get_current_attraction() || client->get_current_instructor())
+            if (client->get_time_left() == 0)
+                leaving_clients.push_back(client.get());
+    }
+    return leaving_clients;
+}
+
+std::vector<Client*> Pool::get_clients_with_nothing_to_do() const
+{
+    std::vector<Client*> bored_clients;
+    for (const auto& client : clients)
+    {
+        if (!client->get_receipt()) continue;
+        if (!client->get_current_attraction() && !client->get_current_instructor()) {
+            bored_clients.push_back(client.get());
+        }
+    }
+    return bored_clients;
+}

@@ -3,7 +3,6 @@
 
 #include <string>
 #include <vector>
-#include <queue>
 #include "client.hpp"
 #include "time_of_day.hpp"
 
@@ -12,8 +11,7 @@ class Attraction
     private:
         std::string name;
         unsigned capacity;
-        std::vector<const Client*> current_clients;
-        std::queue<const Client*> queued_clients;
+        std::vector<Client*> current_clients;
         std::pair<TimeOfDay, TimeOfDay> working_hours;
 
     public:
@@ -22,8 +20,12 @@ class Attraction
 
         std::string get_name() const;
         unsigned get_capacity() const;
-        const std::vector<const Client*>& get_current_clients() const;
+        const std::vector<Client*>& get_current_clients() const;
         std::pair<TimeOfDay, TimeOfDay> get_working_hours() const;
+
+        void add_client(Client *client);
+        bool has_client(Client *client) const;
+        void remove_client(Client *client);
 
         void set_name(std::string name);
         void set_capacity(unsigned capacity);

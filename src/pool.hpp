@@ -44,6 +44,8 @@ class Pool
         std::vector<Cashier*> get_available_cashiers(TimeOfDay current_time) const;
         std::vector<Client*> get_clients_without_tickets() const;
         std::vector<Client*> get_clients_with_expired_tickets(TimeOfDay current_time) const;
+        std::vector<Client*> get_clients_leaving_attractions() const;
+        std::vector<Client*> get_clients_with_nothing_to_do() const;
 
         std::string to_string() const;
 };
