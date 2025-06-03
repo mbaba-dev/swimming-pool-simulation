@@ -1,44 +1,58 @@
-# Dokumentacja wstępna - **Symulacja Basenu**
+# Dokumentacja projektu - **Symulacja Basenu**
 
 ## Wykonujący zadanie
 * Łukasz Forenc
 * Mateusz Jan Bąba
 
-## Przyjęte założenia
+## Założenia symulacji
 
-* Symulacja będzie działać w dyskretnych jednostkach czasu - w minutach.
-* Cena biletów i dostępność instruktorów jest zależna od pory dnia i dnia tygodnia.
+* Symulacja działa w dyskretnych jednostkach czasu - 5-minutowych tickach.
+* Cena biletów zależy od rodzaju biletu oraz od tego czy klientowi przysługuje ulga
 * Basen ma zdefiniowaną ilość pracowników, torów pływackich i atrakcji, ustawianą w pliku konfiguracyjnym.
-* Określone kategorie torów (np. początkujący, średniozaawansowani, zaawansowani) z przypisanymi głębokościami.
-* Każdy tor pływacki i atrakcja ma ograniczoną pojemność (maksymalna liczba klientów jednocześnie).
+* Istnieją różne kategorie torów pływackich (np. początkujący, średniozaawansowany, zaawansowany) z przypisanymi poziomami umiejętności.
+* Każdy tor pływacki i atrakcja mają ograniczoną pojemność (maksymalna liczba klientów jednocześnie).
 * Klient wybiera losowy z predefiniowanych typów bilety (np. 1h, 2h...).
 * Klienci mogą kupować bilety ulgowe, jeżeli są do tego uprawnieni.
-* W każdej jednostce czasu jest szansa na pojawienie się nowego klienta (zależna od pory dnia).
-* Klienci mają preferencje dotyczące rodzaju toru pływackiego (zgodnie z ich umiejętnościami) i atrakcji.
-* Instruktorzy mogą być dostępni w określonych godzinach.
-* Pracownicy (ratownicy) są przypisani do określonych obszarów i mogą być zajęci interwencją.
-* Obsługa kasy zajmuje określoną liczbę jednostek czasu.
-* Klienci losowo wybierają dostępne tory lub atrakcje, uwzględniając swoje preferencje i dostępność.
-* Możliwość wystąpienia zdarzeń losowych (potrzeba interwencji ratownika).
-* Symulacja będzie zbierać statystyki dotyczące liczby klientów, czasu oczekiwania, wykorzystania torów i atrakcji, itp.
-* Możliwość tworzenia się kolejek do kasy, torów lub atrakcji, jeśli osiągną maksymalną pojemność.
-* Klienci mają przypisany poziom umiejętności pływackich, który wpływa na wybór toru.
-* Symulacja uwzględnia proces wydawania paragonu po zakupie biletu.
+* W każdej jednostce czasu istnieje prawdopodobieństwo pojawienia się nowego klienta, które można ustawić w pliku konfiguracyjnym.
+* Klienci mają preferencje dotyczące wyboru torów i atrakcji, zgodne z ich umiejętnościami i dostępnością.
+* Instruktorzy są dostępni w określonych godzinach i mogą obsługiwać ograniczoną liczbę klientów.
+* Pracownicy, tacy jak i kasjerzy, mają przypisane role i mogą być zajęci obsługą klientów.
+* Obsługa kasy trwa określoną liczbę jednostek czasu.
+* Po zakupie biletu klient otrzymuje paragon.
+* Zbiór paragonów zostaje przekazany do pliku 
+* Symulacja zbiera statystyki dotyczące liczby klientów, wykorzystania torów i atrakcji oraz kosztów.
+* 
 
-## Plan klas
-![Class Diagram](./classes.png)
+## Główne klasy i ich role
+
+* `Simulation` - klasa zarządzająca przebiegiem symulacji, aktualizująca stan basenu i klientów.
+* `Pool` - reprezentuje basen, zarządza atrakcjami, pracownikami i klientami.
+* `Attraction` - klasa bazowa dla atrakcji basenowych, takich jak `Track`, `Jaccuzi`, `Sauna`, `Slide`.
+* `Employee` - klasa bazowa dla pracowników, z klasami pochodnymi: `Cashier`, `Instructor`, `Lifeguard`.
+* `Client` - reprezentuje klienta basenu, z informacjami o bilecie, umiejętnościach, aktualnie wybranych atrakcjach.
+* `Config` - ładuje konfigurację basenu z pliku JSON, w tym pracowników, atrakcji, torów i innych parametrów.
+* `Receipt` - reprezentuje paragon za zakupiony bilet.
+* `PoolStatistics` - zbiera i przetwarza statystyki dotyczące pracy pracowników i wykorzystania atrakcji.
+* `Time` i `TimeOfDay` - klasy do zarządzania czasem w symulacji.
+* `Random` - narzędzia do generowania losowych wartości i klientów.
+* `Enums` - definicje i konwersje typów wyliczeniowych, np. poziomów umiejętności.
+
+## Pliki konfiguracyjny
+
+Konfiguracja basenu jest wczytywana z pliku JSON znajdującego się w katalogu `configs/`. Plik definiuje liczbę i parametry pracowników, atrakcji, torów, a także prawdopodobieństwa zdarzeń losowych i czasy obsługi.
+
+## Diagram klas
+![Diagram klas](./classes.png)
 
 ## Podział obowiązków w zespole
 
 ### Mateusz Bąba
- * Część głównej klasy symulacji - `Simulation`
- * Klasa reprezentująca statystiki - `Statistics`
- * Klasa reprezentująca klienta - `Client`
- * Klasa reprezentująca paragon - `Receipt`
- * Klasa reprezentująca plik logu - `LogFile`
+* Klasy zajmujące się obsługą czasu w symulacji (`Time` i klasy pochodne)
+* Klasy reprezentujące klienta `Client` oraz paragon `Receipt`.
+* Klasy związane ze statystykami `PoolStatistics`.
 
 ### Łukasz Forenc
- * Część głównej klasy symulacji - `Simulation`
- * Atrackje i klasy pochodne - `Attraction`
- * Pracownicy i klasy pochodne - `Employee`
- * Klasa reprezentująca plik konfiguracyjny - `ConfigFile`
+* Implementacja klas atrakcji (`Attraction` i klasy pochodne).
+* Implementacja klas pracowników (`Employee` i klasy pochodne).
+* Klasa konfiguracji `Config`.
+* Implementacja głównej klasy symulacji `Simulation`.
