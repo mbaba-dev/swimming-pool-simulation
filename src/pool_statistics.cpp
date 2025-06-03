@@ -1,6 +1,5 @@
 #include "pool_statistics.hpp"
-#include <fstream>
-#include <iostream>
+#include <format>
 #include <sstream>
 
 PoolStatistics::PoolStatistics() {}
@@ -53,14 +52,11 @@ AttractionStats PoolStatistics::get_attraction_stats(const Attraction* attractio
 }
 
 unsigned PoolStatistics::calculate_employee_total_cost(const Employee* employee) const {
-  unsigned total_cost = 0;
-  auto it = employee_costs_map.find(employee);
-  if (it != employee_costs_map.end()) {
-    for (unsigned cost : it->second) {
-      total_cost += cost;
-    }
+  auto it = employee_stats_map.find(employee);
+  if (it != employee_stats_map.end()) {
+    return it->first->get_hourly_rate_cents() * it->second.work_time.get_time_in_ticks() * 5 / 60;
   }
-  return total_cost;
+  return 0;
 }
 
 unsigned PoolStatistics::calculate_money_earned() const {
@@ -69,10 +65,8 @@ unsigned PoolStatistics::calculate_money_earned() const {
 
 unsigned PoolStatistics::calculate_total_money_spent() const {
   unsigned total_spent = 0;
-  for (const auto& pair : employee_costs_map) {
-    for (unsigned cost : pair.second) {
-      total_spent += cost;
-    }
+  for (const auto& pair : employee_stats_map) {
+    total_spent += calculate_employee_total_cost(pair.first);
   }
   return total_spent;
 }
@@ -112,27 +106,30 @@ std::string PoolStatistics::get_stats() const {
   unsigned total_earned = calculate_money_earned();
   int total_profit = int(total_earned) - int(total_spent);
 
-  ss << "total money spent\n" << total_spent << "\n";
-  ss << "total money earned\n" << total_earned << "\n";
-  ss << "total profit\n" << total_profit << "\n\n";
+  ss << "## Simulation Statistics\n";
 
-  ss << "employees:\n";
+  ss << std::format("* Total money spent: {:.2f} PLN\n", float(total_spent) / 100.0f);
+  ss << std::format("* Total money earned: {:.2f} PLN\n", float(total_earned) / 100.0f);
+  ss << std::format("* Total profit: {:.2f} PLN\n\n", float(total_profit) / 100.0f);
+
+  ss << "### Employees\n";
   for (const auto& pair : employee_stats_map) {
     const Employee* employee = pair.first;
     const EmployeeStats& stats = pair.second;
     unsigned total_cost = calculate_employee_total_cost(employee);
-    ss << "employee: " << employee->get_name() << "\n";
-    ss << "total cost: " << total_cost << "\n";
-    ss << "total work time: " << stats.work_time.to_string() << "\n\n";
+    ss << std::format("#### Employee: {}\n", employee->get_name());
+    ss << std::format("* Total cost: {:.2f} PLN\n", float(total_cost) / 100.0f);
+    ss << std::format("* Total work time: {}\n", stats.work_time.to_string());
   }
 
-  ss << "attractions:\n";
+  ss << "\n### Attractions:\n";
   for (const auto& pair : attraction_stats_map) {
     const Attraction* attraction = pair.first;
-    ss << "attraction: " << attraction->get_name() << "\n";
-    ss << "average occupancy: " << calculate_average_occupancy(attraction) << "\n";
-    ss << "average number of entries per day: " << calculate_average_entries_per_day(attraction) << "\n";
-    ss << "total open time: " << pair.second.open_time.to_string() << "\n\n";
+    ss << std::format("#### Attraction: {}\n", attraction->get_name());
+    ss << std::format("* Average occupancy: {:.2f}/{}\n",
+      calculate_average_occupancy(attraction), attraction->get_capacity());
+    ss << std::format("* Average number of entries per day: {}\n", calculate_average_entries_per_day(attraction));
+    ss << std::format("* Total open time: {}\n", pair.second.open_time.to_string());
   }
 
   return ss.str();

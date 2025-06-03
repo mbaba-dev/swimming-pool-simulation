@@ -73,6 +73,11 @@ void Attraction::remove_client(Client *client)
     current_clients.erase(it);
 }
 
+unsigned Attraction::get_clients_count() const
+{
+    return current_clients.size();
+}
+
 void Attraction::clear_clients()
 {
     current_clients.clear();
@@ -80,11 +85,10 @@ void Attraction::clear_clients()
 
 std::string Attraction::to_string() const
 {
-    return std::format("{}; working hours: {}-{}, capacity: {}, clients: {}",
+    return std::format("{}; working hours: {}-{}, capacity: {}",
         get_name(),
         get_working_hours().first.to_string(),
         get_working_hours().second.to_string(),
-        get_capacity(),
-        get_current_clients().size()
+        get_capacity()
     );
 }

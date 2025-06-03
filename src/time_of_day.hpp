@@ -10,8 +10,7 @@ public:
     TimeOfDay(const std::string& time_str);
 
 private:
-    void validate_time(unsigned time) override;
-
+    void validate_time(unsigned time);
 };
 
 #endif

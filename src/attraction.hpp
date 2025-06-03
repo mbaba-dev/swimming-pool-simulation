@@ -27,6 +27,7 @@ class Attraction
         bool has_client(Client *client) const;
         void remove_client(Client *client);
         void clear_clients();
+        unsigned get_clients_count() const;
 
         void set_name(std::string name);
         void set_capacity(unsigned capacity);

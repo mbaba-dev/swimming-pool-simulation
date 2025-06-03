@@ -235,12 +235,30 @@ void Simulation::simulate_day()
     current_time = TimeOfDay(time_map["opening"].to_string());
     output << "* The pool is opening\n";
 
+    // Add work times and open times to stats
+    for (auto &attraction : pool.get_attraction_pointers()) {
+        stats.add_attraction_open_time(attraction,
+            (attraction->get_working_hours().second.get_time_in_ticks() -
+            attraction->get_working_hours().first.get_time_in_ticks()));
+    }
+
+    for (auto &employee : pool.get_employee_pointers()) {
+        stats.add_employee_work_time(employee,
+            (employee->get_working_hours().second.get_time_in_ticks() -
+            employee->get_working_hours().first.get_time_in_ticks()));
+    }
+
     // Simulate
     while (current_time <= time_map["closing"])
     {
         if (current_time == time_map["closing"])
             output << "* The pool is closing\n";
+
         step();
+
+        for (auto &attraction : pool.get_attraction_pointers()) {
+            stats.add_attraction_occupancy(attraction, attraction->get_clients_count());
+        }
     }
 
     // Cleanup
@@ -263,6 +281,7 @@ void Simulation::simulate_day()
 
 void Simulation::simulate_days(unsigned days)
 {
+    stats.set_number_of_days(days);
     for (unsigned i = 0; i < days; i++)
         simulate_day();
 }

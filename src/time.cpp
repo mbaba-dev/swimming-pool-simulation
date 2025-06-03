@@ -5,7 +5,6 @@
 Time::Time() : ticks(0) {}
 
 Time::Time(unsigned ticks) {
-    validate_time(ticks);
     this->ticks = ticks;
 }
 
@@ -22,12 +21,10 @@ Time::Time(const std::string& time_str) {
         throw std::invalid_argument("Malformatted time string");
     }
 
-    validate_time(ticks);
     this->ticks = ticks;
 }
 
 void Time::set_time(unsigned ticks) {
-    validate_time(ticks);
     this->ticks = ticks;
 }
 
@@ -44,7 +41,6 @@ void Time::set_time(const std::string& time_str) {
         throw std::invalid_argument("Malformatted time string");
     }
 
-    validate_time(ticks);
     this->ticks = ticks;
 }
 
@@ -64,23 +60,15 @@ std::string Time::to_string() const {
     return std::format("{:02}:{:02}", get_hours(), get_minutes());
 }
 
-void Time::validate_time(unsigned time) {
-    if (time > ((24 * 60) / tick_length)) {
-        throw std::invalid_argument("Invalid time: cannot be larger than 24:00");
-    }
-}
-
 Time Time::operator++(int) {
     Time temp = *this;
     ++ticks;
-    validate_time(ticks);
     return temp;
 }
 
 Time Time::operator--(int) {
     Time temp = *this;
     --ticks;
-    validate_time(ticks);
     return temp;
 }
 

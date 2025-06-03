@@ -11,7 +11,6 @@ constexpr unsigned working_hours_end = (24 * 60) / tick_length;  // 24:00 in tic
 class Time {
 private:
     unsigned ticks;
-    virtual void validate_time(unsigned time);
 
 public:
     Time();

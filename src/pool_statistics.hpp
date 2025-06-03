@@ -20,7 +20,6 @@ struct AttractionStats {
 class PoolStatistics {
 private:
   std::map<const Employee*, EmployeeStats> employee_stats_map;
-  std::map<const Employee*, std::vector<unsigned>> employee_costs_map;
   std::map<const Attraction*, AttractionStats> attraction_stats_map;
   unsigned money_earned = 0;
   unsigned number_of_days = 1;
