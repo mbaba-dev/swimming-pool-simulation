@@ -19,6 +19,7 @@ class Simulation
         std::map<std::string, Time> time_map;
 
         std::ofstream log_file_stream;
+        std::ofstream receipt_file_stream;
         std::stringstream output;
         bool print_to_terminal;
 
@@ -38,6 +39,7 @@ class Simulation
         Simulation(
             const Config &config,
             const std::filesystem::path &log_path,
+            const std::filesystem::path &receipt_path,
             bool print_to_terminal
         );
 

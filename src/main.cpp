@@ -7,7 +7,7 @@
 int main(int argc, char* argv[])
 {
     // Configuration load
-    std::string config_path, log_path;
+    std::string config_path, log_path, receipt_path;
     bool print_to_terminal = false;
     unsigned simulation_duration = 1;
     try
@@ -16,7 +16,8 @@ int main(int argc, char* argv[])
         options.add_options()
             ("h, help", "Print help message")
             ("c, config", "Path to the pool config file (required)", cxxopts::value<std::string>())
-            ("l, log", "Path to the log config file (required)", cxxopts::value<std::string>())
+            ("l, log", "Path to the log file (required)", cxxopts::value<std::string>())
+            ("r, receipt", "Path to the receipts file (required)", cxxopts::value<std::string>())
             ("d, days", "Simulation duration in days", cxxopts::value<unsigned>())
             ("p, print", "Print log output to terminal");
 
@@ -29,6 +30,7 @@ int main(int argc, char* argv[])
 
         config_path = result["config"].as<std::string>();
         log_path = result["log"].as<std::string>();
+        receipt_path = result["receipt"].as<std::string>();
         print_to_terminal = result.count("print") > 0;
         simulation_duration = (result.count("days") > 0) ? result["days"].as<unsigned>() : 1;
     }
@@ -43,7 +45,7 @@ int main(int argc, char* argv[])
     Simulation sim;
     try
     {
-        sim = Simulation(Config(config_path), log_path, print_to_terminal);
+        sim = Simulation(Config(config_path), log_path, receipt_path, print_to_terminal);
     }
     catch (std::exception &e)
     {
