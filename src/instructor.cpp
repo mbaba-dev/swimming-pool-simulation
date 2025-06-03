@@ -40,6 +40,11 @@ void Instructor::remove_client(const Client* client)
     instructed_clients.erase(it);
 }
 
+void Instructor::clear_clients()
+{
+    instructed_clients.clear();
+}
+
 unsigned Instructor::get_max_instructed_clients() const
 {
     return max_instructed_clients;

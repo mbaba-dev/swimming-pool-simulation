@@ -19,6 +19,7 @@ class Instructor : public Employee
         void add_client(const Client* client);
         bool has_client(const Client* client) const;
         void remove_client(const Client* client);
+        void clear_clients();
 
         unsigned get_max_instructed_clients() const;
         const std::vector<const Client*>& get_instructed_clients() const;

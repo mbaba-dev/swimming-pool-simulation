@@ -127,6 +127,11 @@ std::vector<Client*> Pool::get_client_pointers() const
     return pointers;
 }
 
+unsigned Pool::get_client_count() const
+{
+    return clients.size();
+}
+
 std::string Pool::to_string() const
 {
     std::string str = "### Attractions\n";

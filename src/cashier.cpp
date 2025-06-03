@@ -58,7 +58,8 @@ void Cashier::update(TimeOfDay current_time)
 {
     if (!served_client) return;
 
-    service_time_left --;
+    if (service_time_left.get_time_in_ticks()) service_time_left --;
+
     if (service_time_left.get_time_in_ticks() == 0)
     {
         auto receipt = generate_receipt(*served_client, current_time);

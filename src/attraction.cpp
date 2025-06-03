@@ -73,6 +73,11 @@ void Attraction::remove_client(Client *client)
     current_clients.erase(it);
 }
 
+void Attraction::clear_clients()
+{
+    current_clients.clear();
+}
+
 std::string Attraction::to_string() const
 {
     return std::format("{}; working hours: {}-{}, capacity: {}, clients: {}",

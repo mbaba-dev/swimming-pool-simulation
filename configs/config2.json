@@ -86,5 +86,22 @@
       { "name": "Classic Sauna", "capacity": 3, "working_hours": ["15:00", "23:00"] },
       { "name": "Herbal Sauna", "capacity": 5, "working_hours": ["08:00", "18:00"] }
     ]
+  },
+
+  "settings": {
+    "probabilities": {
+      "new_client": 0.7,
+      "client_discount": 0.3,
+      "track_first_selection": 0.5,
+      "attraction_first_selection": 0.5
+    },
+    "times": {
+      "opening": "07:00",
+      "closing": "22:00",
+      "attraction_min": "00:10",
+      "attraction_max": "00:45",
+      "cashier_min": "00:05",
+      "cashier_max": "00:10"
+    }
   }
 }

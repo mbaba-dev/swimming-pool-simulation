@@ -176,23 +176,25 @@ std::map<std::string, float> Config::get_prob_map() const
     return prob_map;
 }
 
-std::map<std::string, unsigned> Config::get_time_map() const
+std::map<std::string, Time> Config::get_time_map() const
 {
     const std::string elements[] = {
+        "opening",
+        "closing",
         "attraction_min",
         "attraction_max",
         "cashier_min",
         "cashier_max"
     };
 
-    std::map<std::string, unsigned> time_map;
+    std::map<std::string, Time> time_map;
 
     for (auto &str : elements)
     {
         auto json = (*json_root)["settings"]["times"][str];
-        if (!json.is_number_unsigned())
+        if (!json.is_string())
             throw std::runtime_error("Failed to load settings from config");
-        time_map[str] = json.get<unsigned>();
+        time_map[str] = Time(json.get<std::string>());
     }
 
     return time_map;

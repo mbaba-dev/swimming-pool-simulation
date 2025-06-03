@@ -46,7 +46,7 @@ class Config
         Jaccuzi get_jaccuzi(unsigned index) const;
 
         std::map<std::string, float> get_prob_map() const;
-        std::map<std::string, unsigned> get_time_map() const;
+        std::map<std::string, Time> get_time_map() const;
 };
 
 #endif

@@ -36,6 +36,7 @@ class Pool
         bool has_client(const Client *client) const;
         void remove_client(const Client *client);
         std::vector<Client*> get_client_pointers() const;
+        unsigned get_client_count() const;
 
         // Filtered getters
         std::vector<Track*> get_open_tracks(TimeOfDay current_time) const;

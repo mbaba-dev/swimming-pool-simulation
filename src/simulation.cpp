@@ -1,6 +1,7 @@
 #include "simulation.hpp"
 #include "attraction.hpp"
 #include "cashier.hpp"
+#include "instructor.hpp"
 #include "pool_statistics.hpp"
 #include "random.hpp"
 #include "time_of_day.hpp"
@@ -102,7 +103,7 @@ void Simulation::make_clients_buy_tickets()
         output << std::format("* Cashier **{}** is serving **{} {}**\n",
             cashiers[i]->get_name(), clients[i]->get_first_name(), clients[i]->get_last_name());
         cashiers[i]->serve_client(clients[i],
-            Random::random_time(time_map["cashier_min"], time_map["cashier_max"]));
+            Random::random_time(time_map["cashier_min"].get_hours(), time_map["cashier_max"].get_time_in_ticks()));
     }
 }
 
@@ -124,7 +125,9 @@ void Simulation::find_clients_something_to_do()
                 attr->add_client(client);
                 client->set_current_attraction(attr);
                 client->set_time_left(Random::random_time(
-                    time_map["attraction_min"], time_map["attraction_max"]));
+                    time_map["cashier_min"].get_hours(),
+                    time_map["cashier_max"].get_time_in_ticks()
+                ));
             }
         }
         else if (Random::random_float() < prob_map["track_first_selection"])
@@ -137,7 +140,9 @@ void Simulation::find_clients_something_to_do()
                 track->add_client(client);
                 client->set_current_attraction(track);
                 client->set_time_left(Random::random_time(
-                    time_map["attraction_min"], time_map["attraction_max"]));
+                    time_map["cashier_min"].get_hours(),
+                    time_map["cashier_max"].get_time_in_ticks()
+                ));
             }
         }
         else
@@ -149,7 +154,9 @@ void Simulation::find_clients_something_to_do()
                 instr->add_client(client);
                 client->set_current_instructor(instr);
                 client->set_time_left(Random::random_time(
-                    time_map["attraction_min"], time_map["attraction_max"]));
+                    time_map["cashier_min"].get_hours(),
+                    time_map["cashier_max"].get_time_in_ticks()
+                ));
             }
         }
     }
@@ -168,16 +175,16 @@ void Simulation::kick_clients_off_the_attractions()
         if (client->get_current_attraction() != nullptr)
         {
             auto attr = client->get_current_attraction();
-            output << std::format("* Client **{}** is leaving attraction\n",
-                client->get_first_name(), client->get_last_name());
+            output << std::format("* Client **{} {}** is leaving attraction **{}**\n",
+                client->get_first_name(), client->get_last_name(), attr->get_name());
             client->remove_current_attraction();
             attr->remove_client(client);
         }
         else if (client->get_current_instructor() != nullptr)
         {
             auto instr = client->get_current_instructor();
-            output << std::format("* Client **{}** is leaving instructor\n",
-                client->get_first_name(), client->get_last_name());
+            output << std::format("* Client **{} {}** is leaving instructor **{}**\n",
+                client->get_first_name(), client->get_last_name(), instr->get_name());
             client->remove_current_instructor();
             instr->remove_client(client);
         }
@@ -190,6 +197,11 @@ void Simulation::kick_clients_off_the_pool()
 
     for (auto &client : clients)
     {
+        if (client->get_current_attraction())
+            client->get_current_attraction()->remove_client(client);
+        if (client->get_current_instructor())
+            client->get_current_instructor()->remove_client(client);
+
         output << std::format("* Client **{} {}** is leaving the pool\n",
             client->get_first_name(), client->get_last_name());
         pool.remove_client(client);
@@ -205,8 +217,9 @@ void Simulation::step()
     find_clients_something_to_do();
     kick_clients_off_the_pool();
 
-    std::string log_str = output.eof() ? "" :
+    std::string log_str = (output.str().size() == 0) ? "" :
         std::format("### Tick {}\n", current_time.to_string()) +
+        std::format("* **{}** client(s) are on the pool\n", pool.get_client_count()) +
         output.str() + "\n";
 
     if (print_to_terminal)
@@ -219,9 +232,34 @@ void Simulation::step()
 
 void Simulation::simulate_day()
 {
-    current_time = 0;
-    for (unsigned i = 0; i < 288; i++)
+    // Start the day
+    current_time = TimeOfDay(time_map["opening"].to_string());
+    output << "* The pool is opening\n";
+
+    // Simulate
+    while (current_time <= time_map["closing"])
+    {
+        if (current_time == time_map["closing"])
+            output << "* The pool is closing\n";
         step();
+    }
+
+    // Cleanup
+    for (auto &employee : pool.get_employee_pointers())
+    {
+        Cashier *cashier = dynamic_cast<Cashier*>(employee);
+        Instructor *instructor = dynamic_cast<Instructor*>(employee);
+        if (cashier) cashier->finish_service();
+        if (instructor) instructor->clear_clients();
+    }
+
+    for (auto &attraction : pool.get_attraction_pointers()) {
+        attraction->clear_clients();
+    }
+
+    for (auto &client : pool.get_client_pointers()) {
+        pool.remove_client(client);
+    }
 }
 
 void Simulation::simulate_days(unsigned days)

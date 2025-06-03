@@ -35,7 +35,7 @@
             {
                 "name": "Tomasz Lewandowski",
                 "hourly_rate_cents": 2350,
-                "working_hours": [ "12:00", "20:00" ]
+                "working_hours": [ "12:00", "22:00" ]
             }
         ]
     },
@@ -95,16 +95,18 @@
 
     "settings": {
         "probabilities": {
-            "new_client": 0.5,
+            "new_client": 0.25,
             "client_discount": 0.3,
             "track_first_selection": 0.5,
             "attraction_first_selection": 0.5
         },
         "times": {
-            "attraction_min": 3,
-            "attraction_max": 8,
-            "cashier_min": 1,
-            "cashier_max": 2
+            "opening": "07:00",
+            "closing": "22:00",
+            "attraction_min": "00:10",
+            "attraction_max": "00:45",
+            "cashier_min": "00:05",
+            "cashier_max": "00:10"
         }
     }
 }
