@@ -1,187 +1,256 @@
 @startuml classes
 
-class Employee {
-  ~name : string { get; set; }
-  ~hourly_rate : double { get; set; }
-  ~working_hours : pair<unsigned, unsigned> { get; set; }
-  ~is_busy : bool { get; set; }
 
+
+class Employee {
+  -name : string { get; set; }
+  -hourly_rate_cents : unsigned { get; set; }
+  -working_hours : pair<TimeOfDay, TimeOfDay> { get; set; }
+  -busy : bool { get; set; }
+
+  +Employee(name: string, hourly_rate_cents: unsigned)
+  +is_busy() : bool
   +make_busy()
   +make_free()
+  +update(current_time: TimeOfDay)
+  +to_string() : string
 }
 
-class Cashier extends Employee {
-  -served_client : unsigned
-  -service_time_left : unsigned
 
-  +serve_client(client: unsigned, service_time: unsigned)
+
+class Cashier {
+  -served_client : Client* { get; set; }
+  -service_time_left : Time { get; set; }
+
+  +Cashier(name: string, hourly_rate_cents: unsigned)
+  +Cashier(emp: Employee)
+  +serve_client(client: Client*, service_time: Time)
   +finish_service()
-  +generate_receipt(client: unsigned) : Receipt
+  +update(current_time: TimeOfDay)
+  +to_string() : string
+  +generate_receipt(client: Client, current_time: TimeOfDay) : Receipt
 }
 
-class Lifeguard extends Employee {
-  -guarded_attractions : vector<unsigned>
-  -intervention_time_left : unsigned { get; }
-  -is_intervining : bool { get; }
 
-  +add_guarded_attraction(attraction: unsigned)
-  +is_guarding_attraction(attraction: unsigned) : bool
-  +remove_guarded_attraction(attraction: unsigned)
 
-  +start_intervention(client: unsigned, intervention_time: unsigned)
+class Lifeguard {
+  -guarded_attractions : vector<const Attraction*>
+  -intervention_client : const Client* { get; set; }
+  -intervention_time_left : Time { get; set; }
+
+  +Lifeguard(name: string, hourly_rate_cents: unsigned)
+  +Lifeguard(emp: Employee)
+  +add_guarded_attraction(attraction: const Attraction*)
+  +is_guarding_attraction(attraction: const Attraction*) : bool
+  +remove_guarded_attraction(attraction: const Attraction*)
+  +start_intervention(client: const Client*, service_time: Time)
   +finish_intervention()
+  +to_string() : string
 }
 
-class Instructor extends Employee {
-  -instruction_time : unsigned
-  -max_instructed_clients : unsigned
-  -instructed_clients : vector<unsigned>
 
-  +add_client(client: unsigned)
-  +remove_client(client: unsigned)
 
-  +start_instructing_clients(instructing_time: unsigned)
-  +finish_instructing_clients()
+class Instructor {
+  -instruction_time_left : Time { get; set; }
+  -max_instructed_clients : unsigned { get; set; }
+  -instructed_clients : vector<const Client*>
+
+  +Instructor(name: string, hourly_rate_cents: unsigned, max_clients: unsigned)
+  +Instructor(emp: Employee, max_clients: unsigned)
+  +add_client(client: const Client*)
+  +has_client(client: const Client*) : bool
+  +remove_client(client: const Client*)
+  +clear_clients()
+  +to_string() : string
 }
 
-enum ESkillLevel {
-  BEGINNER
-  BASIC
-  ADVANCED
-}
 
-enum EState {
-  SWIMMING
-  JACUZZI
-  SLIDE
-  SAUNA
-  WAITING_FOR_RECEIPT
-  WAITING_FOR_TRACK
-  WAITING_FOR_ATTRACTION
-}
 
 class Client {
-  -id : unsigned { get; set; }
   -first_name : string { get; set; }
   -last_name : string { get; set; }
   -discount_eligibility : bool { get; set; }
-  -skill_level : ESkillLevel { get; set; }
-  -attraction_preferences : vector<unsigned> { get; set; }
-  -receipt : Receipt { get; set; }
-  -current_attraction : unsigned { get; set; }
-  -needs_intervention: bool { get; set; }
-  -time_left : int { get; set; }
-  -attraction_entry_time: int { get; set; }
+  -skill_level : SkillLevel { get; set; }
+  -receipt : optional<Receipt> { get; set; }
+  -current_attraction : Attraction* { get; set; }
+  -current_instructor : Instructor* { get; set; }
+  -needs_intervention : bool { get; set; }
+  -time_left : Time { get; set; }
 
-  +select_attraction(attractions : vector<Attraction>&)
-  +select_track(tracks : vector<Track>&)
-  +select_instructor(tracks : vector<Instructor>&)
+  +Client(first_name: string, last_name: string, discount_eligibility: bool, skill_level_str: string, receipt: optional<Receipt>)
+  +select_attraction(attractions: vector<Attraction*>)
+  +select_track(tracks: vector<Track*>)
+  +select_instructor(instructors: vector<Instructor*>)
+  +is_ticket_expired(current_time: TimeOfDay) : bool
+  +update()
+  +to_string() : string
 }
+
+
 
 class Attraction {
-  ~id : unsigned { get; set; }
-  ~name : string { get; set; }
-  ~capacity : unsigned { get; set; }
-  ~current_client: list<unsigned> { get; }
-  ~queued_client: queue<unsigned> { get; }
-  ~working_hours : pair<unsigned, unsigned> { get; set; }
+  -name : string { get; set; }
+  -capacity : unsigned { get; set; }
+  -current_clients : vector<Client*> { get; set; }
+  -working_hours : pair<TimeOfDay, TimeOfDay> { get; set; }
 
-  +get_free_spaces() : unsigned
-  +add_client(client: unsigned)
-  +has_client(client: unsigned) : bool
-  +has_client(client: unsigned) : bool
-  +remove_client(client: unsigned)
-}
-
-class Track extends Attraction {
-  -difficulty : ESkillLevel { get; set; }
-  -is_occupied : bool { get; set; }
+  +Attraction(name: string, capacity: unsigned)
+  +add_client(client: Client*)
+  +has_client(client: Client*) : bool
+  +remove_client(client: Client*)
+  +clear_clients()
+  +get_clients_count() : unsigned
+  +to_string() : string
 }
 
-class Jacuzzi extends Attraction {
+
+
+class Track {
+  -skill_level : SkillLevel { get; set; }
+
+  +Track(attr: Attraction, skill_level: SkillLevel)
+  +to_string() : string
 }
-class Slide extends Attraction {
-}
-class Sauna extends Attraction {
-}
+
 
 class Receipt {
-  -id : unsigned { get; set; }
   -type : ETicketType { get; set; }
-  -amount : double { get; set; }
-  -entry_time : unsigned { get; set; }
-  -duration : unsigned { get; set; }
-  -is_discounted: bool { get; set; }
+  -cost : unsigned { get; set; }
+  -entry_time : TimeOfDay { get; set; }
+  -end_time : TimeOfDay
+  -is_discounted : bool { get; set; }
+
+  +Receipt(type: ETicketType, cost: unsigned, entry_time: TimeOfDay, is_discounted: bool)
+  +get_duration() : Time
+  +set_duration(duration: Time)
+  +to_string() : string
+  +get_duration_for_ticket_type(type: ETicketType) : Time
 }
 
-class ConfigFile {
-  -attraction_count: unsigned { get; }
-  -instructor_count: unsigned { get; }
-  -working_hours: pair<unsigned, unsigned> { get; }
-  -client_appearence_probability : double { get; }
-  -instruction_time: pair<int, int> { get; }
-  -intervention_time: pair<int, int> { get; }
-  -checkout_time: pair<int, int> { get; }
-}
-
-class Statistics {
-  -average_time_spent_on_attraction: map<unsigned, double> { get; set; }
-  -average_wait_time: map<unsigned, double> { get; set; }
-  -attraction_usage: double { get; set; }
-  -intervention_count: unsigned { get; set; }
-  -client_appearence_count: unsigned { get; set; }
-  -total_money_made: double { get; set; }
-}
-
-class Simulation {
-  -attractions : map<unsigned, unique_ptr<Attraction>>
-  -employees : map<unsigned, unique_ptr<Employee>>
-  -clients : map<unsigned, unique_ptr<Client>>
-  -current_time : unsigned
-  -current_time_of_day : ETimeOfDay
-  -current_weekday : EWeekDays
-  -statistics : Statistics
-  -config : ConfigFile
-
-  +add_client(client: Client)
-  +remove_client(client: unsigned)
-  +add_employee(employee: Employee)
-  +add_attraction(attraction: Attraction)
-  +generate_new_client() : Client
-
-  +update_time()
-  +update_interventions()
-  +update_instructors()
-  +update_clients()
-  +update_queues()
-  +update_stats()
-
-  +update()
-
-  +show_statistics()
-}
-
-enum EWeekDays {
-  MONDAY
-  TUESDAY
-  WEDNESDAY
-  THURSDAY
-  FRIDAY
-  SATURDAY
-  SUNDAY
-}
-
-enum ETimeOfDay {
-  MORNING
-  NOON
-  EVENING
+enum SkillLevel {
+  BEGINNER
+  BASIC
+  ADVANCED
+  EXPERT
 }
 
 enum ETicketType {
-  HALFHOUR
-  ONEHOUR
-  TWOHOUR
-  ALLDAY
+  TICKET_1H
+  TICKET_2H
+  TICKET_3H
+  TICKET_DAY
 }
+
+class Pool {
+  -attractions : vector<unique_ptr<Attraction>>
+  -employees : vector<unique_ptr<Employee>>
+  -clients : vector<unique_ptr<Client>>
+
+  +Pool()
+  +Pool(config: Config)
+  +add_attraction(attraction: unique_ptr<Attraction>)
+  +has_attraction(attraction: Attraction*) : bool
+  +remove_attraction(attraction: Attraction*)
+  +get_attraction_pointers() : vector<Attraction*>
+  +add_employee(employee: unique_ptr<Employee>)
+  +has_employee(employee: Employee*) : bool
+  +remove_employee(employee: Employee*)
+  +get_employee_pointers() : vector<Employee*>
+  +add_client(client: unique_ptr<Client>)
+  +has_client(client: Client*) : bool
+  +remove_client(client: Client*)
+  +get_client_pointers() : vector<Client*>
+  +get_client_count() : unsigned
+  +get_open_tracks(current_time: TimeOfDay) : vector<Track*>
+  +get_open_attractions(current_time: TimeOfDay) : vector<Attraction*>
+  +get_available_instructors(current_time: TimeOfDay) : vector<Instructor*>
+  +get_available_cashiers(current_time: TimeOfDay) : vector<Cashier*>
+  +get_clients_without_tickets() : vector<Client*>
+  +get_clients_with_expired_tickets(current_time: TimeOfDay) : vector<Client*>
+  +get_clients_leaving_attractions() : vector<Client*>
+  +get_clients_with_nothing_to_do() : vector<Client*>
+  +to_string() : string
+}
+
+class PoolStatistics {
+  -employee_stats_map : map<const Employee*, EmployeeStats>
+  -attraction_stats_map : map<const Attraction*, AttractionStats>
+  -money_earned : unsigned
+  -number_of_days : unsigned { set; }
+
+  +PoolStatistics()
+  +PoolStatistics(employees: vector<Employee*>, attractions: vector<Attraction*>)
+  +add_employee_work_time(employee: const Employee*, time: Time)
+  +add_attraction_open_time(attraction: const Attraction*, time: Time)
+  +add_attraction_number_of_entries(attraction: const Attraction*, count: int)
+  +add_money_earned(amount: unsigned)
+  +add_attraction_occupancy(attraction: const Attraction*, occupancy: unsigned)
+  +get_employee_stats(employee: const Employee*) : EmployeeStats
+  +get_attraction_stats(attraction: const Attraction*) : AttractionStats
+  +calculate_employee_total_cost(employee: const Employee*) : unsigned
+  +calculate_money_earned() : unsigned
+  +calculate_total_money_spent() : unsigned
+  +get_stats() : string
+  +calculate_average_occupancy(attraction: const Attraction*) : double
+  +calculate_average_entries_per_day(attraction: const Attraction*) : double
+}
+
+
+
+
+class Config {
+  -json_root : unique_ptr<nlohmann::json> { get; set; }
+
+  +Config(config_path: filesystem::path)
+  +get_instructor_count() : unsigned
+  +get_instructor(index: unsigned) : Instructor
+  +get_lifeguard_count() : unsigned
+  +get_lifeguard(index: unsigned) : Lifeguard
+  +get_cashier_count() : unsigned
+  +get_cashier(index: unsigned) : Cashier
+  +get_track_count() : unsigned
+  +get_track(index: unsigned) : Track
+  +get_slide_count() : unsigned
+  +get_slide(index: unsigned) : Slide
+  +get_sauna_count() : unsigned
+  +get_sauna(index: unsigned) : Sauna
+  +get_jaccuzi_count() : unsigned
+  +get_jaccuzi(index: unsigned) : Jaccuzi
+  +get_prob_map() : map<string, float>
+  +get_time_map() : map<string, Time>
+}
+
+class Simulation {
+  -pool : Pool { get; }
+  -stats : PoolStatistics
+  -current_time : TimeOfDay { get; }
+  -prob_map : map<string, float>
+  -time_map : map<string, Time>
+  -log_file_stream : ofstream
+  -output : stringstream
+  -print_to_terminal : bool
+
+  +Simulation()
+  +Simulation(config: Config, log_path: filesystem::path, print_to_terminal: bool)
+  +simulate_days(days: unsigned)
+  +print_stats()
+}
+
+class Jaccuzi {
+}
+
+class Slide {
+}
+
+class Sauna {
+}
+
+Employee <|-- Cashier
+Employee <|-- Lifeguard
+Employee <|-- Instructor
+Attraction <|-- Track
+Attraction <|-- Jaccuzi
+Attraction <|-- Slide
+Attraction <|-- Sauna
 
 @enduml
