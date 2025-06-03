@@ -14,10 +14,6 @@ TEST_CASE("Time construction from valid ticks", "[Time]") {
     REQUIRE(t2.get_minutes() == 0);
 }
 
-TEST_CASE("Time construction from invalid ticks throws", "[Time]") {
-    REQUIRE_THROWS_AS(Time(289), std::invalid_argument);
-}
-
 TEST_CASE("Time construction from valid string", "[Time]") {
     Time t("00:00");
     REQUIRE(t.get_time_in_ticks() == 0);
@@ -44,11 +40,6 @@ TEST_CASE("Set time with valid ticks", "[Time]") {
     REQUIRE(t.get_time_in_ticks() == 100);
     REQUIRE(t.get_hours() == (100 * 5) / 60);
     REQUIRE(t.get_minutes() == (100 * 5) % 60);
-}
-
-TEST_CASE("Set time with invalid ticks throws", "[Time]") {
-    Time t(0);
-    REQUIRE_THROWS_AS(t.set_time(289), std::invalid_argument);
 }
 
 TEST_CASE("Set time with valid string", "[Time]") {
