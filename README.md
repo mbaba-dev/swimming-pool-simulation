@@ -4,8 +4,9 @@
 * Łukasz Forenc
 * Mateusz Jan Bąba
 
-## Założenia symulacji
+## Opis działania symulacji
 
+### Założenia
 * Symulacja działa w dyskretnych jednostkach czasu - 5-minutowych tickach.
 * Cena biletów zależy od rodzaju biletu oraz od tego czy klientowi przysługuje ulga
 * Basen ma zdefiniowaną ilość pracowników, torów pływackich i atrakcji, ustawianą w pliku konfiguracyjnym.
@@ -19,9 +20,50 @@
 * Pracownicy, tacy jak i kasjerzy, mają przypisane role i mogą być zajęci obsługą klientów.
 * Obsługa kasy trwa określoną liczbę jednostek czasu.
 * Po zakupie biletu klient otrzymuje paragon.
-* Zbiór paragonów zostaje przekazany do pliku 
+* Zbiór paragonów zostaje przekazany do pliku
 * Symulacja zbiera statystyki dotyczące liczby klientów, wykorzystania torów i atrakcji oraz kosztów.
-* 
+
+### Kompilacja
+```sh
+cmake -B build
+make -j -C build
+```
+
+### Uruchomienie testów
+```sh
+./build/pool_simulation_tests
+```
+
+### Uruchomienie symulacji
+```sh
+# Print help
+./build/pool_simulation -h
+
+# General
+./build/pool_simulation -c <config_file> -l <log_file> -r <receipt_file> -d <duration (days)>
+
+# Example
+./build/pool_simulation -c config/config1.json -l log.md -r receipt.txt -d 10
+```
+
+### Plik konfiguracyjny
+
+Konfiguracja basenu jest wczytywana z pliku JSON znajdującego się w katalogu `configs/`. Plik definiuje liczbę i parametry pracowników, atrakcji, torów, a także prawdopodobieństwa zdarzeń losowych i czasy obsługi.
+
+## Opis testów
+
+W folderze `tests` znajdują się testy jednostkowe pokrywające kluczowe klasy i funkcjonalności symulacji basenu:
+
+- `time_of_day.cpp` - testuje klasę `TimeOfDay`, w tym konstrukcję obiektów z poprawnych wartości ticków, ustawianie czasu oraz poprawność formatu zwracanego przez metodę `to_string`.
+- `time.cpp` - zawiera rozbudowane testy klasy `Time`, sprawdzające konstrukcję z wartości ticków i łańcuchów znaków, obsługę błędnych danych, metody ustawiania czasu, operator inkrementacji, operator porównania oraz metodę `to_string`.
+- `client.cpp` - testuje klasę `Client`, w tym konstruktor, gettery i settery dla podstawowych atrybutów, zarządzanie aktualnie wybraną atrakcją oraz metodę `to_string`.
+- `employee.cpp` - testy klasy `Employee`, obejmujące konstruktor, gettery i settery, zarządzanie stanem zajętości pracownika oraz metodę `to_string`. Testowane są również przypadki brzegowe dla setterów.
+- Pozostałe pliki testowe w folderze `tests` zawierają testy jednostkowe dla innych klas symulacji, takich jak `Attraction`, `Cashier`, `Instructor`, `Lifeguard`, `Pool`, `PoolStatistics`, `Receipt` i inne, zapewniając kompleksowe pokrycie funkcjonalności.
+
+Testy są uruchamiane za pomocą frameworka Catch2 i można je uruchomić poleceniem:
+```sh
+./build/pool_simulation_tests
+```
 
 ## Główne klasy i ich role
 
@@ -36,10 +78,6 @@
 * `Time` i `TimeOfDay` - klasy do zarządzania czasem w symulacji.
 * `Random` - narzędzia do generowania losowych wartości i klientów.
 * `Enums` - definicje i konwersje typów wyliczeniowych, np. poziomów umiejętności.
-
-## Pliki konfiguracyjny
-
-Konfiguracja basenu jest wczytywana z pliku JSON znajdującego się w katalogu `configs/`. Plik definiuje liczbę i parametry pracowników, atrakcji, torów, a także prawdopodobieństwa zdarzeń losowych i czasy obsługi.
 
 ## Diagram klas
 ![Diagram klas](./classes.png)

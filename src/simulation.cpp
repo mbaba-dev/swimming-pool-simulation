@@ -17,11 +17,13 @@ Simulation::Simulation() {}
 Simulation::Simulation(
     const Config &config,
     const std::filesystem::path &log_path,
+    const std::filesystem::path &receipt_path,
     bool print_to_terminal
 ) :
     pool(Pool(config)),
     current_time(0),
     log_file_stream(log_path),
+    receipt_file_stream(receipt_path),
     print_to_terminal(print_to_terminal)
 {
     prob_map = config.get_prob_map();
@@ -58,6 +60,10 @@ void Simulation::update_cashier(Cashier *cashier)
         output << std::format("* Client **{} {}** bought a **{}** ticket\n",
             client->get_first_name(), client->get_last_name(),
             client->get_receipt()->get_duration().to_string()
+        );
+
+        receipt_file_stream << std::format("{}\n",
+            client->get_receipt()->to_string()
         );
     }
 }
