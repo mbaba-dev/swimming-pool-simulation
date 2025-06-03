@@ -45,6 +45,8 @@ class Simulation
         const Pool& get_pool() const;
 
         void simulate_days(unsigned days = 1);
+
+        void print_stats();
 };
 
 #endif

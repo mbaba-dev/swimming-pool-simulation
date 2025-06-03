@@ -62,5 +62,8 @@ int main(int argc, char* argv[])
         return 1;
     }
 
+    // Print the stats
+    sim.print_stats();
+
     return 0;
 }

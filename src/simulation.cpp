@@ -111,7 +111,6 @@ void Simulation::find_clients_something_to_do()
 {
     auto clients = pool.get_clients_with_nothing_to_do();
 
-    // TODO Improve picking algo
     for (auto &client : clients)
     {
         if (Random::random_float() < prob_map["attraction_first_selection"])
@@ -266,4 +265,11 @@ void Simulation::simulate_days(unsigned days)
 {
     for (unsigned i = 0; i < days; i++)
         simulate_day();
+}
+
+void Simulation::print_stats()
+{
+    std::string stat_str = stats.get_stats();
+    std::cout << stat_str;
+    log_file_stream << stat_str;
 }

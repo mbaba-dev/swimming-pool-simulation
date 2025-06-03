@@ -48,7 +48,7 @@ public:
   unsigned calculate_money_earned() const;
   unsigned calculate_total_money_spent() const;
 
-  void output_stats_to_file(const std::string &file_name) const;
+  std::string get_stats() const;
 
   void set_number_of_days(unsigned days);
   double calculate_average_occupancy(const Attraction* attraction) const;

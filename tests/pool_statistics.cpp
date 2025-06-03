@@ -1,5 +1,4 @@
 #include <catch2/catch_all.hpp>
-#include <fstream>
 #include "../src/pool_statistics.hpp"
 #include "../src/employee.hpp"
 #include "../src/attraction.hpp"
@@ -70,20 +69,4 @@ TEST_CASE("PoolStatistics money earned and total money spent", "[PoolStatistics]
   // total money spent depends on employee costs, which we cannot test without more info
   // just call the function to ensure no crash
   stats.calculate_total_money_spent();
-}
-
-TEST_CASE("PoolStatistics output_stats_to_file creates file", "[PoolStatistics]") {
-  std::vector<Employee*> employees;
-  std::vector<Attraction*> attractions;
-  PoolStatistics stats(employees, attractions);
-
-  const std::string filename = "test_stats_output.txt";
-  stats.output_stats_to_file(filename);
-
-  std::ifstream file(filename);
-  REQUIRE(file.good());
-  file.close();
-
-  // Optionally remove the file after test
-  std::remove(filename.c_str());
 }
