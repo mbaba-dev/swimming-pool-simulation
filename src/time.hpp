@@ -14,6 +14,7 @@ private:
     virtual void validate_time(unsigned time);
 
 public:
+    Time();
     Time(unsigned ticks);
     Time(const std::string& time_str);
 

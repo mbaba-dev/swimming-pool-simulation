@@ -1,6 +1,7 @@
 #include "simulation.hpp"
 #include "attraction.hpp"
 #include "cashier.hpp"
+#include "pool_statistics.hpp"
 #include "random.hpp"
 #include "time_of_day.hpp"
 #include <memory>
@@ -9,11 +10,24 @@
 #include <random>
 #include <fstream>
 
-Simulation::Simulation(const Config &config, const std::filesystem::path &log_path) :
-    pool(Pool(config)), current_time(0), log_file_stream(log_path)
+Simulation::Simulation() {}
+
+Simulation::Simulation(
+    const Config &config,
+    const std::filesystem::path &log_path,
+    bool print_to_terminal
+) :
+    pool(Pool(config)),
+    current_time(0),
+    log_file_stream(log_path),
+    print_to_terminal(print_to_terminal)
 {
     prob_map = config.get_prob_map();
     time_map = config.get_time_map();
+    stats = PoolStatistics(
+        pool.get_employee_pointers(),
+        pool.get_attraction_pointers()
+    );
 
     output << "# Pool Simulation Log\n";
     output << "## Simulation config\n";
@@ -31,9 +45,19 @@ TimeOfDay Simulation::get_time() const
     return current_time;
 }
 
-void Simulation::set_time(TimeOfDay time)
+void Simulation::update_cashier(Cashier *cashier)
 {
-    current_time = time;
+    auto client = cashier->get_served_client();
+    cashier->update(current_time);
+    if (client && client->get_receipt())
+    {
+        stats.add_money_earned(client->get_receipt()->get_cost());
+
+        output << std::format("* Client **{} {}** bought a **{}** ticket\n",
+            client->get_first_name(), client->get_last_name(),
+            client->get_receipt()->get_duration().to_string()
+        );
+    }
 }
 
 void Simulation::update_employees()
@@ -42,21 +66,9 @@ void Simulation::update_employees()
     {
         Cashier* cashier = dynamic_cast<Cashier*>(employee);
         if (cashier)
-        {
-            auto client = cashier->get_served_client();
-            cashier->update(current_time);
-            if (client && client->get_receipt())
-            {
-                output << std::format("* Client **{} {}** bought a **{}** ticket\n",
-                    client->get_first_name(), client->get_last_name(),
-                    client->get_receipt()->get_duration().to_string()
-                );
-            }
-        }
+            update_cashier(cashier);
         else
-        {
             employee->update(current_time);
-        }
     }
 }
 
@@ -104,7 +116,9 @@ void Simulation::find_clients_something_to_do()
         if (Random::random_float() < prob_map["attraction_first_selection"])
         {
             auto attr = client->select_attraction(pool.get_open_attractions(current_time));
-            if (attr) {
+            if (attr)
+            {
+                stats.add_attraction_number_of_entries(attr);
                 output << std::format("* Client **{} {}** has picked an attraction **{}**\n",
                     client->get_first_name(), client->get_last_name(), attr->get_name());
                 attr->add_client(client);
@@ -117,6 +131,7 @@ void Simulation::find_clients_something_to_do()
         {
             auto track = client->select_track(pool.get_open_tracks(current_time));
             if (track) {
+                stats.add_attraction_number_of_entries(track);
                 output << std::format("* Client **{} {}** has picked a track **{}**\n",
                     client->get_first_name(), client->get_last_name(), track->get_name());
                 track->add_client(client);
@@ -183,8 +198,6 @@ void Simulation::kick_clients_off_the_pool()
 
 void Simulation::step()
 {
-    output << std::format("### Tick {}\n", current_time.to_string());
-
     update_employees();
     spawn_new_clients();
     make_clients_buy_tickets();
@@ -192,11 +205,27 @@ void Simulation::step()
     find_clients_something_to_do();
     kick_clients_off_the_pool();
 
-    output << "\n";
+    std::string log_str = output.eof() ? "" :
+        std::format("### Tick {}\n", current_time.to_string()) +
+        output.str() + "\n";
 
-    std::cout << output.str();
-    log_file_stream << output.str();
+    if (print_to_terminal)
+        std::cout << log_str;
+    log_file_stream << log_str;
+
     output.str("");
-
     current_time ++;
+}
+
+void Simulation::simulate_day()
+{
+    current_time = 0;
+    for (unsigned i = 0; i < 288; i++)
+        step();
+}
+
+void Simulation::simulate_days(unsigned days)
+{
+    for (unsigned i = 0; i < days; i++)
+        simulate_day();
 }

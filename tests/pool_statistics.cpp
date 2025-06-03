@@ -15,16 +15,16 @@ public:
 };
 
 TEST_CASE("PoolStatistics constructor initializes correctly", "[PoolStatistics]") {
-  std::vector<const Employee*> employees;
-  std::vector<const Attraction*> attractions;
+  std::vector<Employee*> employees;
+  std::vector<Attraction*> attractions;
   PoolStatistics stats(employees, attractions);
   REQUIRE(stats.calculate_money_earned() == 0);
 }
 
 TEST_CASE("PoolStatistics add_employee_work_time and get_employee_stats", "[PoolStatistics]") {
   DummyEmployee emp;
-  std::vector<const Employee*> employees = {&emp};
-  std::vector<const Attraction*> attractions;
+  std::vector<Employee*> employees = {&emp};
+  std::vector<Attraction*> attractions;
   PoolStatistics stats(employees, attractions);
 
   stats.add_employee_work_time(&emp, Time(10));
@@ -38,8 +38,8 @@ TEST_CASE("PoolStatistics add_employee_work_time and get_employee_stats", "[Pool
 
 TEST_CASE("PoolStatistics attraction stats and averages", "[PoolStatistics]") {
   DummyAttraction attr;
-  std::vector<const Employee*> employees;
-  std::vector<const Attraction*> attractions = {&attr};
+  std::vector<Employee*> employees;
+  std::vector<Attraction*> attractions = {&attr};
   PoolStatistics stats(employees, attractions);
 
   stats.add_attraction_open_time(&attr, Time(20));
@@ -60,8 +60,8 @@ TEST_CASE("PoolStatistics attraction stats and averages", "[PoolStatistics]") {
 }
 
 TEST_CASE("PoolStatistics money earned and total money spent", "[PoolStatistics]") {
-  std::vector<const Employee*> employees;
-  std::vector<const Attraction*> attractions;
+  std::vector<Employee*> employees;
+  std::vector<Attraction*> attractions;
   PoolStatistics stats(employees, attractions);
 
   stats.add_money_earned(100);
@@ -73,8 +73,8 @@ TEST_CASE("PoolStatistics money earned and total money spent", "[PoolStatistics]
 }
 
 TEST_CASE("PoolStatistics output_stats_to_file creates file", "[PoolStatistics]") {
-  std::vector<const Employee*> employees;
-  std::vector<const Attraction*> attractions;
+  std::vector<Employee*> employees;
+  std::vector<Attraction*> attractions;
   PoolStatistics stats(employees, attractions);
 
   const std::string filename = "test_stats_output.txt";

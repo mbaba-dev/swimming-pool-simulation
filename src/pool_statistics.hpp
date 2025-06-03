@@ -14,7 +14,7 @@ struct EmployeeStats {
 struct AttractionStats {
   int number_of_entries = 0;
   Time open_time{0};
-  unsigned occupancy = 0; // sum of occupancies of which average can be calculated by devideing it by total number of ticks the attraction is open for 
+  unsigned occupancy = 0; // sum of occupancies of which average can be calculated by devideing it by total number of ticks the attraction is open for
 };
 
 class PoolStatistics {
@@ -26,14 +26,15 @@ private:
   unsigned number_of_days = 1;
 
 public:
-  PoolStatistics(const std::vector<const Employee*> &employees, const std::vector<const Attraction*> &attractions);
+  PoolStatistics();
+  PoolStatistics(const std::vector<Employee*> &employees, const std::vector<Attraction*> &attractions);
 
   // once per day (at the start of shift)
   void add_employee_work_time(const Employee* employee, const Time &time);
   void add_attraction_open_time(const Attraction* attraction, const Time &time);
 
   // once accurs
-  void add_attraction_number_of_entries(const Attraction* attraction, int count);
+  void add_attraction_number_of_entries(const Attraction* attraction, int count = 1);
   void add_money_earned(unsigned amount);
 
   // every tick

@@ -2,7 +2,9 @@
 #include <fstream>
 #include <iostream>
 
-PoolStatistics::PoolStatistics(const std::vector<const Employee*> &employees, const std::vector<const Attraction*> &attractions) {
+PoolStatistics::PoolStatistics() {}
+
+PoolStatistics::PoolStatistics(const std::vector<Employee*> &employees, const std::vector<Attraction*> &attractions) {
   for (const Employee* employee : employees) {
     employee_stats_map[employee] = EmployeeStats{};
   }

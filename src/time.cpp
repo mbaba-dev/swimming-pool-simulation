@@ -2,6 +2,8 @@
 #include <stdexcept>
 #include <format>
 
+Time::Time() : ticks(0) {}
+
 Time::Time(unsigned ticks) {
     validate_time(ticks);
     this->ticks = ticks;
