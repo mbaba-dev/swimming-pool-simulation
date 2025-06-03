@@ -129,23 +129,23 @@ std::vector<Client*> Pool::get_client_pointers() const
 
 std::string Pool::to_string() const
 {
-    std::string str = "--- Attractions ---\n";
+    std::string str = "### Attractions\n";
     for (auto &attraction : get_attraction_pointers())
-        str += attraction->to_string() + '\n';
+        str += "* " + attraction->to_string() + '\n';
 
-    str += "\n--- Employees ---\n";
+    str += "\n### Employees\n";
     for (auto &employee : get_employee_pointers())
-        str += employee->to_string() + '\n';
+        str += "* " + employee->to_string() + '\n';
 
-    str += "\n--- Clients ---\n";
+    str += "\n### Clients\n";
     if (get_client_pointers().size() > 0) {
         for (auto &client : get_client_pointers())
-            str += client->to_string() + '\n';
+            str += "* " + client->to_string() + '\n';
     } else {
         str += " No clients yet...\n";
     }
 
-    return str;
+    return str + "\n";
 }
 
 std::vector<Track*> Pool::get_open_tracks(TimeOfDay current_time) const

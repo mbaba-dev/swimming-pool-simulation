@@ -26,8 +26,7 @@ class Cashier : public Employee
         void serve_client(Client *client, Time service_time);
         void finish_service();
 
-        using Employee::update;
-        void update(TimeOfDay current_time, std::ostream& output);
+        void update(TimeOfDay current_time) override;
         std::string to_string() const override;
 
         Receipt generate_receipt(const Client &client, TimeOfDay current_time) const;

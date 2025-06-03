@@ -1,5 +1,4 @@
 #include <format>
-#include <iostream>
 #include <map>
 #include "cashier.hpp"
 #include "employee.hpp"
@@ -56,7 +55,7 @@ void Cashier::finish_service()
     make_free();
 }
 
-void Cashier::update(TimeOfDay current_time, std::ostream& output)
+void Cashier::update(TimeOfDay current_time)
 {
     if (!served_client) return;
 
@@ -64,8 +63,6 @@ void Cashier::update(TimeOfDay current_time, std::ostream& output)
     if (service_time_left.get_time_in_ticks() == 0)
     {
         auto receipt = generate_receipt(*served_client, current_time);
-        output << std::format("{} bought a {} ticket!\n",
-            served_client->get_last_name(), receipt.get_duration().to_string());
         served_client->set_receipt(receipt);
         finish_service();
     }

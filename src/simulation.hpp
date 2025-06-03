@@ -12,17 +12,18 @@ class Simulation
     private:
         Pool pool;
         TimeOfDay current_time;
-        std::ofstream logfile;
+        std::ofstream log_file_stream;
+        std::stringstream output;
 
-        void update_employees(std::ostream& output);
-        void spawn_new_clients(std::ostream& output);
-        void make_clients_buy_tickets(std::ostream& output);
-        void find_clients_something_to_do(std::ostream& output);
-        void kick_clients_off_the_attractions(std::ostream& output);
-        void kick_clients_off_the_pool(std::ostream& output);
+        void update_employees();
+        void spawn_new_clients();
+        void make_clients_buy_tickets();
+        void find_clients_something_to_do();
+        void kick_clients_off_the_attractions();
+        void kick_clients_off_the_pool();
 
     public:
-        Simulation(const Config &config);
+        Simulation(const Config &config, const std::filesystem::path &log_path);
 
         TimeOfDay get_time() const;
         const Pool& get_pool() const;

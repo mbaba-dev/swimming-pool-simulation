@@ -6,14 +6,15 @@
 
 int main(int argc, char* argv[])
 {
-    std::string config_path;
+    std::string config_path, log_path;
 
     try
     {
         cxxopts::Options options("pool_simulation", "Pool simulation for PROI 25L.");
         options.add_options()
             ("h, help", "Print help message")
-            ("c, config", "Path to the pool config file (required)", cxxopts::value<std::string>());
+            ("c, config", "Path to the pool config file (required)", cxxopts::value<std::string>())
+            ("l, log", "Path to the log config file (required)", cxxopts::value<std::string>());
 
         auto result = options.parse(argc, argv);
 
@@ -23,6 +24,7 @@ int main(int argc, char* argv[])
         }
 
         config_path = result["config"].as<std::string>();
+        log_path = result["log"].as<std::string>();
     }
     catch (const cxxopts::exceptions::exception& e)
     {
@@ -32,7 +34,7 @@ int main(int argc, char* argv[])
     }
 
     Config config(config_path);
-    Simulation sim(config);
+    Simulation sim(config, log_path);
     sim.set_time(TimeOfDay("08:00"));
     std::cout << sim.get_pool().to_string();
 
