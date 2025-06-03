@@ -1,8 +1,11 @@
 #include "pool_statistics.hpp"
 #include <fstream>
 #include <iostream>
+#include <sstream>
 
-PoolStatistics::PoolStatistics(const std::vector<const Employee*> &employees, const std::vector<const Attraction*> &attractions) {
+PoolStatistics::PoolStatistics() {}
+
+PoolStatistics::PoolStatistics(const std::vector<Employee*> &employees, const std::vector<Attraction*> &attractions) {
   for (const Employee* employee : employees) {
     employee_stats_map[employee] = EmployeeStats{};
   }
@@ -102,46 +105,35 @@ double PoolStatistics::calculate_average_entries_per_day(const Attraction* attra
   return double(stats.number_of_entries) / number_of_days;
 }
 
-void PoolStatistics::output_stats_to_file(const std::string &file_name) const {
-  std::ifstream infile(file_name);
-  if (infile.good()) {
-    std::cerr << "File already exists: " << file_name << ". Will not overwrite." << std::endl;
-    return;
-  }
-  infile.close();
-
-  std::ofstream file(file_name);
-  if (!file.is_open()) {
-    std::cerr << "Failed to open file for writing: " << file_name << std::endl;
-    return;
-  }
+std::string PoolStatistics::get_stats() const {
+  std::stringstream ss;
 
   unsigned total_spent = calculate_total_money_spent();
   unsigned total_earned = calculate_money_earned();
   int total_profit = int(total_earned) - int(total_spent);
 
-  file << "total money spent\n" << total_spent << "\n";
-  file << "total money earned\n" << total_earned << "\n";
-  file << "total profit\n" << total_profit << "\n\n";
+  ss << "total money spent\n" << total_spent << "\n";
+  ss << "total money earned\n" << total_earned << "\n";
+  ss << "total profit\n" << total_profit << "\n\n";
 
-  file << "employees:\n";
+  ss << "employees:\n";
   for (const auto& pair : employee_stats_map) {
     const Employee* employee = pair.first;
     const EmployeeStats& stats = pair.second;
     unsigned total_cost = calculate_employee_total_cost(employee);
-    file << "employee: " << employee->get_name() << "\n";
-    file << "total cost: " << total_cost << "\n";
-    file << "total work time: " << stats.work_time.to_string() << "\n\n";
+    ss << "employee: " << employee->get_name() << "\n";
+    ss << "total cost: " << total_cost << "\n";
+    ss << "total work time: " << stats.work_time.to_string() << "\n\n";
   }
 
-  file << "attractions:\n";
+  ss << "attractions:\n";
   for (const auto& pair : attraction_stats_map) {
     const Attraction* attraction = pair.first;
-    file << "attraction: " << attraction->get_name() << "\n";
-    file << "average occupancy: " << calculate_average_occupancy(attraction) << "\n";
-    file << "average number of entries per day: " << calculate_average_entries_per_day(attraction) << "\n";
-    file << "total open time: " << pair.second.open_time.to_string() << "\n\n";
+    ss << "attraction: " << attraction->get_name() << "\n";
+    ss << "average occupancy: " << calculate_average_occupancy(attraction) << "\n";
+    ss << "average number of entries per day: " << calculate_average_entries_per_day(attraction) << "\n";
+    ss << "total open time: " << pair.second.open_time.to_string() << "\n\n";
   }
 
-  file.close();
+  return ss.str();
 }

@@ -1,6 +1,8 @@
 #include "time_of_day.hpp"
 #include <stdexcept>
 
+TimeOfDay::TimeOfDay() : Time() {}
+
 TimeOfDay::TimeOfDay(unsigned ticks) : Time(ticks) {}
 
 TimeOfDay::TimeOfDay(const std::string& time_str) : Time(time_str) {}

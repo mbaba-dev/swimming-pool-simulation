@@ -93,16 +93,23 @@
         ]
     },
 
-    "settings": {
-        "probabilities": {
-            "new_client": 0.5,
+    "settings":
+    {
+        "probabilities":
+        {
+            "new_client": 0.15,
             "client_discount": 0.3,
             "track_first_selection": 0.5,
             "attraction_first_selection": 0.5
         },
-        "times": {
-            "attraction": [3, 3],
-            "cashier": [1, 1]
+        "times":
+        {
+            "opening": "08:00",
+            "closing": "21:00",
+            "attraction_min": "00:10",
+            "attraction_max": "00:45",
+            "cashier_min": "00:05",
+            "cashier_max": "00:10"
         }
     }
 }

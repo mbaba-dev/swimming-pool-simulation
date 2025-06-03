@@ -58,5 +58,22 @@
         "working_hours": ["10:00", "18:00"]
       }
     ]
+  },
+
+  "settings": {
+    "probabilities": {
+      "new_client": 0.7,
+      "client_discount": 0.3,
+      "track_first_selection": 0.5,
+      "attraction_first_selection": 0.5
+    },
+    "times": {
+      "opening": "08:00",
+      "closing": "21:00",
+      "attraction_min": "00:10",
+      "attraction_max": "00:45",
+      "cashier_min": "00:05",
+      "cashier_max": "00:10"
+    }
   }
 }

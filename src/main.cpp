@@ -1,20 +1,24 @@
+#include <exception>
 #include <iostream>
 #include <memory>
-#include "pool.hpp"
 #include "cxxopts.hpp"
 #include "simulation.hpp"
 
 int main(int argc, char* argv[])
 {
+    // Configuration load
     std::string config_path, log_path;
-
+    bool print_to_terminal = false;
+    unsigned simulation_duration = 1;
     try
     {
         cxxopts::Options options("pool_simulation", "Pool simulation for PROI 25L.");
         options.add_options()
             ("h, help", "Print help message")
             ("c, config", "Path to the pool config file (required)", cxxopts::value<std::string>())
-            ("l, log", "Path to the log config file (required)", cxxopts::value<std::string>());
+            ("l, log", "Path to the log config file (required)", cxxopts::value<std::string>())
+            ("d, days", "Simulation duration in days", cxxopts::value<unsigned>())
+            ("p, print", "Print log output to terminal");
 
         auto result = options.parse(argc, argv);
 
@@ -25,6 +29,8 @@ int main(int argc, char* argv[])
 
         config_path = result["config"].as<std::string>();
         log_path = result["log"].as<std::string>();
+        print_to_terminal = result.count("print") > 0;
+        simulation_duration = (result.count("days") > 0) ? result["days"].as<unsigned>() : 1;
     }
     catch (const cxxopts::exceptions::exception& e)
     {
@@ -33,14 +39,31 @@ int main(int argc, char* argv[])
         return 1;
     }
 
-    Config config(config_path);
-    Simulation sim(config, log_path);
-    sim.set_time(TimeOfDay("08:00"));
-    std::cout << sim.get_pool().to_string();
+    // Simulation setup
+    Simulation sim;
+    try
+    {
+        sim = Simulation(Config(config_path), log_path, print_to_terminal);
+    }
+    catch (std::exception &e)
+    {
+        std::cout << "Critical Error; Setting up simulation failed:\n  " << e.what() << "\n";
+        return 1;
+    }
 
-    // Run some ticks (100)
-    for (unsigned i = 0; i < 100; i++)
-        sim.step();
+    // Simulation run
+    try
+    {
+        sim.simulate_days(simulation_duration);
+    }
+    catch (std::exception &e)
+    {
+        std::cout << "Critical Error; Failed to run simulation step:\n  " << e.what() << "\n";
+        return 1;
+    }
+
+    // Print the stats
+    sim.print_stats();
 
     return 0;
 }
